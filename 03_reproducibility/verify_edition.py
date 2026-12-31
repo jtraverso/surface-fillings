@@ -37,6 +37,7 @@ def main():
         assert (root/path).is_file(),path
     z=f/'surface-fillings-lean-R326.zip'
     assert sha(z.read_bytes())==index['lean_sha256']=='9dc36b24ec4dd7850d8adf2bb8ac5d21a158b676c5e19bf8813210be787a9c72'
+    subprocess.run([sys.executable,'-B',str(here/'verify_pl.py')],check=True)
     with tempfile.TemporaryDirectory() as work:
         with zipfile.ZipFile(z) as zipin:
             zipin.extractall(work)
@@ -46,7 +47,7 @@ def main():
                 assert p.read_bytes()==(pkg/p.relative_to(f)).read_bytes(),p
         subprocess.run([sys.executable,'-B','verify_freeze.py'],cwd=pkg,check=True)
         if opt.lean:
-            subprocess.run(['bash','replay.sh'],cwd=pkg,check=True)
+            subprocess.run(['bash','replay.sh'],cwd=f.parent/'R327',check=True)
     for name in ('sync','companion_map','exact','check_traces','resolution','pairs'):
         replay(name)
     subprocess.run([sys.executable,'-B',str(here/'qa.py'),'--check'],check=True)
@@ -64,5 +65,5 @@ def main():
         print('PASS full raster replay',flush=True)
     if opt.certo:
         subprocess.run(['bash',str(here/'certificates.sh')],cwd=root,check=True)
-    print('PASS R326 edition')
+    print('PASS integrated edition')
 if __name__=='__main__': main()

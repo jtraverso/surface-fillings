@@ -1,0 +1,54 @@
+{
+  "edition": "Preprint 1.0",
+  "status": "PASS",
+  "scope": "Internal checks on the distributed edition. No independent specialist review is implied.",
+  "lean": {
+    "build": "4.35.0-rc3",
+    "base_modules": 1145,
+    "extension_modules": 9,
+    "distinct_names": 18077,
+    "base_distinct_names": 18003,
+    "extension_distinct_names": 74,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "combined_queries": 34,
+    "base_ledger_names": 82,
+    "additional_ledger_names": 10,
+    "base_zip_sha256": "9dc36b24ec4dd7850d8adf2bb8ac5d21a158b676c5e19bf8813210be787a9c72",
+    "combined_zip_sha256": "5a5d3a8c3ae87f1c36676d55dfc5918644c8c492e9b086f5611773871b92550c",
+    "replay": "The extension was recompiled from the combined archive using the verified local build of the base.",
+    "savings": {
+      "condition": "positive genus",
+      "bound": "dyadic volume upper bound in Theorem 1.2",
+      "decrement": 1382400,
+      "client": "CheckSavings.lean",
+      "log_sha256": "2dec5ede0fd567f3f16f89f173579938b7b1e7573f427c4ccba1599e04e98a54"
+    },
+    "extension_census_sha256": "f1a2050931d00087e9e9de15294a3b7608b0d270a27fc7d663cf532e64bada40"
+  },
+  "documents": {
+    "languages": [
+      "en",
+      "es"
+    ],
+    "pdf_count": 6,
+    "pages": 94,
+    "protected_blocks": 140,
+    "companion_declaration_references": 76,
+    "ledger_entries_per_language": 109
+  },
+  "certo": {
+    "version": "0.40.0",
+    "certificates": 6
+  },
+  "checks": [
+    "verify_edition.py --render --certo",
+    "verify_pl.py",
+    "sync.py",
+    "companion_map.py",
+    "qa.py --check"
+  ]
+}

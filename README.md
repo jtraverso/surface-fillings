@@ -27,20 +27,18 @@ A cone fills a surface with one tetrahedron per triangle. Its apex meets every t
 
 **Problem 10.1 remains open.** The paper does not settle whether linear volume always suffices under a uniform load bound.
 
-## Reviewing the edition
+## What the formalization adds
 
-**Scope of verification.** Lean proves the binary filling estimates and supplies the finite data and bounds for the handle construction. The PL interpretation in Lemma 3.1, Proposition 5.1, and Theorem 1.2 uses the written argument. See the [source checks and scope of review](02_validation/v1.0/RELEASE_CHECK.md).
+The [combined Lean archive](05_formalization/surface-fillings-lean-1.0.zip) contains the original R326 snapshot and the PL extension in R327. The [formalization index](05_formalization/INDEX.md) and [companion lookup table](02_validation/v1.0/companion_map.log) give the declarations and their source locations. The main entry for Theorem 1.2 is [Filling.Final.direct327](05_formalization/R327/Direct327.lean#L275). It starts with an oriented triangulation of rank $2g$ and produces a filling with the original boundary and a presentation by a ball with $g$ handles.
 
-Start with the article. The companion explains how the geometric arguments relate to the Lean certificates. The ledger locates each statement by module and line. The [formalization index](05_formalization/INDEX.md) locates the same statements inside the extracted archive. The [companion lookup table](02_validation/v1.0/companion_map.log) expands the abbreviated Lean names. The source files, checksums and audit reports can be read offline.
+Section 5.5 explains why orientation transport between two chambers is independent of the walk. It also records a finite improvement for positive genus. The last cut costs 108 instead of the 324 allowed by the dyadic sum. This [saves 1,382,400](05_formalization/R327/CheckSavings.lean) in the coarser volume bound of Theorem 1.2. The stronger bound using the actual sum of cut prices remains unchanged.
 
-- [Lean sources and replay archive](05_formalization/R326/surface-fillings-lean-R326.zip) · [Printed statements](05_formalization/R326/raw/statements.txt) · [Dependency provenance](05_formalization/DEPENDENCIES.md)
-- [Internal review](02_validation/v1.0/EDITORIAL_AUDIT.md) · [Literature and scope](02_validation/v1.0/PRIORITY.md) · [Reproduction](03_reproducibility/README.md)
+- [Check results](02_validation/v1.0/AUDIT_RESULT.json) · [Audit and scope](02_validation/v1.0/RELEASE_CHECK.md) · [Axiom checks](05_formalization/R327/check/full.json) · [Base census](05_formalization/R326/audit/declarations.tsv) · [Extension census](05_formalization/R327/check/census.tsv)
+- [Reproduction](03_reproducibility/README.md) · [Dependency provenance](05_formalization/DEPENDENCIES.md) · [Literature](02_validation/v1.0/PRIORITY.md) · [Internal review](02_validation/v1.0/EDITORIAL_AUDIT.md)
 - [Edition index](PUBLICATION_INDEX.json) · [Checksums](04_integrity/SHA256SUMS) · [Copyright and licenses](COPYRIGHT.md)
-
-
 
 ## Guía de lectura
 
-La interpretación geométrica PL del Lema 3.1, la Proposición 5.1 y el Teorema 1.2 se justifica en el artículo. El [registro de revisión](02_validation/v1.0/RELEASE_CHECK.md) delimita el alcance de los certificados formales.
+La primera tabla enlaza el artículo, la guía de formalización y el registro de pruebas en ambos idiomas. El [archivo conjunto](05_formalization/surface-fillings-lean-1.0.zip) conserva la base R326 y añade la construcción geométrica. El Teorema 1.2 parte de una bola marcada, adjunta $g$ asas y recupera los triángulos originales de la frontera. La sección 5.5 explica la independencia del camino al transportar la orientación y la mejora de la cota de volumen para género positivo.
 
-La primera tabla enlaza el artículo, la guía de formalización y el registro de pruebas en español. El [índice de Lean](05_formalization/INDEX.md) permite comprobar los enunciados exactos. La cota de coste del Teorema 1.3 se refiere a historias con rutas. La cota de ancho vale para cualquier relleno binario de los tipos indicados y es compatible con volumen lineal.
+El Teorema 1.3 acota por separado los mínimos de longitud y volumen registrado, fuera de un único conjunto excepcional. La cota de ancho vale para todo relleno binario de los tipos indicados. Sigue abierta la cuestión del volumen lineal con carga uniforme.

@@ -1,3 +1,3 @@
-PASS fillings-en.tex recovered f767c0cc5eaafb08687be58f2853ca19d445f857266d327d6487fc91967bd597 and checked the displays, constants, editorial patch and 99 ledger entries.
-PASS fillings-es.tex recovered 30f3777c56237ad5be12a44c38325c1d1103d7b926862afb7dfe683f6c1eaca6 and checked the displays, constants, editorial patch and 99 ledger entries.
-PASS. 140 protected blocks. Both ledgers follow the 29 groups of the R326 index.
+PASS fillings-en.tex recovered f767c0cc5eaafb08687be58f2853ca19d445f857266d327d6487fc91967bd597 and checked the displays, constants, editorial patch and 109 ledger entries.
+PASS fillings-es.tex recovered 30f3777c56237ad5be12a44c38325c1d1103d7b926862afb7dfe683f6c1eaca6 and checked the displays, constants, editorial patch and 109 ledger entries.
+PASS. 140 protected blocks. Both ledgers follow the 29 groups of the R326 index and ten R327 locations.

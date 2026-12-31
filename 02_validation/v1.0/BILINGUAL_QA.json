@@ -2,17 +2,17 @@
   "01_manuscript/fillings": {
     "status": "PASS",
     "checks": {
-      "inline_math": 1099,
+      "inline_math": 1115,
       "displays_excluding_text": 101,
       "labels": 47,
-      "references": 87,
+      "references": 89,
       "citations": 13
     }
   },
   "05_formalization/companion": {
     "status": "PASS",
     "checks": {
-      "inline_math": 95,
+      "inline_math": 103,
       "displays_excluding_text": 9,
       "labels": 0,
       "references": 0,

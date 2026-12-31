@@ -58,7 +58,7 @@
 \raggedright
 Busque el número del resultado en el artículo. Cada entrada da un nombre de Lean seguido por el módulo y la línea de la fuente congelada. Omitimos el prefijo común \texttt{Filling.} de las declaraciones. Los módulos corresponden a rutas dentro de \texttt{src/}. Sustituya cada punto por una barra y añada \texttt{.lean}.
 
-Las 29 entradas siguientes utilizan 82 nombres distintos. Una línea puede ser una definición o un paso intermedio. Lea juntas las líneas de cada resultado. La guía explica dónde intervienen la interpretación geométrica y las estimaciones con logaritmos reales.
+Los primeros 29 grupos utilizan 82 nombres distintos de R326. La última página añade diez nombres de la extensión. Una línea puede ser una definición o un paso intermedio. Lea juntas las líneas de cada resultado. La guía explica dónde intervienen la interpretación geométrica y las estimaciones con logaritmos reales.
 
 \Needspace{7\baselineskip}\subsection*{Teorema 1.1 · Entrada y frontera prescrita}
 \texttt{PLInput.Triangulation} \quad \texttt{Filling.PolygonInput 127}\par
@@ -217,6 +217,28 @@ Las 29 entradas siguientes utilizan 82 nombres distintos. Una línea puede ser u
 \texttt{Final.envelope} \quad \texttt{Log326 64}\par
 \texttt{Pairs.Closing.linear53} \quad \texttt{Cycles326 155}\par
 
+\clearpage
+\subsection*{Conclusiones geométricas y conjuntas}
+Las ubicaciones siguientes son relativas a R327. En el Lema 3.1 y la Proposición 5.1 una misma historia da el atlas y la cota de volumen.
+
+\texttt{Queue.Shell.history327} \quad \texttt{Relative327 15}\par
+\texttt{Queue.Shell.layers327} \quad \texttt{Relative327 61}\par
+
+Teorema 1.2. La bola fija, el transporte de signos, la frontera marcada y el recuento final de tetraedros se refieren al mismo sólido.
+
+\texttt{Handle.from\_fixed\_ball327} \quad \texttt{MarkedBall 40}\par
+\texttt{Seams327.productChart} \quad \texttt{SeamOrientation 14}\par
+\texttt{sheetChart327} \quad \texttt{Direct327 76}\par
+\texttt{fullSkin327} \quad \texttt{Direct327 106}\par
+\texttt{Triples.boundaryCopy327} \quad \texttt{Direct327 161}\par
+\texttt{Triples.physical327} \quad \texttt{Direct327 235}\par
+\texttt{Final.direct327} \quad \texttt{Direct327 275}\par
+
+Teorema 1.3. Ambos mínimos y las dos estimaciones de ancho valen fuera de un único conjunto excepcional.
+
+\texttt{Final.minima\_and\_width} \quad \texttt{JointCosts 13}\par
+
 \subsection*{Alcance del registro}
 La Observación 5.2 compara las tres construcciones anteriores. El Problema 10.1 sigue abierto en este trabajo. Los tipos exactos y las dependencias axiomáticas figuran en \texttt{raw/statements.txt} y \texttt{endpoints.tsv} dentro de \texttt{05\_formalization/R326}.
+Para la extensión, véanse \texttt{R327/check/AuditPL.log} y \texttt{R327/check/census.tsv}.
 \end{document}

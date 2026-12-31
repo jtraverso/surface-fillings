@@ -10,7 +10,7 @@ Investigador independiente, Santiago, Chile · [jtraverso@gmail.com](mailto:jtra
 
 Busque el número del resultado en el artículo. Cada entrada da un nombre de Lean seguido por el módulo y la línea de la fuente congelada. Omitimos el prefijo común `Filling.` de las declaraciones. Los módulos corresponden a rutas dentro de `src/`. Sustituya cada punto por una barra y añada `.lean`.
 
-Las 29 entradas siguientes utilizan 82 nombres distintos. Una línea puede ser una definición o un paso intermedio. Lea juntas las líneas de cada resultado. La guía explica dónde intervienen la interpretación geométrica y las estimaciones con logaritmos reales.
+Los primeros 29 grupos utilizan 82 nombres distintos de R326. La última página añade diez nombres de la extensión. Una línea puede ser una definición o un paso intermedio. Lea juntas las líneas de cada resultado. La guía explica dónde intervienen la interpretación geométrica y las estimaciones con logaritmos reales.
 
 ### Teorema 1.1 · Entrada y frontera prescrita
 `PLInput.Triangulation` · `Filling.PolygonInput 127`
@@ -239,5 +239,33 @@ Las 29 entradas siguientes utilizan 82 nombres distintos. Una línea puede ser u
 
 `Pairs.Closing.linear53` · `Cycles326 155`
 
+### Conclusiones geométricas y conjuntas
+Las ubicaciones siguientes son relativas a R327. En el Lema 3.1 y la Proposición 5.1 una misma historia da el atlas y la cota de volumen.
+
+`Queue.Shell.history327` · `Relative327 15`
+
+`Queue.Shell.layers327` · `Relative327 61`
+
+Teorema 1.2. La bola fija, el transporte de signos, la frontera marcada y el recuento final de tetraedros se refieren al mismo sólido.
+
+`Handle.from_fixed_ball327` · `MarkedBall 40`
+
+`Seams327.productChart` · `SeamOrientation 14`
+
+`sheetChart327` · `Direct327 76`
+
+`fullSkin327` · `Direct327 106`
+
+`Triples.boundaryCopy327` · `Direct327 161`
+
+`Triples.physical327` · `Direct327 235`
+
+`Final.direct327` · `Direct327 275`
+
+Teorema 1.3. Ambos mínimos y las dos estimaciones de ancho valen fuera de un único conjunto excepcional.
+
+`Final.minima_and_width` · `JointCosts 13`
+
 ### Alcance del registro
 La Observación 5.2 compara las tres construcciones anteriores. El Problema 10.1 sigue abierto en este trabajo. Los tipos exactos y las dependencias axiomáticas figuran en `raw/statements.txt` y `endpoints.tsv` dentro de `05_formalization/R326`.
+Para la extensión, véanse `R327/check/AuditPL.log` y `R327/check/census.tsv`.

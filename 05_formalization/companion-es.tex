@@ -111,7 +111,7 @@ En \texttt{Final.direct} las hipótesis dan una orientación integral coherente 
 \[
  L\le \mathcal D(g),\qquad 576p+112m\le3312m+6400\mathcal D(g).
 \]
-El término \(112m\) paga el collar exterior. El artículo interpreta las adjunciones PL especificadas como un cuerpo de asas con la triangulación original en la frontera. La identificación con el cuerpo de asas estándar es un paso del artículo. La orientabilidad de la frontera descarta una adjunción torcida en cualquiera de las \(g\) asas de la bola. El certificado no da una cota uniforme de carga para esta construcción. La estimación diádica \texttt{Final.oriented\_savings} acota el término del género por \(691200J(g)\) con la notación del Teorema 1.2. Otra cota, dada por \texttt{Final.envelope}, es \(1196800g u(g)\).
+El collar exterior cuesta \(112m\). Para \(g\ge1\), \texttt{Final.oriented\_savings} conserva la diferencia \(324-108=216\) en el rango dos. Al multiplicar por \(6400\), la cota \(691200J(g)\) se reduce en \(1382400\). La estimación alternativa de \texttt{Final.envelope} es \(1196800g u(g)\). Ninguna de estas estimaciones impone una cota de carga.
 
 
 \subsection{Geometría y marcas}
@@ -128,6 +128,16 @@ Podemos verificar la condición local de variedad durante el pegado. En el doble
 El factor 24 cuenta las nuevas cámaras por cada primera bandera. Cada una aporta un triángulo al enlace de una raíz. Los demás enlaces subdividen esferas alrededor de caras de dimensión positiva. Al coser dos parches, las clases protegidas afectadas encuentran a sus parejas en pares distintos. En el doble una clase tiene dos levantamientos salvo que alcance una cara libre. Solo las clases emparejadas que aún llegan a la frontera libre contribuyen a la disminución. Si \(r\) baja en \(j_0\), entonces \(v\) baja a lo sumo en \(2j_0\). Cada incidencia perdida se proyecta en una raíz perdida y queda especificada por una de las dos direcciones del borde en ella. Para el punto medio de una arista estas opciones son sus extremos. En una componente cerrada no hay borde. Esto conserva \(24|C|+4r\le2v\), de modo que todos los \(b_x\) no negativos se anulan. Los enlaces de las raíces son superficies cerradas y conexas. A rango cero cada una es una esfera.
 
 
+
+\subsection{¿Qué sólido da la construcción?}
+
+Aquí importa distinguir entre el registro de los cortes y el relleno. En \texttt{Final.direct327} los datos de entrada son la triangulación, una orientación coherente y la igualdad \(b=2g\). La conclusión \texttt{Triples.DirectFilling327} da los tetraedros finales junto con una inyección de los vértices originales. La imagen de cada triángulo inicial es un triángulo expuesto. El mapa de \texttt{Triples.boundaryCopy327} extiende por cero las coordenadas baricéntricas y las recupera por restricción.
+
+La bola inicial es el cono sobre la esfera formada por dos discos. El mapa de \texttt{Handle.terminal\_marked327} lleva la superficie terminal sobre la base del cono. El transporte de cada adjunción de un asa por este mapa da \texttt{Handle.from\_fixed\_ball327}. Tras absorber las dos capas de prismas, \texttt{fullSkin327} identifica toda la frontera del atlas con la superficie marcada. La igualdad \(b=2g\) excluye por paridad un extremo proyectivo adicional.
+
+Para ver por qué la elección del recorrido entre cámaras es irrelevante, consideremos un camino de \(C\) a \(D\). El factor de cruce se calcula a partir de los dos índices de las caras omitidas y de la permutación de pegado. Según \texttt{Seams327.transport}, el producto de los factores es \(w_Cw_D\). En particular, ningún camino cerrado intercambia las hojas. El cambio puntual de etiquetas de \texttt{Seams327.productChart} pasa al cociente en ambos sentidos. Su especialización \texttt{sheetChart327} se proyecta sobre el mismo sólido que lleva la frontera. La prueba de \texttt{Triples.physical327} reúne estos datos. Se obtiene una presentación mediante una bola con asas. Aquí no hace falta clasificar todas las presentaciones PL de un género dado.
+
+Para la construcción relativa, \texttt{Queue.Shell.history327} conserva la historia con rutas y su coste efectivo. En \texttt{Queue.Shell.layers327} la misma historia da el atlas de frontera del Lema 3.1, la tabla inyectiva de caras y las capas de la Proposición 5.1. La superficie marcada se sigue como conjunto. El extremo adicional, cuando existe, conserva las etiquetas de sus caras.
 
 \section{Ciclos binarios de dimensión dos}
 
@@ -217,11 +227,15 @@ En \texttt{Side312}, \texttt{Width.Bags.narrow} conserva la parte menor de cada 
 
 Aplique la cota con \(K=2(k+1)\) y \(k=\operatorname{tw}I(Q)\ge1\). Por integridad se obtiene \(g\le3400k+3399\le6799k\), como en \texttt{FinalWidth.filling}. Para el ancho por separado, \texttt{FinalWidth.typical} admite una fracción excepcional a lo sumo \(2^{-(g+1)}\). La unión con las excepciones de historia de igual cota da la segunda fila. El argumento no da una cota inferior superlineal del volumen de cadenas arbitrarias.
 
+Los dos mínimos de \texttt{Final.minima\_and\_width} pueden alcanzarse en historias distintas. Lo importante es que ambas cotas y las dos estimaciones de ancho valen fuera de un único conjunto excepcional. La definición \texttt{RouteMin.Minima} cuantifica por separado las historias que realizan los dos costes.
+
 \section{Registro de verificación}
 
 La versión congelada R326 usa Lean 4.35.0-rc3 y Mathlib en la revisión \texttt{c55e6e786f49}. La recompilación incluye las adaptaciones de los proyectos del autor sobre Kuratowski y Kotzig en Palomar. Los 1.145 módulos locales se compilaron desde las fuentes, tratando los avisos como errores. Lean y nueve paquetes externos ya estaban compilados. Se contrastaron por separado 9.837 fuentes de las dependencias con los árboles Git fijados.
 
 El censo cubre 18.013 entradas y 18.003 nombres distintos, incluidas declaraciones privadas y generadas. Diez nombres aparecen dos veces. Comprobamos cada aparición a través de sus propias dependencias. Las 6.220 consultas anteriores abarcan 6.210 nombres distintos dentro del censo. Ambos controles solo encontraron \texttt{propext}, \texttt{Classical.choice} y \texttt{Quot.sound}. De los nombres distintos, 1.946 no usan axiomas.
 
-El registro de demostraciones selecciona 82 nombres para la lectura. Los tipos exactos figuran en \texttt{raw/statements.txt} de la versión congelada. Tras extraer el archivo, ejecute \texttt{python3 verify\_freeze.py} para verificar la integridad o \texttt{bash replay.sh} para recompilar y auditar. Certo Math 0.40.0 comprueba por separado los seis certificados racionales incluidos. Las pruebas finitas y las comparaciones con logaritmos reales no intervienen en la auditoría de axiomas de Lean. El Problema 10.1 sigue abierto en este trabajo.
+La primera parte del registro de demostraciones selecciona 82 nombres de R326. Los tipos exactos figuran en \texttt{raw/statements.txt} de la versión congelada. Tras extraer el archivo, ejecute \texttt{python3 verify\_freeze.py} para verificar la integridad o \texttt{bash replay.sh} para recompilar y auditar. Certo Math 0.40.0 comprueba por separado los seis certificados racionales incluidos. Las pruebas finitas y las comparaciones con logaritmos reales no intervienen en la auditoría de axiomas de Lean. El Problema 10.1 sigue abierto en este trabajo.
+
+La extensión R327 contiene nueve módulos. Su módulo de auditoría \texttt{AuditPL} importa \texttt{Direct327}, \texttt{Relative327} y \texttt{JointCosts}. Las 34 consultas en ese entorno incluyen cinco resultados de la base. Un censo separado comprueba con el mismo criterio las 74 declaraciones adicionales, incluidas las generadas. Las dos listas disjuntas suman 18.077 nombres. En el archivo conjunto el guion de reproducción de R327 compila la base antes de la extensión. El archivo \texttt{check/full.json} recoge las huellas de las fuentes y las salidas, junto con las dependencias axiomáticas de cada nombre consultado.
 \end{document}

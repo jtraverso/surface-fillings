@@ -55,7 +55,7 @@
 \raggedright
 Use the manuscript number to find a claim. Each entry gives a Lean name followed by its module and source line in the frozen archive. All declaration names start with \texttt{Filling.}, omitted below. Module names refer to paths under \texttt{src/}. Replace each dot with a slash and append \texttt{.lean}.
 
-The 29 entries below use 82 distinct names. A single line can be a definition or an intermediate step. Read all the lines for the claim together. The companion explains where the geometric interpretation and the estimates with real logarithms enter.
+The first 29 groups use 82 distinct names from R326. The final page adds ten names from the extension. A single line can be a definition or an intermediate step. Read all the lines for the claim together. The companion explains where the geometric interpretation and the estimates with real logarithms enter.
 
 \Needspace{7\baselineskip}\subsection*{Theorem 1.1 · Input and prescribed boundary}
 \texttt{PLInput.Triangulation} \quad \texttt{Filling.PolygonInput 127}\par
@@ -214,6 +214,28 @@ The 29 entries below use 82 distinct names. A single line can be a definition or
 \texttt{Final.envelope} \quad \texttt{Log326 64}\par
 \texttt{Pairs.Closing.linear53} \quad \texttt{Cycles326 155}\par
 
+\clearpage
+\subsection*{Geometric and joint conclusions}
+The following locations are relative to R327. For Lemma 3.1 and Proposition 5.1 the same history gives both the atlas and the volume estimate.
+
+\texttt{Queue.Shell.history327} \quad \texttt{Relative327 15}\par
+\texttt{Queue.Shell.layers327} \quad \texttt{Relative327 61}\par
+
+Theorem 1.2. The fixed ball, transport of signs, the marked boundary and the final tetrahedron count refer to the same solid.
+
+\texttt{Handle.from\_fixed\_ball327} \quad \texttt{MarkedBall 40}\par
+\texttt{Seams327.productChart} \quad \texttt{SeamOrientation 14}\par
+\texttt{sheetChart327} \quad \texttt{Direct327 76}\par
+\texttt{fullSkin327} \quad \texttt{Direct327 106}\par
+\texttt{Triples.boundaryCopy327} \quad \texttt{Direct327 161}\par
+\texttt{Triples.physical327} \quad \texttt{Direct327 235}\par
+\texttt{Final.direct327} \quad \texttt{Direct327 275}\par
+
+Theorem 1.3. Both minima and both width estimates hold outside a single exceptional set.
+
+\texttt{Final.minima\_and\_width} \quad \texttt{JointCosts 13}\par
+
 \subsection*{Limits of the index}
 Remark 5.2 compares the three preceding constructions. Problem 10.1 remains open here. For the exact types and axiom dependencies, see \texttt{raw/statements.txt} and \texttt{endpoints.tsv} under \texttt{05\_formalization/R326}.
+For the extension, see \texttt{R327/check/AuditPL.log} and \texttt{R327/check/census.tsv}.
 \end{document}

@@ -1,6 +1,6 @@
 # Provenance of dependencies
 
-Inside the [frozen source package](R326/surface-fillings-lean-R326.zip), the toolchain (`src/lean-toolchain`) and manifest (`src/lake-manifest.json`) are the pinned files from the base library. The base Lake target builds only the library. Use the replay script (`replay.sh`) for the entire paper, including the later modules through R326.
+Inside the [frozen source package](R326/surface-fillings-lean-R326.zip), the toolchain (`src/lean-toolchain`) and manifest (`src/lake-manifest.json`) are the pinned files from the base library. The base Lake target builds only the library. Use the [integrated replay](R327/replay.sh) to build the base and the PL extension. Both use the same pinned packages.
 
 The nine installed dependency packages contributed 9,837 Lean sources. The [source check](R326/upstream.log) compares those files against the Git blob identifiers at the pinned revisions. This does not authenticate the compiled objects of the toolchain or the external packages. The frozen archive includes the adapted Palomar sources in the local rebuild.
 

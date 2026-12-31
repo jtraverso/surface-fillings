@@ -2,7 +2,7 @@
   "title": "Filling triangulated surfaces with bounded vertex load and the cost of cutting",
   "version": "1.0",
   "status": "DOI_RESERVED",
-  "scope": "R326",
+  "scope": "R326 with the R327 PL extension",
   "languages": [
     "en",
     "es"
@@ -40,7 +40,17 @@
     "licenses": "COPYRIGHT.md",
     "prepare": "03_reproducibility/prepare_release.py",
     "companion_lookup": "02_validation/v1.0/companion_map.log",
-    "root_replay": "02_validation/v1.0/root-replay.log"
+    "root_replay": "02_validation/v1.0/root-replay.log",
+    "lean_combined": "05_formalization/surface-fillings-lean-1.0.zip",
+    "pl_replay": "05_formalization/R327/replay.sh",
+    "pl_checks": "05_formalization/R327/check/full.json",
+    "pl_census": "05_formalization/R327/check/census.tsv",
+    "pl_statements": "05_formalization/R327/check/AuditPL.log",
+    "quantitative_check": "05_formalization/R327/CheckSavings.lean",
+    "release_check": "02_validation/v1.0/RELEASE_CHECK.md",
+    "internal_checks": "02_validation/v1.0/AUDIT_RESULT.json"
   },
-  "repository": "https://github.com/jtraverso/surface-fillings"
+  "repository": "https://github.com/jtraverso/surface-fillings",
+  "base_edition_commit": "9263eb18b480c1590036e494696292a9f1275b3e",
+  "combined_sha256": "5a5d3a8c3ae87f1c36676d55dfc5918644c8c492e9b086f5611773871b92550c"
 }

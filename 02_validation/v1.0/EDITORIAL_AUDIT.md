@@ -1,5 +1,9 @@
 # Internal review · Surface fillings · Preprint 1.0
 
+The [integrated edition check](RELEASE_CHECK.md) supersedes the candidate report below. It records the PL extension, the combined axiom census, the six revised documents and the subsequent source checks. The measurements below refer to the earlier R326 candidate. The linked inventories, indexes and layout reports now describe the integrated edition.
+
+## Historical review of the R326 candidate
+
 **December 30, 2026 · R326 · RELEASE_CANDIDATE**
 **Internal checks PASS · EDITORIAL_DRAFT_WITH_OPEN_GATES**
 

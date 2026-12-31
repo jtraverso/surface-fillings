@@ -425,9 +425,17 @@ Como $t_{2i}=3+\lceil \log_2 i\rceil $, la longitud de corte es a lo sumo $\math
 $$
  576p+112m\le3200(m+2L)+112m=3312m+6400L.
 $$
+Para $g\ge1$ el último corte tiene rango dos. Su precio es $\lambda(2)=108$, mientras que la suma diádica le asigna $108t_2=324$. Basta conservar el menor precio en este corte para obtener $\mathcal D(g)+216\le108J(g)$. Por tanto, si el género es positivo se puede restar $1\,382\,400$ de la última cota del Teorema 1.2.
+
 El control de la carga requiere la redistribución de la Proposición 5.1.
 
 □
+
+**Transporte a través de las caras pegadas.**
+
+La orientación se puede leer directamente en los emparejamientos de caras. A cada cámara tetraédrica $C$ le asignamos el signo $w_C$ de su orientación respecto del orden de sus vértices. Al cruzar una cara emparejada de $C$ a $D$, el signo que hace que las orientaciones inducidas en la cara sean opuestas es $w_Cw_D$. A lo largo de un camino de $C$ a $E$ el producto de estos factores es $w_Cw_E$, pues cada signo intermedio aparece dos veces.
+
+El mismo cálculo describe el cociente en una arista o un vértice donde concurren varias caras. Tomamos dos copias de cada cámara, etiquetadas por $s=\pm1$, y multiplicamos la etiqueta por el signo de cruce en cada pegado. La nueva etiqueta $w_Cs$ coincide a ambos lados de cada cara emparejada. Al repetir el cambio se recupera la etiqueta original. Ambos cambios son continuos en cada copia y pasan a los cocientes. Así, el espacio obtenido al levantar los pegados es el producto del sólido por un espacio de dos puntos, incluso sobre los puntos con varios representantes.
 
 **Observación 5.2 · Elección del volumen**
 
@@ -1083,7 +1091,7 @@ El Teorema 1.1 da esta conclusión cuando $b\log(2+b)\le c m$, con una constante
 Para un 2-ciclo real orientado $Z$ de masa $m>0$, tomamos $N=\lceil m\rceil$ vértices nuevos. Promediamos los $N$ conos sobre $Z$, uno desde cada vértice. Como $\partial(a*Z)=Z-a*\partial Z$, esta cadena tiene frontera $Z$ y masa $m$. Al medir la carga por la suma de valores absolutos de los coeficientes, cada vértice antiguo conserva su carga original y cada nuevo tiene carga $m/N\le1$. El soporte puede contener $N$ veces tantos tetraedros como un solo cono. Además un ciclo binario puede carecer de orientación coherente en su soporte. El cálculo del promedio se refiere solo a cadenas reales ponderadas. No establece una brecha de relajación para el problema binario.
 
 ## Verificación formal
-El registro de demostraciones vincula los resultados del artículo con 82 declaraciones del archivo R326 verificadas con Lean 4.35.0-rc3. Recompilamos desde las fuentes los 1.145 módulos locales y examinamos las dependencias axiomáticas de los 18.003 nombres distintos, incluidos los generados por Lean. Solo aparecen `propext`, `Classical.choice` y `Quot.sound`. La guía distingue los certificados geométricos de su interpretación en la categoría PL y explica cómo se deducen las cotas del texto a partir de las desigualdades enteras.
+La formalización en Lean da el relleno binario, el relleno directo por una bola con $g$ asas y los dos mínimos del Teorema 1.3 sobre el mismo conjunto de tipos. Para el relleno directo, el certificado incluye la frontera marcada y el producto de dos hojas descrito antes. La guía detalla el modelo geométrico y el paso de las estimaciones enteras a los logaritmos reales. Compilamos 1.145 módulos de base y nueve módulos adicionales con Lean 4.35.0-rc3. El censo de 18.077 nombres locales distintos solo encontró `propext`, `Classical.choice` y `Quot.sound`.
 
 ## Agradecimientos
 El autor agradece profundamente a su esposa María Paz y a sus hijos Lucas, Juan Cristóbal, Francisca, Raimundo y Benjamín su amor, paciencia y apoyo.

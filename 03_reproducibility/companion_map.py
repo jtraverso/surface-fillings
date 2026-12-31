@@ -22,6 +22,7 @@ def ensure(condition, detail):
         raise ValueError(detail)
 
 def location(row):
+    if row.get('extension'): return 'R327/'+row['module']+'.lean:'+row['line']
     return 'src/' + row['module'].replace('.', '/') + '.lean:' + row['line']
 
 def main():
@@ -55,10 +56,24 @@ def main():
         for e in endpoints:
             ensure(e['module'] in visited, e)
         ensure('c55e6e786f49' in archive('FREEZE.json'), 'Mathlib revision')
+    for mod in read(base/'R327/modules.txt').splitlines():
+        modules.add(mod)
+    for line in read(base/'R327/check/census.tsv').splitlines():
+        r=line.split('\t')
+        if r[0]=='DECL' and int(r[2]):
+            names[r[4]]=dict(name=r[4],module=r[1],line=r[2],extension=True)
+    todo=['AuditPL']
+    while todo:
+        mod=todo.pop()
+        if mod in visited: continue
+        visited.add(mod)
+        for dep in re.findall(r'^import\s+([\w.]+)', read(base/'R327'/(mod+'.lean')),re.M):
+            if dep in modules and dep not in visited: todo.append(dep)
+    ensure(all(m in visited for m in read(base/'R327/modules.txt').splitlines()),'AuditPL closure')
     # Explicitly recognize commands, metadata, syntax, and the namespace reference.
     other = {'Filling.', 'Quotient F.shape', 'FirstMesh', 'c55e6e786f49', 'propext',
              'Classical.choice', 'Quot.sound', 'python3 verify_freeze.py',
-             'raw/statements.txt', 'bash replay.sh'}
+             'check/full.json', 'raw/statements.txt', 'bash replay.sh'}
     ensure(other <= set(ids), 'Update non-declaration references')
     declarations, files = [], []
     for tag in sorted(set(ids) - other):
@@ -72,7 +87,7 @@ def main():
         declarations.append((tag, row['name'], location(row)))
     print('PASS matching identifiers in both companions:', len(ids), 'occurrences each')
     print('PASS formalization index:', len(table), 'rows,', len(set(table)), 'distinct locations')
-    print('PASS endpoint modules reachable from Final326 without Audit326')
+    print('PASS base endpoints through Final326 and extension through AuditPL')
     print('Module references:', ', '.join(files))
     print('Distinct declaration references:', len(declarations))
     print('printed\tLean name\tarchive location')
@@ -81,3 +96,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

@@ -1,0 +1,192 @@
+{
+  "state": "PASS",
+  "version": "Lean (version 4.35.0-rc3, x86_64-w64-windows-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)",
+  "modules": {
+    "SeamWalk": {
+      "source": "0bad6654a67917ca80abfd5c96687ea75215de6b51e1b75c0e61d6741961ad2e",
+      "output": "63def447b01d42677715b32d5c8da8510d899bd99129c404cda8da7406b2a731"
+    },
+    "RelativeCost": {
+      "source": "e41195a0a942b5e4926fd7e481c177b96971c77f451e92b7e8f97c442820f894",
+      "output": "35924158901aa25ffa41c26e1ee7241000db5278aaf43221d8e2630d46a8ae88"
+    },
+    "RouteMin": {
+      "source": "fbe42a78098b26d68c7eecd063cadca57891fec8529a500215fcba99c01d7949",
+      "output": "51d1685c9c310dc1130279c4441a8539d450c69464b0f3e26490c25417769d8b"
+    },
+    "SeamOrientation": {
+      "source": "62b7734a908bd6f12feae2ed2062799aaa365f3aeba1c16823e1cba39645f626",
+      "output": "f445cc6613f6c70e7e095191e2a47e922b4b9d9d59b0963750c8b38e919b4b3e"
+    },
+    "MarkedBall": {
+      "source": "8b3c88ed346ca759f1c4978bbfd60310bbefc021d2d35bc1c1491b621fa056a5",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Direct327": {
+      "source": "75a12d92045a4b06a4bdc0ee74282c2a1d4d990d53ed49bd6cf0f5de36861dc9",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Relative327": {
+      "source": "07340ded9428bf8eae1a1548fc8a7ba0c10cf4eb142ab8abaca63ac5524a938b",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "JointCosts": {
+      "source": "dba86b4868ee9eb54b0e9bbcd3ee94d3b6056767336a45fc82dbbcaefc747fc0",
+      "output": "430173449eab10eaf67fe36d988ce5744376593b871a8d0e8b2fd493dcf73fbe"
+    },
+    "AuditPL": {
+      "source": "86944779d153196a14283b34960ee5bb182531ab3da0b763f4a072b69c8db99c",
+      "output": "f709b5ac5f9df98b54ea457b29307afc54556f4a73313e69a41bd4b2c5b2e371"
+    }
+  },
+  "queries": {
+    "Filling.Seams327.transport": [
+      "propext"
+    ],
+    "Filling.Seams327.no_reversal": [
+      "propext"
+    ],
+    "Filling.Seams327.independent": [
+      "propext"
+    ],
+    "Filling.Seams327.face_mul": [
+      "propext"
+    ],
+    "Filling.Seams327.cross_step": [
+      "propext"
+    ],
+    "Filling.Seams327.involution": [
+      "propext"
+    ],
+    "Filling.Seams327.sheet": [
+      "propext"
+    ],
+    "Filling.Seams327.boundary": [
+      "propext"
+    ],
+    "Filling.Seams327.splitOver": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.RelativeCost.layers": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.RouteMin.two_costs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Seams327.productChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Final.minima_and_width": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Seams327.square": [],
+    "Filling.sheetChart327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Space.Directs.step327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Space.Directs.sheet327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Space.Directs.boundary327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Space.Directs.no_flip327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Handle.terminal_marked327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Handle.Handles.rebase327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Handle.from_fixed_ball327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.fullSkin327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Triples.boundaryCopy327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Triples.physical327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Final.direct327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Queue.Shell.history327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Queue.Shell.layers327": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.RouteMin.least": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Queue.Shell.surface326": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Queue.Shell.a9_full326": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Final.direct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Final.joint_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Filling.Pairs.Closing.adaptive53": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

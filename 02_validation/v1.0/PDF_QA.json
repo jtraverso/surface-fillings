@@ -16,7 +16,7 @@
     "status": "PASS"
   },
   "companion-en": {
-    "pages": 6,
+    "pages": 7,
     "labels": 0,
     "cited": 0,
     "warnings": [],
@@ -24,7 +24,7 @@
     "status": "PASS"
   },
   "companion-es": {
-    "pages": 6,
+    "pages": 7,
     "labels": 0,
     "cited": 0,
     "warnings": [],
@@ -32,7 +32,7 @@
     "status": "PASS"
   },
   "ledger-en": {
-    "pages": 5,
+    "pages": 6,
     "labels": 0,
     "cited": 0,
     "warnings": [],
@@ -40,7 +40,7 @@
     "status": "PASS"
   },
   "ledger-es": {
-    "pages": 5,
+    "pages": 6,
     "labels": 0,
     "cited": 0,
     "warnings": [],

@@ -108,7 +108,7 @@ In \texttt{Final.direct} the hypotheses give a coherent integral orientation of 
 \[
  L\le \mathcal D(g),\qquad 576p+112m\le3312m+6400\mathcal D(g).
 \]
-The term \(112m\) pays for the exterior collar. The manuscript interprets the specified PL attachments as a handlebody with the original boundary triangulation. The identification with the standard handlebody is a step in the paper. Orientability of the boundary rules out a twisted attachment along any of the \(g\) handles of the ball. The certificate gives no uniform load bound for this construction. The dyadic estimate \texttt{Final.oriented\_savings} bounds the genus term by \(691200J(g)\) in the notation of Theorem 1.2. Alternatively, \texttt{Final.envelope} bounds it by \(1196800g u(g)\).
+The exterior collar costs \(112m\). For \(g\ge1\), \texttt{Final.oriented\_savings} retains the difference \(324-108=216\) at rank two. Multiplying by \(6400\) reduces the estimate \(691200J(g)\) by \(1382400\). The alternative estimate in \texttt{Final.envelope} is \(1196800g u(g)\). Neither estimate imposes a load bound.
 
 
 \subsection{Geometry and marks}
@@ -125,6 +125,16 @@ One can check the local manifold condition during the gluing. In the double acro
 The factor 24 counts the new chambers over each first flag. Each contributes one triangle to a root link. The other links are subdivisions of spheres around faces of positive dimension. On sewing a pair of patches, affected protected classes meet their partners in distinct pairs. In the double a class has two lifts unless it reaches a free face. Only paired classes still meeting the free boundary contribute to the drop. If \(r\) drops by \(j_0\), then \(v\) drops by at most \(2j_0\). Each lost incidence projects to a lost root and is specified by one of the two rim directions there. At an edge midpoint these choices are its endpoints. For a closed component there is no rim. This preserves \(24|C|+4r\le2v\), so all the nonnegative \(b_x\) vanish. The root links are connected closed surfaces. Rank zero makes each of them a sphere.
 
 
+
+\subsection{Which solid does the construction give?}
+
+The distinction between a record of the cuts and a filling matters here. In \texttt{Final.direct327} the input consists of the triangulation, a coherent orientation, and the equation \(b=2g\). The conclusion \texttt{Triples.DirectFilling327} gives the final tetrahedra together with an injection of the original vertices. The image of each input triangle is an exposed triangle. The map in \texttt{Triples.boundaryCopy327} extends barycentric coordinates by zero and recovers them by restriction.
+
+The starting ball is the cone over the sphere made of two disks. The map in \texttt{Handle.terminal\_marked327} takes the terminal surface onto the base of this cone. Transporting each handle attachment along that map gives \texttt{Handle.from\_fixed\_ball327}. After the two prism layers have been absorbed, \texttt{fullSkin327} identifies the whole boundary of the atlas with the marked surface. The parity equation \(b=2g\) excludes any additional projective end.
+
+To see why a choice of route through the chambers is immaterial, consider a walk from \(C\) to \(D\). The crossing factor is computed from the two omitted face indices and the gluing permutation. The product of the factors is \(w_Cw_D\) by \texttt{Seams327.transport}. In particular, a closed walk never interchanges the sheets. The pointwise relabeling in \texttt{Seams327.productChart} descends through the quotient in both directions. Its specialization \texttt{sheetChart327} lies over the same solid that carries the boundary. The proof in \texttt{Triples.physical327} assembles these data. This is a presentation by a ball and attached handles. A classification of all PL presentations of a fixed genus is unnecessary here.
+
+For the relative construction, \texttt{Queue.Shell.history327} retains the routed history and its actual cost. In \texttt{Queue.Shell.layers327} the same history supplies the boundary atlas of Lemma 3.1, the injective face table and the layers of Proposition 5.1. The marked surface is tracked as a set. The extra end, when present, retains its face labels.
 
 \section{Binary two-cycles}
 
@@ -214,11 +224,15 @@ In \texttt{Side312}, \texttt{Width.Bags.narrow} keeps the smaller side of every 
 
 Apply the layout bound with \(K=2(k+1)\) and \(k=\operatorname{tw}I(Q)\ge1\). Integrality gives \(g\le3400k+3399\le6799k\), as in \texttt{FinalWidth.filling}. For width alone, \texttt{FinalWidth.typical} allows an exceptional fraction of at most \(2^{-(g+1)}\). Combining this set with the history exceptions of the same size gives the second row. This argument supplies no superlinear lower bound for the volume of arbitrary chains.
 
+The two minima in \texttt{Final.minima\_and\_width} need not be attained by the same history. The point is that both bounds and both width estimates hold outside one exceptional set. The definition \texttt{RouteMin.Minima} quantifies separately over the histories realizing the two costs.
+
 \section{Verification record}
 
 The R326 snapshot uses Lean 4.35.0-rc3 and Mathlib at revision \texttt{c55e6e786f49}. The local rebuild includes the adaptations of the author's Kuratowski and Kotzig projects from Palomar. All 1,145 local modules were compiled from source, with warnings treated as errors. Lean and nine external packages were already compiled. A separate comparison checked 9,837 dependency sources against the pinned Git trees.
 
 The census covers 18,013 entries and 18,003 distinct names, including private and generated declarations. Ten names occur twice. We checked each occurrence through its own dependencies. The 6,220 earlier queries cover 6,210 distinct names within that census. Both checks found only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Of the distinct names, 1,946 use no axioms.
 
-The proof ledger selects 82 names for reading. To see their exact types, open \texttt{raw/statements.txt} in the snapshot. After extracting the archive, run \texttt{python3 verify\_freeze.py} for the integrity check or \texttt{bash replay.sh} for a new build and audit. Certo Math 0.40.0 checks the six supplied rational certificates separately. The finite tests and the real logarithm comparisons play no role in Lean's axiom checks. Problem 10.1 remains open in this paper.
+The base section of the proof ledger selects 82 names from R326. To see their exact types, open \texttt{raw/statements.txt} in the snapshot. After extracting the archive, run \texttt{python3 verify\_freeze.py} for the integrity check or \texttt{bash replay.sh} for a new build and audit. Certo Math 0.40.0 checks the six supplied rational certificates separately. The finite tests and the real logarithm comparisons play no role in Lean's axiom checks. Problem 10.1 remains open in this paper.
+
+The extension in R327 has nine modules. Its audit root \texttt{AuditPL} imports \texttt{Direct327}, \texttt{Relative327}, and \texttt{JointCosts}. The 34 queries in that environment include five results from the base. A separate census checks all 74 additional declarations, including generated ones, under the same axiom policy. The two disjoint lists contain 18,077 names in total. In the combined archive the replay script in R327 builds the base before the extension. The file \texttt{check/full.json} records the source and output hashes and the axiom dependencies of each queried name.
 \end{document}

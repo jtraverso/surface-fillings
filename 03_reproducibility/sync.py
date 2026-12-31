@@ -25,6 +25,13 @@ for row in rows(f/'manuscripts.tsv'):
         suffix=r'\\\small\href{https://doi.org/'+meta['doi']+'}{DOI '+meta['doi']+r'}\\\href{'+meta['repository']+r'}{\nolinkurl{'+meta['repository']+'}}'
         assert text.count(suffix)==1
         text=text.replace(suffix,'')
+    # Reverse only the reviewed PL insertions, retaining the earlier research comparison.
+    lines = text.splitlines(keepends=True)
+    for entry in reversed(json.loads(read(v/'PL_EDITS.json'))[name]):
+        a,b=entry['start'],entry['stop']
+        assert lines[a:b]==entry['replacement']
+        lines[a:b]=entry['previous']
+    text=''.join(lines)
     original=text.splitlines(keepends=True)
     for edit in reversed(patch[name]):
         a,b=edit['start'],edit['stop']
@@ -55,12 +62,18 @@ for row in rows(f/'manuscripts.tsv'):
     pattern=r'\\begin\{(theorem|lemma|proposition|definition|corollary|problem|remark|proof|equation|table|figure|thebibliography)\}.*?\\end\{\1\}|\\\[.*?\\\]'
     for j,m in enumerate(re.finditer(pattern,research,re.S)):
         protected.append((lang+str(j+1),m[1] or 'display',sha(m[0])))
+    extra={r[4].removeprefix('Filling.'): r[1]+' '+r[2] for r in
+           (line.split('\t') for line in read(f.parent/'R327/check/census.tsv').splitlines()) if r[0]=='DECL'}
+    add=['Queue.Shell.history327','Queue.Shell.layers327','Handle.from_fixed_ball327',
+         'Seams327.productChart','sheetChart327','fullSkin327','Triples.boundaryCopy327',
+         'Triples.physical327','Final.direct327','Final.minima_and_width']
+    targets=expected+[(n,extra[n]) for n in add]
     ledger = read(root/'06_proof_ledger'/('ledger-'+lang+'.tex'))
     entries = re.findall(r'\\texttt\{([^}]+)\} \\quad \\texttt\{([^}]+)\}',ledger.replace(r'\_','_'))
-    assert entries==expected,(lang,len(entries))
+    assert entries==targets,(lang,len(entries))
     md = read(root/'06_proof_ledger'/('ledger-'+lang+'.md'))
-    assert re.findall(r'\x60([^\x60]+)\x60 · \x60([^\x60]+)\x60',md)==expected,lang
-    print('PASS',name,'recovered',row['sha256'],'and checked the displays, constants, editorial patch and 99 ledger entries.')
+    assert re.findall(r'\x60([^\x60]+)\x60 · \x60([^\x60]+)\x60',md)==targets,lang
+    print('PASS',name,'recovered',row['sha256'],'and checked the displays, constants, editorial patch and 109 ledger entries.')
 assert protected==[(e['id'],e['type'],e['sha256']) for e in rows(v/'protected.tsv')]
 assert len(protected)==140
-print('PASS. 140 protected blocks. Both ledgers follow the 29 groups of the R326 index.')
+print('PASS. 140 protected blocks. Both ledgers follow the 29 groups of the R326 index and ten R327 locations.')

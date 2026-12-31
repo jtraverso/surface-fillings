@@ -1,10 +1,18 @@
-# Formalization index · R326
+# Formalization index · Preprint 1.0
 
-Unpack the [Lean project](R326/surface-fillings-lean-R326.zip) and read each location relative to the extracted project. The 99 entries below cover 82 distinct names. Repeated entries indicate different uses of the same statement. The [printed statements](R326/raw/statements.txt) and [axiom census](R326/audit/audit.json) are available separately. The [companion](companion-en.md) distinguishes statements in Lean from the geometric arguments in the article.
+The [combined archive](surface-fillings-lean-1.0.zip) contains the [base snapshot](R326/surface-fillings-lean-R326.zip) and the [extension](R327). The two parts of the proof ledger give 109 locations for 92 distinct names. For source locations of the abbreviated names in both companions see the [lookup table](../02_validation/v1.0/companion_map.log).
 
-For names abbreviated in either companion, the [companion lookup table](../02_validation/v1.0/companion_map.log) gives the full Lean name, file and line. It also lists the modules cited directly. The [root check](../02_validation/v1.0/root-replay.log) reproduced all 82 statements using Final326 alone.
+## PL construction and common exceptional set
 
-The original [freeze inventory](R326/SHA256SUMS) includes historical links to the private development repository. No such access is needed to read or verify the extracted files.
+- [History and relative filling](R327/Relative327.lean) retain one witness across Proposition 2.3, Lemma 3.1 and Proposition 5.1.
+- [The marked starting ball](R327/MarkedBall.lean), [transport across faces](R327/SeamWalk.lean) and [the quotient chart](R327/SeamOrientation.lean) give the ingredients for [Theorem 1.2](R327/Direct327.lean#L275). The [positive-genus check](R327/CheckSavings.lean) applies the saving to that same witness.
+- [The two minima](R327/RouteMin.lean) and [the joint conclusion](R327/JointCosts.lean#L13) give Theorem 1.3 outside one exceptional set.
+
+The [integrated audit](R327/AuditPL.lean) prints definitions, types and dependencies in its [output](R327/check/AuditPL.log). The [extension census](R327/check/census.tsv) gives the source module and line for each named declaration with a recorded location. Ten of these names appear in the final group of the [proof ledger](../06_proof_ledger/ledger-en.md).
+
+## Base snapshot
+
+Read each location below relative to the extracted R326 project. The 99 entries cover 82 distinct names. The [printed statements](R326/raw/statements.txt) and [axiom census](R326/audit/audit.json) are available separately. The [base check](../02_validation/v1.0/root-replay.log) reproduced all 82 statements using Final326 alone. The embedded R326 documentation predates this edition. Its historical links to the development repository are unnecessary for verification.
 
 ## Theorem 1.1 · Input and prescribed boundary
 

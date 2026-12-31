@@ -1,0 +1,83 @@
+MODULE	MarkedBall	3
+DECL	MarkedBall	31	theorem	Filling.Handle.Handles.rebase327	Classical.choice,Quot.sound,propext
+DECL	MarkedBall	12	theorem	Filling.Handle.terminal_marked327	Classical.choice,Quot.sound,propext
+DECL	MarkedBall	40	theorem	Filling.Handle.from_fixed_ball327	Classical.choice,Quot.sound,propext
+MODULE	SeamWalk	37
+DECL	SeamWalk	127	theorem	Filling.Seams327.twice	propext
+DECL	SeamWalk	0	theorem	Filling.Seams327.turn.eq_1	
+DECL	SeamWalk	0	constructor	Filling.Seams327.Walk.below.point	
+DECL	SeamWalk	41	theorem	Filling.Seams327.independent	propext
+DECL	SeamWalk	61	theorem	Filling.Seams327.face_mul	propext
+DECL	SeamWalk	9	constructor	Filling.Seams327.Walk.point	
+DECL	SeamWalk	0	theorem	Filling.Seams327.face._proof_1	propext
+DECL	SeamWalk	76	theorem	Filling.Seams327.involution	propext
+DECL	SeamWalk	12	constructor	Filling.Seams327.Walk.back	
+DECL	SeamWalk	8	definition	Filling.Seams327.Walk.recOn	
+DECL	SeamWalk	0	theorem	Filling.Seams327.face.eq_1	propext
+DECL	SeamWalk	81	definition	Filling.Seams327.Crossing	propext
+DECL	SeamWalk	0	recursor	Filling.Seams327.Walk.below.rec	
+DECL	SeamWalk	125	definition	Filling.Seams327.turn	
+DECL	SeamWalk	138	definition	Filling.Seams327.join	
+DECL	SeamWalk	19	theorem	Filling.Seams327.square	
+DECL	SeamWalk	140	definition	Filling.Seams327.liftJoin	
+DECL	SeamWalk	0	inductive	Filling.Seams327.Walk.below	
+DECL	SeamWalk	0	constructor	Filling.Seams327.Walk.below.across	
+DECL	SeamWalk	0	theorem	Filling.Seams327.Walk.brecOn	
+DECL	SeamWalk	0	definition	Filling.Seams327.Walk.below.casesOn	
+DECL	SeamWalk	66	theorem	Filling.Seams327.cross_step	propext
+DECL	SeamWalk	151	theorem	Filling.Seams327.splitOver	Quot.sound,propext
+DECL	SeamWalk	8	definition	Filling.Seams327.Walk.casesOn	
+DECL	SeamWalk	144	definition	Filling.Seams327.SplitOver	
+DECL	SeamWalk	37	theorem	Filling.Seams327.no_reversal	propext
+DECL	SeamWalk	104	theorem	Filling.Seams327.boundary	propext
+DECL	SeamWalk	23	theorem	Filling.Seams327.transport	propext
+DECL	SeamWalk	8	inductive	Filling.Seams327.Walk	
+DECL	SeamWalk	130	theorem	Filling.Seams327.move_turn	
+DECL	SeamWalk	0	constructor	Filling.Seams327.Walk.below.back	
+DECL	SeamWalk	57	definition	Filling.Seams327.face	propext
+DECL	SeamWalk	10	constructor	Filling.Seams327.Walk.across	
+DECL	SeamWalk	0	theorem	Filling.Seams327.cross.eq_1	propext
+DECL	SeamWalk	91	theorem	Filling.Seams327.sheet	propext
+DECL	SeamWalk	8	recursor	Filling.Seams327.Walk.rec	
+DECL	SeamWalk	59	definition	Filling.Seams327.cross	propext
+MODULE	SeamOrientation	1
+DECL	SeamOrientation	14	theorem	Filling.Seams327.productChart	Classical.choice,Quot.sound,propext
+MODULE	Direct327	21
+DECL	Direct327	235	theorem	Filling.Triples.physical327	Classical.choice,Quot.sound,propext
+DECL	Direct327	154	definition	Filling.Triples.BoundaryCopy327	Classical.choice,Quot.sound,propext
+DECL	Direct327	0	theorem	Filling.Triples.physical327._proof_1_1	Classical.choice,Quot.sound,propext
+DECL	Direct327	161	theorem	Filling.Triples.boundaryCopy327	Classical.choice,Quot.sound,propext
+DECL	Direct327	106	theorem	Filling.fullSkin327	Classical.choice,Quot.sound,propext
+DECL	Direct327	13	definition	Filling.Space.crossSign327	Classical.choice,Quot.sound,propext
+DECL	Direct327	26	theorem	Filling.Space.Directs.step327	Classical.choice,Quot.sound,propext
+DECL	Direct327	32	theorem	Filling.Space.Directs.no_flip327	Classical.choice,Quot.sound,propext
+DECL	Direct327	0	theorem	Filling.fullSkin327._proof_1_1	Quot.sound,propext
+DECL	Direct327	275	theorem	Filling.Final.direct327	Classical.choice,Quot.sound,propext
+DECL	Direct327	100	definition	Filling.FullSkin327	Classical.choice,Quot.sound,propext
+DECL	Direct327	0	theorem	Filling.Triples.physical327._proof_1_2	Classical.choice,Quot.sound,propext
+DECL	Direct327	76	theorem	Filling.sheetChart327	Classical.choice,Quot.sound,propext
+DECL	Direct327	226	definition	Filling.Triples.DirectFilling327	Classical.choice,Quot.sound,propext
+DECL	Direct327	38	theorem	Filling.Space.Directs.sheet327	Classical.choice,Quot.sound,propext
+DECL	Direct327	0	theorem	Filling.Final.direct327._proof_1_1	Classical.choice,Quot.sound,propext
+DECL	Direct327	209	definition	Filling.Triples.SignedCore327	Classical.choice,Quot.sound,propext
+DECL	Direct327	17	definition	Filling.Space.portSign327	Classical.choice,Quot.sound,propext
+DECL	Direct327	70	definition	Filling.SheetChart327	Classical.choice,Quot.sound,propext
+DECL	Direct327	47	theorem	Filling.Space.Directs.boundary327	Classical.choice,Quot.sound,propext
+DECL	Direct327	20	definition	Filling.Space.SeamWalk327	Classical.choice,Quot.sound,propext
+MODULE	RelativeCost	2
+DECL	RelativeCost	0	theorem	Filling.RelativeCost.layers._proof_1_1	Quot.sound,propext
+DECL	RelativeCost	5	theorem	Filling.RelativeCost.layers	Quot.sound,propext
+MODULE	Relative327	5
+DECL	Relative327	35	definition	Filling.Queue.Shell.LayersResult327	Classical.choice,Quot.sound,propext
+DECL	Relative327	0	theorem	Filling.Queue.Shell.LayersResult327._proof_1	Classical.choice,Quot.sound,propext
+DECL	Relative327	61	theorem	Filling.Queue.Shell.layers327	Classical.choice,Quot.sound,propext
+DECL	Relative327	0	theorem	Filling.Queue.Shell.history327._proof_1_1	Classical.choice,Quot.sound,propext
+DECL	Relative327	15	theorem	Filling.Queue.Shell.history327	Classical.choice,Quot.sound,propext
+MODULE	RouteMin	3
+DECL	RouteMin	9	theorem	Filling.RouteMin.least	Classical.choice,Quot.sound,propext
+DECL	RouteMin	18	theorem	Filling.RouteMin.two_costs	Classical.choice,Quot.sound,propext
+DECL	RouteMin	5	definition	Filling.RouteMin.Minima	
+MODULE	JointCosts	2
+DECL	JointCosts	0	theorem	Filling.Final.minima_and_width._proof_1_1	Classical.choice,Quot.sound,propext
+DECL	JointCosts	13	theorem	Filling.Final.minima_and_width	Classical.choice,Quot.sound,propext
+MODULE	AuditPL	0

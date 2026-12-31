@@ -1,0 +1,217 @@
+def Filling.Triples.DirectFilling327 : {I V : Type} → [Fintype I] → [Fintype V] → Filling.Triples I V → ℕ → ℕ → Prop :=
+fun {I V} [Fintype I] [Fintype V] T g cost =>
+  ∃ D W x,
+    ∃ (_ : Finite W),
+      ∃ a ι,
+        have r := fun i k => ι (T.v i k);
+        have U := Filling.Handle.marked285 a r;
+        Fintype.card D ≤ cost ∧
+          Filling.Solid a ∧
+            Filling.Exposed a r ∧
+              T.BoundaryCopy327 a ι ∧
+                Filling.Handle.HasPL284 U Subtype.val ∧
+                  Filling.Handle.Trace285 U Subtype.val g ∧
+                    Filling.Handle.Handles Filling.Product.FloorMark.Zero.PLball
+                        (Set.range Filling.Product.FloorMark.Zero.basePoint) (↑(Filling.Product.FloorMark.poly a)) U g ∧
+                      T.SignedCore327 a r
+def Filling.Triples.SignedCore327 : {I V : Type} →
+  [Fintype I] →
+    [Fintype V] → Filling.Triples I V → {D W : Type} → (D → Filling.Flags.R → W) → (I → Filling.Space.Tri W) → Prop :=
+fun {I V} [Fintype I] [Fintype V] T {D W} a r =>
+  ∃ J K x x_1 s N e u,
+    Filling.Product.FloorMark.ModelChart s N u ∧
+      ⇑(e.trans u) '' Filling.Handle.marked285 a r = Filling.Product.FloorMark.surfaceImage N ∧
+        (Filling.Product.FloorMark.Tiled fun t => (↑t, ↑(e t))) ∧
+          (Filling.Product.FloorMark.Tiled fun t => (↑t, ↑(e.symm t))) ∧
+            Filling.Product.FloorMark.Presents s N ∧
+              ConnectedSpace N.X ∧
+                Filling.Product.FloorMark.BoundaryAtlas s N ∧
+                  Filling.Product.FloorMark.OriginalPL s N T.v ∧
+                    Filling.Product.FloorMark.ExactComponents N ∧
+                      Filling.FullSkin327 s a r ∧
+                        (∀ (x : J) (d : ℤ), Filling.Space.SeamWalk327 s x x d → d = 1) ∧
+                          ∀ (z : T.Fundamental),
+                            ∃ w b,
+                              Filling.Space.Directs s w b ∧
+                                Filling.SheetChart327 s N w (e.trans u) ∧
+                                  (∀ (i : I), b (Sum.inl i) = z.sign i) ∧
+                                    ∀ (i j : I) (d : ℤ),
+                                      Filling.Space.SeamWalk327 s (s.slot (Sum.inl (Sum.inl i))).1
+                                          (s.slot (Sum.inl (Sum.inl j))).1 d →
+                                        z.sign i * z.sign j =
+                                          d *
+                                            (Filling.Space.portSign327 s (Sum.inl i) *
+                                              Filling.Space.portSign327 s (Sum.inl j))
+def Filling.Triples.BoundaryCopy327 : {I V : Type} →
+  [Fintype V] → Filling.Triples I V → {D W : Type} → (D → Filling.Flags.R → W) → (V ↪ W) → Prop :=
+fun {I V} [Fintype V] T {D W} a ι =>
+  ∃ H,
+    (∀ (x : ↑(Filling.Flags.RealPatch T.v)), ↑↑(H x) = Filling.Product.FloorMark.extendBy ⇑ι ↑x) ∧
+      (Filling.Product.FloorMark.Tiled fun x => (↑x, ↑↑(H x))) ∧
+        Filling.Product.FloorMark.Tiled fun y => (↑↑y, ↑(H.symm y))
+def Filling.FullSkin327 : {I J K D W : Type} →
+  {r : ℕ} →
+    [Fintype J] →
+      Filling.Space.Scheme J (Filling.Triples.Ports I r) K →
+        (D → Filling.Flags.R → W) → (I → Filling.Space.Tri W) → Prop :=
+fun {I J K D W} {r} [Fintype J] s a v =>
+  (Filling.Flags.first s).LocalAtlas ∧
+    ∃ F,
+      Filling.Product.FloorMark.GraphPL F ∧
+        ∀ (p : ↑(Filling.Product.FloorMark.poly a)),
+          p ∈ Filling.Handle.marked285 a v ↔ ↑(F p) ∈ (Filling.Flags.first s).skin
+def Filling.SheetChart327 : {J B K X : Type} →
+  [inst : TopologicalSpace X] →
+    Filling.Space.Scheme J B K → (N : Filling.Product.FloorMark.Model J B) → (J → ℤ) → X ≃ₜ N.X → Prop :=
+fun {J B K X} [TopologicalSpace X] s N w e =>
+  ∃ H,
+    ∀ (x : Filling.Product.FloorMark.Body J) (b : Bool),
+      H
+          (Quot.mk (Filling.Seams327.liftJoin (Filling.Product.FloorMark.pairAt s) (Filling.Space.crossSign327 s))
+            (x, b)) =
+        (e.symm (N.read x), Filling.Seams327.turn (w x.1) b)
+inductive Filling.Seams327.Walk : {J K : Type} → (K → J) → (K → J) → (K → ℤ) → J → J → ℤ → Prop
+number of parameters: 6
+constructors:
+Filling.Seams327.Walk.point : ∀ {J K : Type} {left right : K → J} {label : K → ℤ} (x : J),
+  Filling.Seams327.Walk left right label x x 1
+Filling.Seams327.Walk.across : ∀ {J K : Type} {left right : K → J} {label : K → ℤ} {x : J} {r : ℤ} (i : K),
+  Filling.Seams327.Walk left right label x (left i) r → Filling.Seams327.Walk left right label x (right i) (r * label i)
+Filling.Seams327.Walk.back : ∀ {J K : Type} {left right : K → J} {label : K → ℤ} {x : J} {r : ℤ} (i : K),
+  Filling.Seams327.Walk left right label x (right i) r → Filling.Seams327.Walk left right label x (left i) (r * label i)
+def Filling.RouteMin.Minima : (ℕ → ℕ → ℕ → Prop) → ℕ → ℕ → Prop :=
+fun route l p => (∃ a i, route l a i) ∧ (∃ b j, route b p j) ∧ ∀ (a b i : ℕ), route a b i → l ≤ a ∧ p ≤ b
+def Filling.Queue.Shell.finish292 : {W J K I X : Type} →
+  {k : ℕ} →
+    [Fintype I] →
+      [Fintype W] →
+        (S : Filling.Space.Scheme J (Filling.Triples.Ports I k) K) →
+          (I → Filling.Space.Tri X) →
+            (W → Filling.Flags.R → Filling.Queue.Shell.World288 (Option (Filling.Flags.first S).Vertex)) → ℕ → Prop :=
+fun {W J K I X} {k} [Fintype I] [Fintype W] S v b L =>
+  ∃ f,
+    Filling.Product.FloorMark.LayerChart b (Filling.Flags.roof v) (Filling.Queue.Shell.outside292 S) f ∧
+      ∃ g,
+        Filling.Product.FloorMark.LayerChart (Filling.Queue.Shell.second292 b v f) v
+            (Filling.Prism.outside (Filling.Flags.roof v)) g ∧
+          Filling.Handle.Slab285 b (Filling.Flags.roof v) (Filling.Queue.Shell.outside292 S) f ∧
+            Filling.Handle.Slab285 (Filling.Queue.Shell.second292 b v f) v
+                (Filling.Prism.outside (Filling.Flags.roof v)) g ∧
+              have Z := Filling.Queue.Shell.final292 b v f g;
+              have T := Filling.Queue.Shell.carry292 g (Filling.Queue.Shell.carry292 f (Filling.Queue.Shell.tip292 S));
+              Filling.Solid Z ∧
+                Filling.Exposed Z (Filling.Prism.outside v) ∧
+                  Filling.Exposed Z T ∧
+                    Filling.SameNames T (Filling.Queue.Shell.tip292 S) ∧
+                      (∀ (i : Filling.Queue.Shell.Extra292 k) (j : I) (k_1 l : Fin 3),
+                          T i k_1 ≠ Filling.Prism.outside v j l) ∧
+                        Filling.Handle.Absorbed285 b (Filling.Queue.Shell.outside292 S) Z (Filling.Prism.outside v) ∧
+                          (∀
+                              (z :
+                                Filling.Prism.Joined I X
+                                  (Filling.Prism.Joined (I × Filling.Flags.P) (Filling.Flags.Mark I X)
+                                    (Filling.Queue.Shell.World288 (Option (Filling.Flags.first S).Vertex)))),
+                              Filling.Queue.Shell.bill292 Z z ≤ L) ∧
+                            ∀ (x : X),
+                              Filling.Queue.Shell.bill292 Z (Sum.inr (Sum.inl x)) ≤ 5 * Filling.Queue.Shell.hits290 v x
+def Filling.Queue.Shell.LayersResult327 : {V : Type} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → Filling.PLInput.Triangulation V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] Y =>
+  have k := Y.surface.table.betti % 2;
+  ∃ L p j,
+    Filling.State.Routed Y.surface.table.surface L p j ∧
+      L ≤ Filling.Final.full Y.surface.table.betti ∧
+        j ≤ Y.surface.table.betti ∧
+          9 * p ≤ 50 * (Y.faces.card + 2 * L + 12 * j) ∧
+            ∃ J K x x_1 s N,
+              have A := Filling.Queue.Shell.core289 (Filling.Flags.first s);
+              have B := Filling.Queue.Shell.front289 (Filling.Flags.first s);
+              Filling.Product.FloorMark.Presents s N ∧
+                ConnectedSpace N.X ∧
+                  Filling.Product.FloorMark.BoundaryAtlas s N ∧
+                    Filling.Product.FloorMark.OriginalPL s N Y.surface.table.v ∧
+                      (∀ (i : Fin k), Filling.Product.FloorMark.ProjectivePL s N i) ∧
+                        Filling.Product.FloorMark.ExactComponents N ∧
+                          Filling.Queue.Shell.Mesh288 A B ∧
+                            A.card = 576 * p ∧
+                              B = Finset.image (Filling.Queue.Shell.plate289 s) Finset.univ ∧
+                                Function.Injective (Filling.Queue.Shell.plate289 s) ∧
+                                  B.card = 36 * Y.faces.card + 216 * k ∧
+                                    (Filling.Queue.Shell.extraFaces292 s).card = 216 * k ∧
+                                      ∃ D M,
+                                        have Q := Filling.Queue.Shell.complete292 M D none;
+                                        have d :=
+                                          max (Filling.Queue.Shell.height292 Y.faces)
+                                            (Filling.Queue.Shell.height292 (Filling.Queue.Shell.extraFaces292 s));
+                                        Filling.Queue.Shell.Exact288 D ∧
+                                          Filling.Queue.Shell.Sealed292 D none M ∧
+                                            Filling.Queue.Shell.Global292 D none M ∧
+                                              ∃ (f : ∀ t ∈ Q, t.card = 4),
+                                                Filling.Product.FloorMark.poly (Filling.Queue.Shell.row292 f) =
+                                                    Filling.Queue.Shell.body291 Q ∧
+                                                  Filling.Handle.HasPL284
+                                                      (Filling.Handle.marked285 (Filling.Queue.Shell.row292 f)
+                                                        (Filling.Queue.Shell.outside292 s))
+                                                      Subtype.val ∧
+                                                    Filling.Queue.Shell.finish292 s Y.surface.table.v
+                                                        (Filling.Queue.Shell.row292 f) (max 182 (20 * d)) ∧
+                                                      Fintype.card
+                                                          (Filling.Queue.Shell.FinalIndex292 (↥Q) Y.surface.Face) ≤
+                                                        Filling.Queue.Shell.budget326 Y.faces.card
+                                                            Y.surface.table.betti +
+                                                          84 * Y.faces.card
+Filling.Final.direct327 {V : Type} [Fintype V] [DecidableEq V] (Y : Filling.PLInput.Triangulation V) {g : ℕ}
+  (orientation : Y.surface.table.Fundamental) (gen : Y.surface.table.betti = 2 * g) :
+  Y.surface.table.DirectFilling327 g (3312 * Y.faces.card + 6400 * Filling.Final.evenCost g) ∧
+    3312 * Y.faces.card + 6400 * Filling.Final.evenCost g ≤ 3312 * Y.faces.card + 691200 * Filling.Dyadic.price g
+Filling.Queue.Shell.layers327 {V : Type} [Fintype V] [DecidableEq V] (Y : Filling.PLInput.Triangulation V) :
+  Filling.Queue.Shell.LayersResult327 Y
+Filling.Final.minima_and_width {g : ℕ} (F : Filling.Contrast.Family g) [Fintype (Quotient F.shape)] (hg : 0 < g) :
+  ∃ bad,
+    bad.card * 2 ^ g ≤ Fintype.card (Quotient F.shape) ∧
+      ∀ (w : Filling.Capacity.Words g),
+        ⟦w⟧ ∉ bad →
+          (∃ l p,
+              Filling.RouteMin.Minima (Filling.Flexible.Path (Filling.Flexible.surface F w)) l p ∧
+                g * (Nat.log 2 g + 1) < 195 * l ∧
+                  32 * (g * (Nat.log 2 g + 1)) < 129 * p ∧
+                    l ≤ 187 * (Nat.log 2 (g + 1) * g) ∧ p ≤ 2238 * (Nat.log 2 (g + 1) * g)) ∧
+            (∀ {k : ℕ} (a : Filling.Border.GraphTree (F.adjS w) k), g < 1700 * (k + 1)) ∧
+              ∀ {W : Type} [inst : Fintype W] [inst_1 : DecidableEq W] (i : Filling.Contrast.Family.World g ↪ W)
+                (Q : Finset (Finset W)),
+                Filling.Queue.Shell.Boundary288 Q (Filling.Queue.Shell.copy i (F.made w).faces) →
+                  g ≤ 6799 * Filling.Width.incidenceWidth Q ∧ g < 3400 * (Filling.Width.incidenceWidth Q + 1)
+'Filling.Seams327.square' does not depend on any axioms
+'Filling.Seams327.transport' depends on axioms: [propext]
+'Filling.Seams327.independent' depends on axioms: [propext]
+'Filling.Seams327.no_reversal' depends on axioms: [propext]
+'Filling.Seams327.face_mul' depends on axioms: [propext]
+'Filling.Seams327.cross_step' depends on axioms: [propext]
+'Filling.Seams327.involution' depends on axioms: [propext]
+'Filling.Seams327.sheet' depends on axioms: [propext]
+'Filling.Seams327.boundary' depends on axioms: [propext]
+'Filling.Seams327.splitOver' depends on axioms: [propext, Quot.sound]
+'Filling.Seams327.productChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.sheetChart327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Space.Directs.step327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Space.Directs.sheet327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Space.Directs.boundary327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Space.Directs.no_flip327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Handle.terminal_marked327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Handle.Handles.rebase327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Handle.from_fixed_ball327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.fullSkin327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Triples.boundaryCopy327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Triples.physical327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Final.direct327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Queue.Shell.history327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.RelativeCost.layers' depends on axioms: [propext, Quot.sound]
+'Filling.Queue.Shell.layers327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.RouteMin.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.RouteMin.two_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Final.minima_and_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Queue.Shell.surface326' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Queue.Shell.a9_full326' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Final.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Final.joint_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.Pairs.Closing.adaptive53' depends on axioms: [propext, Classical.choice, Quot.sound]

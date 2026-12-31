@@ -10,7 +10,7 @@ Independent researcher, Santiago, Chile · [jtraverso@gmail.com](mailto:jtravers
 
 Use the manuscript number to find a claim. Each entry gives a Lean name followed by its module and source line in the frozen archive. All declaration names start with `Filling.`, omitted below. Module names refer to paths under `src/`. Replace each dot with a slash and append `.lean`.
 
-The 29 entries below use 82 distinct names. A single line can be a definition or an intermediate step. Read all the lines for the claim together. The companion explains where the geometric interpretation and the estimates with real logarithms enter.
+The first 29 groups use 82 distinct names from R326. The final page adds ten names from the extension. A single line can be a definition or an intermediate step. Read all the lines for the claim together. The companion explains where the geometric interpretation and the estimates with real logarithms enter.
 
 ### Theorem 1.1 · Input and prescribed boundary
 `PLInput.Triangulation` · `Filling.PolygonInput 127`
@@ -239,5 +239,33 @@ The 29 entries below use 82 distinct names. A single line can be a definition or
 
 `Pairs.Closing.linear53` · `Cycles326 155`
 
+### Geometric and joint conclusions
+The following locations are relative to R327. For Lemma 3.1 and Proposition 5.1 the same history gives both the atlas and the volume estimate.
+
+`Queue.Shell.history327` · `Relative327 15`
+
+`Queue.Shell.layers327` · `Relative327 61`
+
+Theorem 1.2. The fixed ball, transport of signs, the marked boundary and the final tetrahedron count refer to the same solid.
+
+`Handle.from_fixed_ball327` · `MarkedBall 40`
+
+`Seams327.productChart` · `SeamOrientation 14`
+
+`sheetChart327` · `Direct327 76`
+
+`fullSkin327` · `Direct327 106`
+
+`Triples.boundaryCopy327` · `Direct327 161`
+
+`Triples.physical327` · `Direct327 235`
+
+`Final.direct327` · `Direct327 275`
+
+Theorem 1.3. Both minima and both width estimates hold outside a single exceptional set.
+
+`Final.minima_and_width` · `JointCosts 13`
+
 ### Limits of the index
 Remark 5.2 compares the three preceding constructions. Problem 10.1 remains open here. For the exact types and axiom dependencies, see `raw/statements.txt` and `endpoints.tsv` under `05_formalization/R326`.
+For the extension, see `R327/check/AuditPL.log` and `R327/check/census.tsv`.
