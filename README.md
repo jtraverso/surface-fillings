@@ -2,7 +2,7 @@
 
 **Juan Pablo Traverso Gianini · Preprint 1.0 · December 31, 2026**
 
-[alphaXiv](https://www.alphaxiv.org/abs/2612.triangulated-surface-fillings-vertex-load) · [Release v1.0](https://github.com/jtraverso/surface-fillings/releases/tag/v1.0) · [Download the full edition](https://github.com/jtraverso/surface-fillings/releases/download/v1.0/surface-fillings-1.0.zip) · [Reserved DOI 10.5281/zenodo.25820185](https://doi.org/10.5281/zenodo.25820185)
+[alphaXiv](https://www.alphaxiv.org/abs/2612.triangulated-surface-fillings-vertex-load) · [Release v1.0](https://github.com/jtraverso/surface-fillings/releases/tag/v1.0) · [Download the full edition](https://github.com/jtraverso/surface-fillings/releases/download/v1.0/surface-fillings-1.0.zip) · [Zenodo](https://zenodo.org/records/25820185) · [DOI 10.5281/zenodo.25820185](https://doi.org/10.5281/zenodo.25820185)
 
 **Relleno de superficies trianguladas con carga acotada por vértice y el coste de los cortes**
 
