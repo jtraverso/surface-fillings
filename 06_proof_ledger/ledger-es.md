@@ -1,6 +1,6 @@
 # Registro de demostraciones
 
-Juan Pablo Traverso Gianini · Preprint 1.0
+Juan Pablo Traverso Gianini · Preprint 1.0 · 31 de diciembre de 2026
 
 [DOI 10.5281/zenodo.25820185](https://doi.org/10.5281/zenodo.25820185) · [GitHub](https://github.com/jtraverso/surface-fillings)
 

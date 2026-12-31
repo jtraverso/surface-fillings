@@ -23,12 +23,12 @@
       "1.3"
     ],
     [
-      "tab:scope",
-      "1"
-    ],
-    [
       "sec:history",
       "2"
+    ],
+    [
+      "tab:scope",
+      "1"
     ],
     [
       "eq:euler",
@@ -194,9 +194,9 @@
   "engine": "Tectonic 0.17.0 (XeTeX)",
   "passes": 2,
   "log_output": "fillings-es.xdv",
-  "log_sha256": "d17db87a5ebe5d45d69502fd68876330bda6f2f1a698305f6afac0ff43c5a7de",
-  "markdown_sha256": "9ecdb323281d739b7974487b4a60a5d7dba585d5120f312b7c61bf564f43f8e5",
-  "tex_sha256": "b7c0808987d37b3bcb560d5e5bb98b308c082f2ff9443641881254344e19074d",
-  "pdf_sha256": "735b49fe34d91bace52f6568f6cc0e2c699b2809524652cf0bf08b986eabfcd3",
+  "log_sha256": "536b6c8da9a5890f4071da0ea0ecda1e68b2e7add24affcdba98279bf5005758",
+  "markdown_sha256": "9a53debb0ebc7363bc27e93ee0221ca267dcda2b7930b7ca82188fa393f25294",
+  "tex_sha256": "ac19d05423b84725d8a0d7e5f8115224733da6de257af2f2a4d9eb7240dae22e",
+  "pdf_sha256": "2d768bad96bb3806d64dfb32af97f5aa7bad557016b4c20a878e1abd1b31488d",
   "warnings": []
 }

@@ -6,8 +6,8 @@
   "passes": 2,
   "log_output": "companion-es.xdv",
   "log_sha256": "714a65a141666d5f02bda7ca6579f60f03e5b285e8e8ee1e014a595bba9b1ae1",
-  "markdown_sha256": "be527b982d034d436544eb8a4c243a02a5963524fa0cbd762992487e78153677",
-  "tex_sha256": "b73b3405c0a42f902cce2da9ec6948f2a6912da192a15e12a646a7de33b1938c",
-  "pdf_sha256": "234d1a184def5616e766b627f1610e90d2f5e81e2d20d4e1f488d2d0a93d3869",
+  "markdown_sha256": "9bc1b69ca49def2556306b3c2890d113484bd36a0f735f43efdfed86ee1eb224",
+  "tex_sha256": "9fd21f5be80f215c3a18118fc65cd3086b9cd52b9452d216a7edc40d15cc33db",
+  "pdf_sha256": "30f3592b0ce1b6706898cfe19ffe035fbfbfb566aef9b70aa052551c0d15fd98",
   "warnings": []
 }

@@ -2,7 +2,7 @@
   "01_manuscript/fillings": {
     "status": "PASS",
     "checks": {
-      "inline_math": 1115,
+      "inline_math": 1114,
       "displays_excluding_text": 101,
       "labels": 47,
       "references": 89,

@@ -77,7 +77,7 @@ def markdown(path,aux):
     s=re.sub(r'\n\n+\$\$\n','\n$$\n',s)
     s=re.sub(r'\n\s*\n\s*\n','\n\n',s)
     s=s.replace(chr(96)+r' \quad '+chr(96),chr(96)+' · '+chr(96))
-    title=('# '+t+'\n\nJuan Pablo Traverso Gianini · Preprint 1.0\n\n')
+    title=('# '+t+'\n\nJuan Pablo Traverso Gianini · Preprint 1.0 · '+('31 de diciembre de 2026' if es else 'December 31, 2026')+'\n\n')
     source=read(path)
     doi=re.search(r'\\href\{https://doi.org/(10\.5281/zenodo\.\d+)\}',source)
     if doi:

@@ -1,0 +1,72 @@
+name: Lean cold build
+on:
+  workflow_dispatch:
+    inputs:
+      record_result:
+        description: Record a successful v1.0 replay in the main README
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install elan 4.5.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 4 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile the project from the sealed ZIP and reproduce the axiom audits
+        env:
+          JOBS: '2'
+        run: |
+          bash 03_reproducibility/ci_lean.sh
+          echo 'Rebuilt all 1,154 local Lean modules and reproduced both axiom censuses, the indexed statements and the positive-genus check.' >> "$GITHUB_STEP_SUMMARY"
+
+  record:
+    needs: replay
+    if: inputs.record_result && github.repository == 'jtraverso/surface-fillings' && github.actor == 'jtraverso' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Record this run only if main still points to the reviewed tag
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/tags/v1.0
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import hashlib, os, pathlib
+          readme = pathlib.Path('README.md')
+          before = readme.read_text()
+          marker = '## What the formalization adds'
+          assert before.count(marker) == 1
+          link = os.environ['GITHUB_SERVER_URL'] + '/' + os.environ['GITHUB_REPOSITORY'] + '/actions/runs/' + os.environ['GITHUB_RUN_ID']
+          sha = os.environ['GITHUB_SHA'][:12]
+          block = f'## Lean verification\n\n[Cold build of v1.0 at {sha}]({link}) passed on Ubuntu. The runner rebuilt all 1,154 local modules from the distributed archive using the pinned external dependencies. Both censuses, the indexed statements, and the positive-genus check matched the reference outputs. The two censuses cover 18,077 distinct names and use only propext, Classical.choice, and Quot.sound.\n\n'
+          readme.write_text(before.replace(marker, block + marker))
+          sums = pathlib.Path('04_integrity/SHA256SUMS')
+          old = hashlib.sha256(before.encode()).hexdigest() + '  README.md'
+          new = hashlib.sha256(readme.read_bytes()).hexdigest() + '  README.md'
+          assert sums.read_text().count(old) == 1
+          sums.write_text(sums.read_text().replace(old, new))
+          PY
+          sha256sum -c --quiet 04_integrity/SHA256SUMS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md 04_integrity/SHA256SUMS
+          git commit -m 'Record the successful clean Lean build of v1.0'
+          git push origin HEAD:refs/heads/main
+

@@ -1,5 +1,5 @@
 {
-  "local_targets": 151,
+  "local_targets": 155,
   "status": "PASS",
   "scope": "Local Markdown paths and equality of TeX and PDF URI sets. No network liveness claim.",
   "pdf_targets": {

@@ -44,6 +44,47 @@
         "\\small\n",
         "\\raggedright\n"
       ]
+    },
+    {
+      "start": 59,
+      "stop": 60,
+      "previous": [
+        "\\date{Preprint 1.0 \\enspace\\textperiodcentered\\enspace December 30, 2026}\n"
+      ],
+      "replacement": [
+        "\\date{Preprint 1.0 \\enspace\\textperiodcentered\\enspace December 31, 2026}\n"
+      ]
+    },
+    {
+      "start": 514,
+      "stop": 515,
+      "previous": [
+        "There is a way to read the orientation directly from the face pairings. Give each tetrahedral chamber \\(C\\) its orientation sign \\(w_C\\) relative to its vertex order. On crossing a paired face from \\(C\\) to \\(D\\), the sign needed to match the induced face orientations with opposite signs is \\(w_Cw_D\\). Along a walk from \\(C\\) to \\(E\\) these factors multiply to \\(w_Cw_E\\), since every intermediate sign occurs twice.\n"
+      ],
+      "replacement": [
+        "There is a way to read the orientation directly from the face pairings. A coherent orientation assigns each tetrahedral chamber \\(C\\) a sign \\(w_C\\) relative to its vertex order. On crossing a paired face from \\(C\\) to \\(D\\), the sign needed to match the induced face orientations with opposite signs is \\(w_Cw_D\\). Along a walk from \\(C\\) to \\(E\\) these factors multiply to \\(w_Cw_E\\), since every intermediate sign occurs twice.\n"
+      ]
+    },
+    {
+      "start": 744,
+      "stop": 745,
+      "previous": [
+        "Here \\(512^2/2=2^{17}\\) and \\(\\exp(2)<8\\). We use the permutation and bits to index the possibilities in a fixed order.\n"
+      ],
+      "replacement": [
+        "Here \\(\\exp(2)<8\\). We use the permutation and bits to index the possibilities in a fixed order.\n"
+      ]
+    },
+    {
+      "start": 744,
+      "stop": 745,
+      "previous": [
+        "Here \\(\\exp(2)<8\\). We use the permutation and bits to index the possibilities in a fixed order.\n",
+        "\n"
+      ],
+      "replacement": [
+        "Here \\(\\exp(2)<8\\). The permutation and bits index the possibilities in a fixed order.\n"
+      ]
     }
   ],
   "fillings-es.tex": [
@@ -76,6 +117,57 @@
       ],
       "replacement": [
         "La formalización en Lean da el relleno binario, el relleno directo por una bola con \\(g\\) asas y los dos mínimos del Teorema~\\ref{thm:main} sobre el mismo conjunto de tipos. Para el relleno directo, el certificado incluye la frontera marcada y el producto de dos hojas descrito antes. La guía detalla el modelo geométrico y el paso de las estimaciones enteras a los logaritmos reales. Compilamos 1.145 módulos de base y nueve módulos adicionales con Lean 4.35.0-rc3. El censo de 18.077 nombres locales distintos solo encontró \\texttt{propext}, \\texttt{Classical.choice} y \\texttt{Quot.sound}.\n"
+      ]
+    },
+    {
+      "start": 59,
+      "stop": 60,
+      "previous": [
+        "\\date{Preprint 1.0 \\enspace\\textperiodcentered\\enspace 30 de diciembre de 2026}\n"
+      ],
+      "replacement": [
+        "\\date{Preprint 1.0 \\enspace\\textperiodcentered\\enspace 31 de diciembre de 2026}\n"
+      ]
+    },
+    {
+      "start": 517,
+      "stop": 518,
+      "previous": [
+        "La orientación se puede leer directamente en los emparejamientos de caras. A cada cámara tetraédrica \\(C\\) le asignamos el signo \\(w_C\\) de su orientación respecto del orden de sus vértices. Al cruzar una cara emparejada de \\(C\\) a \\(D\\), el signo que hace que las orientaciones inducidas en la cara sean opuestas es \\(w_Cw_D\\). A lo largo de un camino de \\(C\\) a \\(E\\) el producto de estos factores es \\(w_Cw_E\\), pues cada signo intermedio aparece dos veces.\n"
+      ],
+      "replacement": [
+        "La orientación se puede leer directamente en los emparejamientos de caras. Una orientación coherente determina para cada cámara tetraédrica \\(C\\) un signo \\(w_C\\) respecto del orden de sus vértices. Al cruzar una cara emparejada de \\(C\\) a \\(D\\), el signo que hace que las orientaciones inducidas en la cara sean opuestas es \\(w_Cw_D\\). A lo largo de un camino de \\(C\\) a \\(E\\) el producto de estos factores es \\(w_Cw_E\\), pues cada signo intermedio aparece dos veces.\n"
+      ]
+    },
+    {
+      "start": 747,
+      "stop": 748,
+      "previous": [
+        "Usamos \\(512^2/2=2^{17}\\) y \\(\\exp(2)<8\\). La permutación y los bits indexan las posibilidades en un orden fijo.\n"
+      ],
+      "replacement": [
+        "Aquí usamos que \\(\\exp(2)<8\\). La permutación y los bits indexan las posibilidades en un orden fijo.\n"
+      ]
+    },
+    {
+      "start": 57,
+      "stop": 58,
+      "previous": [
+        "\\title{Relleno de superficies trianguladas con carga acotada por vértice\\\\[3pt]y el coste de los cortes}\n"
+      ],
+      "replacement": [
+        "\\title{Relleno de superficies trianguladas\\\\[3pt]con carga acotada por vértice\\\\[3pt]y el coste de los cortes}\n"
+      ]
+    },
+    {
+      "start": 747,
+      "stop": 748,
+      "previous": [
+        "Aquí usamos que \\(\\exp(2)<8\\). La permutación y los bits indexan las posibilidades en un orden fijo.\n",
+        "\n"
+      ],
+      "replacement": [
+        "Aquí \\(\\exp(2)<8\\). La permutación y los bits indexan las posibilidades en un orden fijo.\n"
       ]
     }
   ]

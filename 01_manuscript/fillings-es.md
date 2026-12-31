@@ -1,6 +1,6 @@
 # Relleno de superficies trianguladas con carga acotada por vértice y el coste de los cortes
 
-Juan Pablo Traverso Gianini · Preprint 1.0
+Juan Pablo Traverso Gianini · Preprint 1.0 · 31 de diciembre de 2026
 
 [DOI 10.5281/zenodo.25820185](https://doi.org/10.5281/zenodo.25820185) · [GitHub](https://github.com/jtraverso/surface-fillings)
 
@@ -433,7 +433,7 @@ El control de la carga requiere la redistribución de la Proposición 5.1.
 
 **Transporte a través de las caras pegadas.**
 
-La orientación se puede leer directamente en los emparejamientos de caras. A cada cámara tetraédrica $C$ le asignamos el signo $w_C$ de su orientación respecto del orden de sus vértices. Al cruzar una cara emparejada de $C$ a $D$, el signo que hace que las orientaciones inducidas en la cara sean opuestas es $w_Cw_D$. A lo largo de un camino de $C$ a $E$ el producto de estos factores es $w_Cw_E$, pues cada signo intermedio aparece dos veces.
+La orientación se puede leer directamente en los emparejamientos de caras. Una orientación coherente determina para cada cámara tetraédrica $C$ un signo $w_C$ respecto del orden de sus vértices. Al cruzar una cara emparejada de $C$ a $D$, el signo que hace que las orientaciones inducidas en la cara sean opuestas es $w_Cw_D$. A lo largo de un camino de $C$ a $E$ el producto de estos factores es $w_Cw_E$, pues cada signo intermedio aparece dos veces.
 
 El mismo cálculo describe el cociente en una arista o un vértice donde concurren varias caras. Tomamos dos copias de cada cámara, etiquetadas por $s=\pm1$, y multiplicamos la etiqueta por el signo de cruce en cada pegado. La nueva etiqueta $w_Cs$ coincide a ambos lados de cada cara emparejada. Al repetir el cambio se recupera la etiqueta original. Ambos cambios son continuos en cada copia y pasan a los cocientes. Así, el espacio obtenido al levantar los pegados es el producto del sólido por un espacio de dos puntos, incluso sobre los puntos con varios representantes.
 
@@ -668,7 +668,7 @@ $$
  \binom Nk 2^{r-2k}\le 2^{17k}\exp(6M/512)\, k!\,2^{r-2k}
  \le k!\,2^{B_*}.
 $$
-Usamos $512^2/2=2^{17}$ y $\exp(2)<8$. La permutación y los bits indexan las posibilidades en un orden fijo.
+Aquí $\exp(2)<8$. La permutación y los bits indexan las posibilidades en un orden fijo.
 
 □
 

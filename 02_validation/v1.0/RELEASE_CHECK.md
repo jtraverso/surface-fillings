@@ -37,3 +37,9 @@ The [replay instructions](../../03_reproducibility/README.md) distinguish checki
 ## Replay of the distributed sources
 
 We extracted the nine extension sources from the combined ZIP into an empty build directory and rebuilt them against the local base objects after verifying all 1,145 sources and their build markers. The module hashes and the 34 axiom queries matched the archived report. Repeating the census and the positive-genus check reproduced both logs byte for byte. The [internal audit summary](AUDIT_RESULT.json) identifies the checks and their scope.
+
+## Publication proof
+
+The final reading copies and title pages carry December 31, 2026. In Section 5.5 the orientation is explicitly coherent. Lemma 7.2 uses the identity for the square of 512 once. Both languages have 101 displayed formulas. The [reversible changes](PL_EDITS.json) retain the comparison with the earlier mathematical text. No Lean source, theorem statement, or proof archive changed in this proofreading pass.
+
+A separate [GitHub Actions workflow](../../.github/workflows/lean.yml) runs the combined replay from the ZIP. The workflow can record the result on the main branch after a successful build. The release tag and its archive retain the exact inputs to the replay.

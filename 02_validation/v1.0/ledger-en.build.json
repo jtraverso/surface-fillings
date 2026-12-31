@@ -6,8 +6,8 @@
   "passes": 2,
   "log_output": "ledger-en.xdv",
   "log_sha256": "0fecfb58f26b3afff58db436cf8ff62022f30609bef0fb5806f1cec01a83ba3d",
-  "markdown_sha256": "df7c1daccccadc1e0da3726e398fe8f13e68c7e581225db7e6322427393aa645",
-  "tex_sha256": "7597c6423b8f85b451cbf657b1b08523efbb1efb8b5e4545bc5b6f06654cf992",
-  "pdf_sha256": "9276505d6b2a0c2e0d779cc9b8c7b2e36e7b650cebcebb53ae372d62239e78f4",
+  "markdown_sha256": "3d04ef150dff2d34ffb30e55a87481f98b75551957dbe1bc05aee876e20007d7",
+  "tex_sha256": "3e6206e9df0b9f77089bc156d472622cf775f0e28f05b61969b710cee3e38f92",
+  "pdf_sha256": "4a5df903d8b335dad03f592b0d2fce4f89bf638b4c4af7f85a08a75122b803cd",
   "warnings": []
 }

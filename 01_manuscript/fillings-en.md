@@ -1,6 +1,6 @@
 # Filling triangulated surfaces with bounded vertex load and the cost of cutting
 
-Juan Pablo Traverso Gianini · Preprint 1.0
+Juan Pablo Traverso Gianini · Preprint 1.0 · December 31, 2026
 
 [DOI 10.5281/zenodo.25820185](https://doi.org/10.5281/zenodo.25820185) · [GitHub](https://github.com/jtraverso/surface-fillings)
 
@@ -433,7 +433,7 @@ The load bound requires the separate redistribution in Proposition 5.1.
 
 **Transport across the glued faces.**
 
-There is a way to read the orientation directly from the face pairings. Give each tetrahedral chamber $C$ its orientation sign $w_C$ relative to its vertex order. On crossing a paired face from $C$ to $D$, the sign needed to match the induced face orientations with opposite signs is $w_Cw_D$. Along a walk from $C$ to $E$ these factors multiply to $w_Cw_E$, since every intermediate sign occurs twice.
+There is a way to read the orientation directly from the face pairings. A coherent orientation assigns each tetrahedral chamber $C$ a sign $w_C$ relative to its vertex order. On crossing a paired face from $C$ to $D$, the sign needed to match the induced face orientations with opposite signs is $w_Cw_D$. Along a walk from $C$ to $E$ these factors multiply to $w_Cw_E$, since every intermediate sign occurs twice.
 
 This calculation also describes the quotient at an edge or a vertex, where several faces may meet. Take two copies of each chamber, labeled by $s=\pm1$, and multiply the label by the crossing sign at each gluing. The new label $w_Cs$ agrees across every paired face. Relabeling a second time recovers the original label. Both relabelings are continuous on each copy and descend to the quotients. Thus the lifted gluing is the product of the solid with a two-point space, even over points with several representatives.
 
@@ -668,7 +668,7 @@ $$
  \binom Nk 2^{r-2k}\le 2^{17k}\exp(6M/512)\, k!\,2^{r-2k}
  \le k!\,2^{B_*}.
 $$
-Here $512^2/2=2^{17}$ and $\exp(2)<8$. We use the permutation and bits to index the possibilities in a fixed order.
+Here $\exp(2)<8$. The permutation and bits index the possibilities in a fixed order.
 
 □
 

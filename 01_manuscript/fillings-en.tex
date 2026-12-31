@@ -57,7 +57,7 @@
 \hypersetup{pdftitle={Filling triangulated surfaces with bounded vertex load and the cost of cutting},pdflang=en-US}
 \title{Filling triangulated surfaces with bounded vertex load\\[3pt]and the cost of cutting}
 \author{Juan Pablo Traverso Gianini\\\small Independent researcher, Santiago, Chile\\\small\href{mailto:jtraverso@gmail.com}{jtraverso@gmail.com}\quad\href{https://orcid.org/0009-0003-6068-4096}{ORCID 0009-0003-6068-4096}}
-\date{Preprint 1.0 \enspace\textperiodcentered\enspace December 30, 2026\\\small\href{https://doi.org/10.5281/zenodo.25820185}{DOI 10.5281/zenodo.25820185}\\\href{https://github.com/jtraverso/surface-fillings}{\nolinkurl{https://github.com/jtraverso/surface-fillings}}}
+\date{Preprint 1.0 \enspace\textperiodcentered\enspace December 31, 2026\\\small\href{https://doi.org/10.5281/zenodo.25820185}{DOI 10.5281/zenodo.25820185}\\\href{https://github.com/jtraverso/surface-fillings}{\nolinkurl{https://github.com/jtraverso/surface-fillings}}}
 \begin{document}
 \selectlanguage{american}
 \raggedbottom
@@ -512,7 +512,7 @@ The load bound requires the separate redistribution in Proposition~\ref{prop:pl}
 \end{proof}
 
 \paragraph{Transport across the glued faces.}
-There is a way to read the orientation directly from the face pairings. Give each tetrahedral chamber \(C\) its orientation sign \(w_C\) relative to its vertex order. On crossing a paired face from \(C\) to \(D\), the sign needed to match the induced face orientations with opposite signs is \(w_Cw_D\). Along a walk from \(C\) to \(E\) these factors multiply to \(w_Cw_E\), since every intermediate sign occurs twice.
+There is a way to read the orientation directly from the face pairings. A coherent orientation assigns each tetrahedral chamber \(C\) a sign \(w_C\) relative to its vertex order. On crossing a paired face from \(C\) to \(D\), the sign needed to match the induced face orientations with opposite signs is \(w_Cw_D\). Along a walk from \(C\) to \(E\) these factors multiply to \(w_Cw_E\), since every intermediate sign occurs twice.
 
 This calculation also describes the quotient at an edge or a vertex, where several faces may meet. Take two copies of each chamber, labeled by \(s=\pm1\), and multiply the label by the crossing sign at each gluing. The new label \(w_Cs\) agrees across every paired face. Relabeling a second time recovers the original label. Both relabelings are continuous on each copy and descend to the quotients. Thus the lifted gluing is the product of the solid with a two-point space, even over points with several representatives.
 
@@ -742,8 +742,7 @@ There are \(N=\binom{3M}2\) candidate seed pairs. Use \(\binom Nk\le (3M)^{2k}/(
  \binom Nk 2^{r-2k}\le 2^{17k}\exp(6M/512)\, k!\,2^{r-2k}
  \le k!\,2^{B_*}.
 \]
-Here \(512^2/2=2^{17}\) and \(\exp(2)<8\). We use the permutation and bits to index the possibilities in a fixed order.
-
+Here \(\exp(2)<8\). The permutation and bits index the possibilities in a fixed order.
 \end{proof}
 
 \subsection{Reading a product layer}\label{sec:inverse}
