@@ -27,6 +27,10 @@ A cone fills a surface with one tetrahedron per triangle. Its apex meets every t
 
 **Problem 10.1 remains open.** The paper does not settle whether linear volume always suffices under a uniform load bound.
 
+## Lean verification
+
+[Cold build of v1.0 at e8d5f3963bc9](https://github.com/jtraverso/surface-fillings/actions/runs/52977988628) passed on Ubuntu. The runner rebuilt all 1,154 local modules from the distributed archive using the pinned external dependencies. Both censuses, the indexed statements, and the positive-genus check matched the reference outputs. The two censuses cover 18,077 distinct names and use only propext, Classical.choice, and Quot.sound.
+
 ## What the formalization adds
 
 The [combined Lean archive](05_formalization/surface-fillings-lean-1.0.zip) contains the original R326 snapshot and the PL extension in R327. The [formalization index](05_formalization/INDEX.md) and [companion lookup table](02_validation/v1.0/companion_map.log) give the declarations and their source locations. The main entry for Theorem 1.2 is [Filling.Final.direct327](05_formalization/R327/Direct327.lean#L275). It starts with an oriented triangulation of rank $2g$ and produces a filling with the original boundary and a presentation by a ball with $g$ handles.
