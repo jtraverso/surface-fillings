@@ -1,0 +1,13 @@
+{
+  "stem": "companion-en",
+  "pages": 6,
+  "labels": [],
+  "engine": "Tectonic 0.17.0 (XeTeX)",
+  "passes": 2,
+  "log_output": "companion-en.xdv",
+  "log_sha256": "258320256b06b3cd22ca267228950bf728adf408cc9cff2d01d3ef700271851d",
+  "markdown_sha256": "ffb086393075ca9ad7edcfd29b05d3875931d905ee93c89eb377831ae8f16678",
+  "tex_sha256": "59e39a57b00b4ecdd816f68ac2d4e3c682983b75f7fc7a7d567f7b04c194b60a",
+  "pdf_sha256": "3493aaf24785220473155466f9dbaef5a28a0269884f4d4b8d7b804913b083ea",
+  "warnings": []
+}

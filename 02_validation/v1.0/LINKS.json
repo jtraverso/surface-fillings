@@ -1,0 +1,73 @@
+{
+  "local_targets": 119,
+  "status": "PASS",
+  "scope": "Local Markdown paths and equality of TeX and PDF URI sets. No network liveness claim.",
+  "pdf_targets": {
+    "fillings-en": [
+      "https://arxiv.org/abs/1011.0612",
+      "https://arxiv.org/abs/1604.07273",
+      "https://arxiv.org/abs/2303.10773v3",
+      "https://arxiv.org/abs/2311.16389v3",
+      "https://arxiv.org/abs/2404.11885v3",
+      "https://arxiv.org/abs/2505.09736",
+      "https://arxiv.org/abs/2512.05779v2",
+      "https://arxiv.org/abs/2607.20259",
+      "https://arxiv.org/abs/2609.25116",
+      "https://doi.org/10.1007/s00454-015-9679-9",
+      "https://doi.org/10.1007/s10711-018-00419-9",
+      "https://doi.org/10.1016/j.ejc.2018.02.030",
+      "https://doi.org/10.2140/gt.2026.30.1899",
+      "https://doi.org/10.4230/LIPIcs.SoCG.2026.58",
+      "https://doi.org/10.5281/zenodo.25820185",
+      "https://github.com/jtraverso/surface-fillings",
+      "https://orcid.org/0009-0003-6068-4096",
+      "https://par.nsf.gov/servlets/purl/10121108",
+      "mailto:jtraverso@gmail.com"
+    ],
+    "fillings-es": [
+      "https://arxiv.org/abs/1011.0612",
+      "https://arxiv.org/abs/1604.07273",
+      "https://arxiv.org/abs/2303.10773v3",
+      "https://arxiv.org/abs/2311.16389v3",
+      "https://arxiv.org/abs/2404.11885v3",
+      "https://arxiv.org/abs/2505.09736",
+      "https://arxiv.org/abs/2512.05779v2",
+      "https://arxiv.org/abs/2607.20259",
+      "https://arxiv.org/abs/2609.25116",
+      "https://doi.org/10.1007/s00454-015-9679-9",
+      "https://doi.org/10.1007/s10711-018-00419-9",
+      "https://doi.org/10.1016/j.ejc.2018.02.030",
+      "https://doi.org/10.2140/gt.2026.30.1899",
+      "https://doi.org/10.4230/LIPIcs.SoCG.2026.58",
+      "https://doi.org/10.5281/zenodo.25820185",
+      "https://github.com/jtraverso/surface-fillings",
+      "https://orcid.org/0009-0003-6068-4096",
+      "https://par.nsf.gov/servlets/purl/10121108",
+      "mailto:jtraverso@gmail.com"
+    ],
+    "companion-en": [
+      "https://doi.org/10.5281/zenodo.25820185",
+      "https://github.com/jtraverso/surface-fillings",
+      "https://orcid.org/0009-0003-6068-4096",
+      "mailto:jtraverso@gmail.com"
+    ],
+    "companion-es": [
+      "https://doi.org/10.5281/zenodo.25820185",
+      "https://github.com/jtraverso/surface-fillings",
+      "https://orcid.org/0009-0003-6068-4096",
+      "mailto:jtraverso@gmail.com"
+    ],
+    "ledger-en": [
+      "https://doi.org/10.5281/zenodo.25820185",
+      "https://github.com/jtraverso/surface-fillings",
+      "https://orcid.org/0009-0003-6068-4096",
+      "mailto:jtraverso@gmail.com"
+    ],
+    "ledger-es": [
+      "https://doi.org/10.5281/zenodo.25820185",
+      "https://github.com/jtraverso/surface-fillings",
+      "https://orcid.org/0009-0003-6068-4096",
+      "mailto:jtraverso@gmail.com"
+    ]
+  }
+}

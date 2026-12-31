@@ -1,0 +1,225 @@
+{
+  "schema": 5,
+  "kind": "lp_dual",
+  "solver_free": true,
+  "note_key": "cert.note.lp_dual.exact",
+  "note_args": {},
+  "note": "Optimality certified in EXACT rationals: primal and dual feasibility plus c.x = b.y, all in Fraction. No tolerances and no trust in CBC.",
+  "provenance": {
+    "certo_version": "0.40.0",
+    "created": "2026-12-30T13:22:18+00:00",
+    "spec_path": "dyadic.py",
+    "spec_sha256": "053cac755bf1250e992ea647cb5ee7bec10321ac0d42a8b6d6f36832288b5fdf"
+  },
+  "payload": {
+    "sense": "min",
+    "objective": "-2565",
+    "dual": [
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1/12",
+      "0"
+    ],
+    "primal": [
+      "140",
+      "187",
+      "2238"
+    ],
+    "A": [
+      [
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-7",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "-5",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-1"
+      ],
+      [
+        "0",
+        "0",
+        "-2"
+      ],
+      [
+        "0",
+        "0",
+        "-6"
+      ],
+      [
+        "0",
+        "0",
+        "-8"
+      ],
+      [
+        "0",
+        "0",
+        "-10"
+      ],
+      [
+        "0",
+        "0",
+        "-12"
+      ],
+      [
+        "0",
+        "300",
+        "-27"
+      ]
+    ],
+    "b": [
+      "-82",
+      "-94",
+      "-130",
+      "-140",
+      "-140",
+      "-137",
+      "-972",
+      "-108",
+      "-161",
+      "-187",
+      "-187",
+      "-175",
+      "-864",
+      "-108",
+      "-1189",
+      "-3967",
+      "-7923",
+      "-13056",
+      "-19367",
+      "-26856",
+      "-3600"
+    ],
+    "c": [
+      "-1",
+      "-1",
+      "-1"
+    ],
+    "names": [
+      "A1_geq",
+      "A2_geq",
+      "A3_geq",
+      "A4_geq",
+      "A5_geq",
+      "A6_geq",
+      "Abase_geq",
+      "Atail_geq",
+      "B1_geq",
+      "B2_geq",
+      "B3_geq",
+      "B4_geq",
+      "Bbase_geq",
+      "Btail_geq",
+      "p1_geq",
+      "p2_geq",
+      "p3_geq",
+      "p4_geq",
+      "p5_geq",
+      "p6_geq",
+      "pTail_geq"
+    ],
+    "var_names": [
+      "A",
+      "B",
+      "P"
+    ],
+    "exact": true,
+    "integer": false,
+    "integral_point": null,
+    "integral_objective": null,
+    "kinds": {
+      "A": "continuous",
+      "B": "continuous",
+      "P": "continuous"
+    },
+    "target": null,
+    "declared": {
+      "objective": "2565"
+    },
+    "loads": [],
+    "backend": "certo/exact (primal supplied)",
+    "claim_scope": "optimum"
+  }
+}

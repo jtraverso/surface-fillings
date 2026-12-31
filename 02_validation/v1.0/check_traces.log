@@ -1,0 +1,9 @@
+PASS. g=1, cuts=[8], previous cap visits=0, rank gain=1, support=8.
+PASS. g=2, cuts=[8, 9], previous cap visits=1, rank gain=2, support=14.
+PASS. g=3, cuts=[8, 10, 8], previous cap visits=2, rank gain=3, support=20.
+PASS. g=4, cuts=[8, 10, 10, 9], previous cap visits=3, rank gain=4, support=28.
+PASS. g=5, cuts=[8, 10, 10, 11, 7], previous cap visits=4, rank gain=5, support=34.
+PASS. g=6, cuts=[8, 10, 10, 11, 9, 11], previous cap visits=5, rank gain=6, support=44.
+PASS. g=7, cuts=[8, 10, 10, 11, 9, 12, 6], previous cap visits=5, rank gain=7, support=51.
+PASS. g=8, cuts=[8, 10, 10, 11, 9, 12, 6, 10], previous cap visits=6, rank gain=8, support=58.
+PASS. 26 visits to the immediately preceding cap center.

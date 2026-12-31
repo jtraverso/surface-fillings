@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage[american]{babel}
+\usepackage{microtype,parskip}
+\usepackage{graphicx,float,caption}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{amsthm,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref,bookmark}
+\usepackage{etoolbox,needspace}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{3em}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{4\baselineskip}}{}{}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\urlstyle{same}
+
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small \RunningTitle}
+\fancyhead[R]{\small \EditionLabel}
+\fancyfoot[C]{\thepage}
+\definecolor{linkink}{RGB}{31,76,102}
+\hypersetup{colorlinks=true,urlcolor=linkink,linkcolor=linkink,citecolor=linkink,pdfauthor={Juan Pablo Traverso Gianini}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\RunningTitle}{Proof ledger}
+\newcommand{\EditionLabel}{Preprint 1.0}
+\hypersetup{pdftitle={Proof ledger},pdflang=en-US}
+\title{Proof ledger\\[4pt]\large Filling triangulated surfaces with bounded vertex load}
+\author{Juan Pablo Traverso Gianini\\\small Independent researcher, Santiago, Chile\\\small\href{mailto:jtraverso@gmail.com}{jtraverso@gmail.com}\quad\href{https://orcid.org/0009-0003-6068-4096}{ORCID 0009-0003-6068-4096}}
+\date{Preprint 1.0 \enspace·\enspace December 30, 2026\\\small\href{https://doi.org/10.5281/zenodo.25820185}{DOI 10.5281/zenodo.25820185}\\\href{https://github.com/jtraverso/surface-fillings}{\nolinkurl{https://github.com/jtraverso/surface-fillings}}}
+\begin{document}
+\selectlanguage{american}
+\raggedbottom
+\maketitle
+\raggedright
+Use the manuscript number to find a claim. Each entry gives a Lean name followed by its module and source line in the frozen archive. All declaration names start with \texttt{Filling.}, omitted below. Module names refer to paths under \texttt{src/}. Replace each dot with a slash and append \texttt{.lean}.
+
+The 29 entries below use 82 distinct names. A single line can be a definition or an intermediate step. Read all the lines for the claim together. The companion explains where the geometric interpretation and the estimates with real logarithms enter.
+
+\Needspace{7\baselineskip}\subsection*{Theorem 1.1 · Input and prescribed boundary}
+\texttt{PLInput.Triangulation} \quad \texttt{Filling.PolygonInput 127}\par
+\texttt{Queue.Shell.ChainResult290} \quad \texttt{Filling.StellarResult 54}\par
+\texttt{Queue.Shell.budget326} \quad \texttt{Volume326 10}\par
+\texttt{Queue.Shell.realized326} \quad \texttt{Volume326 37}\par
+\texttt{Queue.Shell.surface326} \quad \texttt{Volume326 51}\par
+
+\Needspace{7\baselineskip}\subsection*{Theorem 1.1 · Summed budget and uniform bound}
+\texttt{Final.full} \quad \texttt{Schedule326 9}\par
+\texttt{Final.scale\_full} \quad \texttt{Log326 38}\par
+\texttt{Queue.Shell.strict\_gain} \quad \texttt{Volume326 12}\par
+\texttt{Final.envelope} \quad \texttt{Log326 64}\par
+
+\Needspace{7\baselineskip}\subsection*{Theorem 1.2 · Orientable route, A7 certificate and direct volume}
+\texttt{Final.orientable} \quad \texttt{Schedule326 92}\par
+\texttt{Triples.A7} \quad \texttt{Filling.AllAssemblies 14}\par
+\texttt{Final.direct} \quad \texttt{Schedule326 99}\par
+
+\Needspace{7\baselineskip}\subsection*{Theorem 1.2 · Even ranks, dyadic estimate and uniform bound}
+\texttt{Final.evenCost} \quad \texttt{Schedule326 12}\par
+\texttt{Final.oriented\_savings} \quad \texttt{Schedule326 35}\par
+\texttt{Dyadic.price} \quad \texttt{Dyadic312 11}\par
+\texttt{Dyadic.bound} \quad \texttt{Dyadic312 12}\par
+\texttt{Final.scale\_even} \quad \texttt{Log326 51}\par
+\texttt{Final.envelope} \quad \texttt{Log326 64}\par
+
+\Needspace{7\baselineskip}\subsection*{Theorem 1.3 · Family, paths and simultaneous upper bounds}
+\texttt{Contrast.Family.sites294} \quad \texttt{Filling.SiteCertificate 39}\par
+\texttt{Flexible.Path} \quad \texttt{Flexible311 13}\par
+\texttt{Final.feasible} \quad \texttt{Schedule326 119}\par
+\texttt{Final.history\_scale} \quad \texttt{Final326 14}\par
+\texttt{Final.upper\_all} \quad \texttt{Final326 41}\par
+
+\Needspace{7\baselineskip}\subsection*{Theorem 1.3 · Lower bounds for every history}
+\texttt{FirstMesh.universal} \quad \texttt{Trace313 63}\par
+\texttt{FirstMesh.compensation} \quad \texttt{Charge314 39}\par
+\texttt{Compact.Joint.baselines} \quad \texttt{Threshold325 15}\par
+\texttt{Compact.Joint.genus\_one} \quad \texttt{Tails325 77}\par
+
+\Needspace{7\baselineskip}\subsection*{Theorem 1.3 · First exceptional set and gain in volume}
+\texttt{Compact.Joint.rate} \quad \texttt{Record325 17}\par
+\texttt{Compact.Joint.first} \quad \texttt{Tails325 16}\par
+\texttt{Compact.Joint.first\_row} \quad \texttt{Tails325 21}\par
+\texttt{Flexible.bounds} \quad \texttt{Tails311 23}\par
+\texttt{Final.gains} \quad \texttt{Final326 26}\par
+
+\Needspace{7\baselineskip}\subsection*{Theorem 1.3 · Joint exceptional set and transfer to all fillings}
+\texttt{Compact.Joint.joint} \quad \texttt{Tails325 18}\par
+\texttt{Final.joint\_all} \quad \texttt{Final326 50}\par
+\texttt{FinalWidth.Hard} \quad \texttt{Width326 108}\par
+\texttt{FinalWidth.shadow} \quad \texttt{Width326 112}\par
+\texttt{FinalWidth.filling} \quad \texttt{Width326 147}\par
+
+\Needspace{7\baselineskip}\subsection*{Lemma 2.1 · Weight estimate, short cut and price}
+\texttt{Final.room3} \quad \texttt{Cut326 27}\par
+\texttt{Final.search} \quad \texttt{Cut326 42}\par
+\texttt{Final.limit} \quad \texttt{Cut326 80}\par
+\texttt{Final.toll} \quad \texttt{Cut326 12}\par
+\texttt{Final.toll\_mono} \quad \texttt{Cut326 14}\par
+
+\Needspace{7\baselineskip}\subsection*{Definition 2.2 · Routed histories and physical ordering}
+\texttt{Flexible.Path} \quad \texttt{Flexible311 13}\par
+\texttt{Flexible.embed} \quad \texttt{Flexible311 28}\par
+\texttt{Product.physical\_turns} \quad \texttt{Filling.PhysicalTurns 10}\par
+
+\Needspace{7\baselineskip}\subsection*{Proposition 2.3 · Accounting for the product layers and cuts}
+\texttt{Flexible.account} \quad \texttt{Flexible311 52}\par
+\texttt{Final.schedule} \quad \texttt{Schedule326 47}\par
+\texttt{Final.orientable} \quad \texttt{Schedule326 92}\par
+
+\Needspace{7\baselineskip}\subsection*{Lemma 3.1 · Intermediate complex, marking and topology}
+\texttt{Paper.intermediate} \quad \texttt{MainResults 96}\par
+\texttt{Queue.Shell.input326} \quad \texttt{Volume326 18}\par
+\texttt{Triples.finish283} \quad \texttt{Filling.SubdivisionGlobal 27}\par
+\texttt{Triples.close286} \quad \texttt{Filling.AllAssemblies 35}\par
+
+\Needspace{7\baselineskip}\subsection*{Lemma 4.1 · Sphere filling and PL certificate}
+\texttt{Queue.Shell.ball} \quad \texttt{Filling.PaidBall 45}\par
+\texttt{Queue.Shell.ball\_PL291} \quad \texttt{Filling.SwitchPL 68}\par
+
+\Needspace{7\baselineskip}\subsection*{Proposition 5.1 · Marked layers, boundary charts and relative volume}
+\texttt{Queue.Shell.surface\_marked326} \quad \texttt{Volume326 76}\par
+\texttt{Queue.Shell.A9Result326} \quad \texttt{Volume326 109}\par
+\texttt{Queue.Shell.a9\_full326} \quad \texttt{Volume326 127}\par
+
+\Needspace{7\baselineskip}\subsection*{Remark 5.2 · Comparison of constructions}
+\texttt{Final.direct} \quad \texttt{Schedule326 99}\par
+\texttt{Queue.Shell.surface326} \quad \texttt{Volume326 51}\par
+\texttt{Queue.Shell.a9\_full326} \quad \texttt{Volume326 127}\par
+
+\Needspace{7\baselineskip}\subsection*{Corollary 5.3 · Binary cycle, component cost and two budgets}
+\texttt{Pairs.Cycle} \quad \texttt{Pair300 11}\par
+\texttt{Pairs.Fills} \quad \texttt{Adaptive301 53}\par
+\texttt{Pairs.Closing.installments} \quad \texttt{Cycles326 39}\par
+\texttt{Pairs.Closing.improved} \quad \texttt{Cycles326 36}\par
+\texttt{Pairs.Closing.adaptive} \quad \texttt{Cycles326 104}\par
+\texttt{Pairs.Closing.adaptive53} \quad \texttt{Cycles326 149}\par
+
+\Needspace{7\baselineskip}\subsection*{Corollary 5.3 · Sparse excess and degree at most six}
+\texttt{Pairs.Closing.linear\_estimate} \quad \texttt{Cycles326 107}\par
+\texttt{Pairs.Closing.linear53} \quad \texttt{Cycles326 155}\par
+\texttt{Pairs.Closing.six53} \quad \texttt{Cycles326 162}\par
+
+\Needspace{7\baselineskip}\subsection*{Lemma 6.1 · Recovering the generating pair and counting types}
+\texttt{Contrast.Family.sites294} \quad \texttt{Filling.SiteCertificate 39}\par
+\texttt{Mark.faithful} \quad \texttt{Supply301 63}\par
+\texttt{Sparse.supply} \quad \texttt{Supply312 31}\par
+
+\Needspace{7\baselineskip}\subsection*{Lemma 7.1 · Reading the terminal record}
+\texttt{Compact.Terminal.endReader} \quad \texttt{End324 26}\par
+
+\Needspace{7\baselineskip}\subsection*{Lemma 7.2 · Reading overlapping caps}
+\texttt{Compact.BinaryRim.terse} \quad \texttt{Load323 94}\par
+
+\Needspace{7\baselineskip}\subsection*{Lemma 7.3 · Reading a product layer}
+\texttt{Compact.Joint.universal} \quad \texttt{Read325 42}\par
+
+\Needspace{7\baselineskip}\subsection*{Lemma 8.1 · Joint record and cost}
+\texttt{Compact.Joint.encode} \quad \texttt{Encode325 17}\par
+\texttt{Compact.Joint.layer} \quad \texttt{Price325 22}\par
+\texttt{Compact.Joint.pack} \quad \texttt{Record325 25}\par
+\texttt{Compact.Joint.rate} \quad \texttt{Record325 17}\par
+
+\Needspace{7\baselineskip}\subsection*{Proposition 8.2 · Exceptional sets of unmarked types}
+\texttt{Compact.Joint.frontierAll} \quad \texttt{Record325 105}\par
+\texttt{Compact.Joint.fractionAll} \quad \texttt{Record325 76}\par
+
+\Needspace{7\baselineskip}\subsection*{Corollary 8.3 · Half the types and a witness}
+\texttt{Compact.Joint.half\_types} \quad \texttt{Threshold325 40}\par
+\texttt{Compact.Joint.witness} \quad \texttt{Tails325 113}\par
+
+\Needspace{7\baselineskip}\subsection*{Lemma 8.4 · Trace and support constraints}
+\texttt{FirstMesh.trace\_map} \quad \texttt{Trace313 15}\par
+\texttt{FirstMesh.traceHyp} \quad \texttt{Trace313 40}\par
+\texttt{FirstMesh.universal} \quad \texttt{Trace313 63}\par
+\texttt{FirstMesh.compensation} \quad \texttt{Charge314 39}\par
+
+\Needspace{7\baselineskip}\subsection*{Section 8 · Comparison with the baseline costs}
+\texttt{Compact.Joint.baselines} \quad \texttt{Threshold325 15}\par
+\texttt{Compact.Joint.above\_trace} \quad \texttt{Threshold325 26}\par
+\texttt{Compact.Joint.crossover} \quad \texttt{Tails325 103}\par
+
+\Needspace{7\baselineskip}\subsection*{Lemma 9.1 · Counting records}
+\texttt{Paper.dictionary} \quad \texttt{MainResults 330}\par
+
+\Needspace{7\baselineskip}\subsection*{Proposition 9.2 · Typical boundary width and incidence transfer}
+\texttt{FinalWidth.typical} \quad \texttt{Width326 115}\par
+\texttt{FinalWidth.shadow} \quad \texttt{Width326 112}\par
+\texttt{Width.Bags.narrow} \quad \texttt{Side312 68}\par
+\texttt{FinalWidth.filling} \quad \texttt{Width326 147}\par
+
+\Needspace{7\baselineskip}\subsection*{Section 10 · Uniform integer estimates}
+\texttt{Final.scale\_full} \quad \texttt{Log326 38}\par
+\texttt{Final.scale\_even} \quad \texttt{Log326 51}\par
+\texttt{Final.envelope} \quad \texttt{Log326 64}\par
+\texttt{Pairs.Closing.linear53} \quad \texttt{Cycles326 155}\par
+
+\subsection*{Limits of the index}
+Remark 5.2 compares the three preceding constructions. Problem 10.1 remains open here. For the exact types and axiom dependencies, see \texttt{raw/statements.txt} and \texttt{endpoints.tsv} under \texttt{05\_formalization/R326}.
+\end{document}

@@ -1,0 +1,18 @@
+R324
+certo 0.40.0  (commit df0ec25, clean tree, built 2026-11-12, certificate schema 5)
+satisfiable	sat	lp_dual	cd84dad04ed68d03	-	EXACT optimum certified from the supplied primal: 724, with a dual found exactly and checked
+valid	complete	lp_dual	cd84dad04ed68d03	states.json	EXACT rational arithmetic, no tolerances: optimum = 724
+R325
+certo 0.40.0  (commit df0ec25, clean tree, built 2026-11-12, certificate schema 5)
+satisfiable	sat	lp_dual	5337e6da00e6d0e3	-	EXACT optimum certified from the supplied primal: 1780, with a dual found exactly and checked
+valid	complete	lp_dual	5337e6da00e6d0e3	sparse.json	EXACT rational arithmetic, no tolerances: optimum = 1780
+satisfiable	sat	lp_dual	b610c07e24fe6542	-	EXACT optimum certified from the supplied primal: 60, with a dual found exactly and checked
+valid	complete	lp_dual	b610c07e24fe6542	middle.json	EXACT rational arithmetic, no tolerances: optimum = 60
+satisfiable	sat	lp_dual	3aa9ab03ee0802fe	-	EXACT optimum certified from the supplied primal: 1658, with a dual found exactly and checked
+valid	complete	lp_dual	3aa9ab03ee0802fe	dense.json	EXACT rational arithmetic, no tolerances: optimum = 1658
+R326
+certo 0.40.0  (commit df0ec25, clean tree, built 2026-11-12, certificate schema 5)
+satisfiable	sat	lp_dual	d8ba4f148c8dda8c	-	EXACT optimum certified from the supplied primal: 30192000, with a dual found exactly and checked
+valid	complete	lp_dual	d8ba4f148c8dda8c	cycles.json	EXACT rational arithmetic, no tolerances: optimum = 30192000
+satisfiable	sat	lp_dual	c5a2baed2a251117	-	EXACT optimum certified from the supplied primal: 2565, with a dual found exactly and checked
+valid	complete	lp_dual	c5a2baed2a251117	dyadic.json	EXACT rational arithmetic, no tolerances: optimum = 2565

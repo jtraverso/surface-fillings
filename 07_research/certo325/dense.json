@@ -1,0 +1,74 @@
+{
+  "schema": 5,
+  "kind": "lp_dual",
+  "solver_free": true,
+  "note_key": "cert.note.lp_dual.exact",
+  "note_args": {},
+  "note": "Optimality certified in EXACT rationals: primal and dual feasibility plus c.x = b.y, all in Fraction. No tolerances and no trust in CBC.",
+  "provenance": {
+    "certo_version": "0.40.0",
+    "created": "2026-12-30T12:47:45+00:00",
+    "spec_path": "dense.py",
+    "spec_sha256": "d84dfc6771e3acd9d4838373a2538da03ea8c04f5c70e347795b908560881245"
+  },
+  "payload": {
+    "sense": "max",
+    "objective": "1658",
+    "dual": [
+      "1/852",
+      "0",
+      "0"
+    ],
+    "primal": [
+      "1658",
+      "1424"
+    ],
+    "A": [
+      [
+        "852",
+        "0"
+      ],
+      [
+        "-852",
+        "280"
+      ],
+      [
+        "852",
+        "-1704"
+      ]
+    ],
+    "b": [
+      "1412616",
+      "-1013880",
+      "-1013880"
+    ],
+    "c": [
+      "1",
+      "0"
+    ],
+    "names": [
+      "normal",
+      "afterD_geq",
+      "afterDO_geq"
+    ],
+    "var_names": [
+      "B",
+      "F"
+    ],
+    "exact": true,
+    "integer": false,
+    "integral_point": null,
+    "integral_objective": null,
+    "kinds": {
+      "B": "continuous",
+      "F": "continuous"
+    },
+    "target": null,
+    "declared": {
+      "objective": "1658"
+    },
+    "loads": [],
+    "backend": "certo/exact (primal supplied)",
+    "claim_scope": "optimum"
+  }
+}

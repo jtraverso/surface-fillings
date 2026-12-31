@@ -1,0 +1,58 @@
+{
+  "audit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "distinct_axiom_sets": {
+      "Classical.choice": 1,
+      "Classical.choice,Quot.sound": 4,
+      "Classical.choice,Quot.sound,propext": 13245,
+      "Classical.choice,propext": 1,
+      "Quot.sound": 357,
+      "Quot.sound,propext": 1741,
+      "none": 1946,
+      "propext": 708
+    },
+    "distinct_kernel_names": 18003,
+    "distinct_kinds": {
+      "constructor": 386,
+      "definition": 4999,
+      "inductive": 249,
+      "recursor": 249,
+      "theorem": 12120
+    },
+    "historical_query_occurrences": 6220,
+    "module_entries": 18013,
+    "modules": 1145,
+    "named_checks": 6210,
+    "named_kinds": {
+      "definition": 1367,
+      "inductive": 118,
+      "theorem": 4725
+    },
+    "named_palomar": 16,
+    "nonempty_modules": 1143,
+    "shared_entries_checked": 20,
+    "shared_names": 10,
+    "status": "PASS"
+  },
+  "compiler_options": [
+    "-j2",
+    "-DwarningAsError=true"
+  ],
+  "distribution": "private",
+  "entry": "Audit326",
+  "external_build": "precompiled",
+  "indexed_names": 82,
+  "jobs": 3,
+  "lean": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)",
+  "local_build": "cold",
+  "mathlib": "c55e6e786f49471c72fbddbec5415808896aec1e",
+  "project_target": "Final326",
+  "scope": "R326",
+  "source_commit": "04d1491b501745a5bc7b3e8004a627807225d4fd",
+  "upstream_packages": 9,
+  "upstream_sources_matched": 9837
+}

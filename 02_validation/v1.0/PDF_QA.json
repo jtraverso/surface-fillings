@@ -1,0 +1,50 @@
+{
+  "fillings-en": {
+    "pages": 33,
+    "labels": 47,
+    "cited": 11,
+    "warnings": [],
+    "link_targets": 19,
+    "status": "PASS"
+  },
+  "fillings-es": {
+    "pages": 35,
+    "labels": 47,
+    "cited": 11,
+    "warnings": [],
+    "link_targets": 19,
+    "status": "PASS"
+  },
+  "companion-en": {
+    "pages": 6,
+    "labels": 0,
+    "cited": 0,
+    "warnings": [],
+    "link_targets": 4,
+    "status": "PASS"
+  },
+  "companion-es": {
+    "pages": 6,
+    "labels": 0,
+    "cited": 0,
+    "warnings": [],
+    "link_targets": 4,
+    "status": "PASS"
+  },
+  "ledger-en": {
+    "pages": 5,
+    "labels": 0,
+    "cited": 0,
+    "warnings": [],
+    "link_targets": 4,
+    "status": "PASS"
+  },
+  "ledger-es": {
+    "pages": 5,
+    "labels": 0,
+    "cited": 0,
+    "warnings": [],
+    "link_targets": 4,
+    "status": "PASS"
+  }
+}

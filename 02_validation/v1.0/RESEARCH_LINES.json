@@ -1,0 +1,550 @@
+{
+  "fillings-en.tex": [
+    {
+      "start": 59,
+      "stop": 60,
+      "edition_sha256": "79d39ae2a9e241e775355ccc5f813b8aae6ddca8ff4e9082420ac3c8f52508f5",
+      "research": [
+        "\\date{R326 research draft \\enspace\\textperiodcentered\\enspace December 30, 2026}\n"
+      ]
+    },
+    {
+      "start": 65,
+      "stop": 66,
+      "edition_sha256": "eff7a25c1ab9c13d43e45514c3d96bbd72c21da5febed14a76fbe87da96d8fab",
+      "research": [
+        "A cone fills a triangulated surface with one tetrahedron per triangle, but every tetrahedron meets the cone point. We prove that a closed connected surface with \\(m\\) triangles and first Betti number \\(b\\) over \\(\\mathbb F_2\\) bounds a binary simplicial chain of volume \\(O(m+b\\log(2+b))\\) with the prescribed boundary. A vertex of degree \\(d\\) meets at most \\(21d\\) tetrahedra, and the load at each new vertex is bounded by an absolute constant. For orientable surfaces of genus \\(g\\), a direct construction gives a triangulated handlebody with the original boundary triangulation and \\(O(m+g\\log(2+g))\\) tetrahedra. For an arbitrary binary two-cycle, the logarithmic term can be charged to the total degree above six. We obtain the fillings by cutting along short cycles, changing the triangulation, and redistributing the load through dual cells. We then construct a family of orientable surfaces of genus \\(g\\) and maximum degree nine. For all but a fraction \\(2^{-g}\\) of its isomorphism types, every history in our model requires total cut length and recorded volume of order at least \\(g\\log g\\). Their boundary graphs have treewidth linear in \\(g\\). Consequently the vertex--tetrahedron incidence graph of every binary filling has treewidth at least \\(g/6799\\). Whether linear volume always suffices under a uniform load bound remains open.\n"
+      ]
+    },
+    {
+      "start": 81,
+      "stop": 81,
+      "edition_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "research": [
+        "For the explicit bounds set\n",
+        "\\begin{equation}\\label{eq:budget}\n",
+        "\\begin{aligned}\n",
+        " \\lambda(a)&=\\min\\{53a+2,108\\ceil{\\log_2(3a)}\\}\\quad(a\\ge1),\\\\\n",
+        " \\cost(b)&=\\sum_{i=1}^b\\lambda(i),\\qquad\n",
+        " \\mathcal D(g)=\\sum_{i=1}^g\\lambda(2i),\\\\\n",
+        " U(m,b)&=164\\,794m+326\\,400\\cost(b)+1\\,958\\,400b+9396\\eps.\n",
+        "\\end{aligned}\n",
+        "\\end{equation}\n",
+        "\n"
+      ]
+    },
+    {
+      "start": 82,
+      "stop": 83,
+      "edition_sha256": "92682b817b2b0a5ff7cb8180c4cb695d1a5cc8ffdbbd6c96765855f2c12bd9ea",
+      "research": [
+        "Every such \\(Y\\) admits an injection \\(\\iota:V\\to W\\) and a filling \\(Q\\subseteq\\binom W4\\) with\n"
+      ]
+    },
+    {
+      "start": 93,
+      "stop": 103,
+      "edition_sha256": "f2c9d7e6760c96bf250c9d4f375f167873fcb59f42ebfccc1744f4a7ba0a3575",
+      "research": []
+    },
+    {
+      "start": 110,
+      "stop": 111,
+      "edition_sha256": "ea46af5dc3d0d7cee6454f79609bfbae88cad921e2fbffc0a8809fcfd1b262bb",
+      "research": [
+        "If \\(Y\\) is orientable of genus \\(g\\), it bounds a triangulated handlebody with the original boundary triangulation and at most\n"
+      ]
+    },
+    {
+      "start": 112,
+      "stop": 113,
+      "edition_sha256": "47eecb480343fdc760b20112cda41f2ba2b6a5c27a0432535f189a70efab28d7",
+      "research": [
+        "3312m+6400\\mathcal D(g)\\le3312m+691\\,200J(g)\n"
+      ]
+    },
+    {
+      "start": 114,
+      "stop": 115,
+      "edition_sha256": "d002a3eb51c7d2a56189ff739400f3422d69eddf0dfd5bf08ee897ad9824c0e2",
+      "research": [
+        "tetrahedra, where the second term is zero at \\(g=0\\).\n"
+      ]
+    },
+    {
+      "start": 123,
+      "stop": 126,
+      "edition_sha256": "4d3dde160a07f1d2e1b11c57a1fcda257ebd75c5c09f26648e9765de90d07506",
+      "research": [
+        "We use dual cells to distribute the load and a separate cap for a one-sided cut. When \\(b\\) is odd the piecewise linear (PL) construction retains a projective-plane boundary component. The chain calculation removes it. For a different geometric question, Manin and Weinberger \\cite[Corollary 2.4]{MW} give a bounded-geometry filling estimate of order \\(V^{1+\\delta}\\) for each fixed \\(\\delta>0\\). For an arbitrary binary two-cycle \\(Z\\) in the full simplex, put \\(E=\\sum_x(d_Z(x)-6)_+\\), where \\(d_Z(x)\\) counts triangles incident to \\(x\\). Corollary~\\ref{cor:cycles} gives a filling of volume \\(O(m+E\\log(2+E))\\) with new vertices allowed. In particular, the volume is linear when every degree is at most six, even if an edge belongs to more than two triangles. Our estimate concerns mod-two chains in a full simplex with additional vertices. It does not address a prescribed target space or a general bordism theory.\n"
+      ]
+    },
+    {
+      "start": 140,
+      "stop": 143,
+      "edition_sha256": "51bbe83c78277bb515818c26b1fef4441ac2827845b868c7894ea0e461413f8b",
+      "research": []
+    },
+    {
+      "start": 161,
+      "stop": 162,
+      "edition_sha256": "d8536820565917daff0eefe520b83795e37e01ad8c67f0b3d5ff4ac48163fc8d",
+      "research": [
+        "When \\(V=0\\), the entire history has just one block. For \\(V>0\\), the three bounds count the same record. Each row below has its own exceptional set of at most the stated fraction of types. Outside that set the bound holds for every routed history of every presentation.\n"
+      ]
+    },
+    {
+      "start": 179,
+      "stop": 180,
+      "edition_sha256": "4e743524bfeed43ea8771fe82581f00672e705ec3ae3b8064522c358cb376b41",
+      "research": [
+        "\n",
+        "Thus the minimum of each history cost has order \\(g\\log g\\) on almost every type. For \\(g\\ge8\\) the first row allows fewer exceptions. The second row gives stronger cost bounds together with a property of the boundary that survives any choice of filling. A graph with linearly many vertices can have linear treewidth. The width estimate therefore leaves open the possibility of linear volume, and the volume lower bound applies only to the histories of Section~\\ref{sec:history}. Section~\\ref{sec:count} gives explicit constants starting at \\(g=1\\) and explains why the unadjusted entropy estimates improve elementary bounds only at very large genera.\n"
+      ]
+    },
+    {
+      "start": 232,
+      "stop": 233,
+      "edition_sha256": "943e58b824c63db8069fb34a43f2324612d1f5da94d4fb419fc0dd8d048a21e1",
+      "research": [
+        "Suppose now that \\(2\\le v_0\\le2a-2\\). Order the outgoing darts cyclically at each vertex. Upon arrival take the first or second dart after the reverse of the incoming dart. Neither move backtracks. Each move permutes the darts. Let \\(t=\\ceil{\\log_2(3a)}\\) and \\(N=2^t\\ge3a\\). For each of the \\(N\\) bit words start once at every dart and make the indicated moves. Each step visits every dart once per word. The total weight of the \\(Nd\\) walks is \\(Ntw\\).\n"
+      ]
+    },
+    {
+      "start": 497,
+      "stop": 498,
+      "edition_sha256": "c9c274a6677af2b8e82e378b4f6dc9121c3308385acd0125b2f499ed68739814",
+      "research": [
+        "Every simple closed curve on the orientable surface has two sides. Orientation extends across both capping disks and through each product layer. Thus \\(j=0\\). By Lemma~\\ref{lem:intermediate}, reversing the cuts adds \\(g\\) handles to a ball, and the resulting triangulation has boundary \\(\\sd^2Y\\). Attach the two prism layers just described directly to that boundary. Use fresh labels on each new level and one distinct cone point in each prism. Adjacent prisms agree on their common wall and otherwise intersect only in the subfaces over their common base. The attachment is a collar, so it preserves the handlebody and exposes exactly \\(Y\\).\n"
+      ]
+    },
+    {
+      "start": 672,
+      "stop": 673,
+      "edition_sha256": "e6a8446b97d0786734b3b02e87808af3f17654a5492cc396d577df58d844eacb",
+      "research": [
+        "Give \\(X,D,O,C\\) weights \\(780,390,209,209\\), respectively. If \\(X\\) occurs next in any completion, the closing test forces it in all completions. This transition goes from \\(A\\) to \\(A\\). Otherwise, the sum of the letter weights times the new potentials is at most 780 times the current potential, as the following three rows show.\n"
+      ]
+    },
+    {
+      "start": 732,
+      "stop": 733,
+      "edition_sha256": "905489fa2a27d3492e6cd3de0f05e86af258763ddc8d4b70c6095c08cacb60d5",
+      "research": [
+        "There are \\(N=\\binom{3M}2\\) candidate seed pairs. Since \\((3M/512)^k\\le k!\\exp(3M/512)\\), we have\n"
+      ]
+    },
+    {
+      "start": 747,
+      "stop": 748,
+      "edition_sha256": "db157f2e5d7c56ed4ec8f00f6c8963d02e8915b43ffe3e5073bee135cd9edaea",
+      "research": [
+        " R(M,w)&=29+\\floor{M/256}+\\min\\{r_0,r_1,r_2\\},\\\\\n"
+      ]
+    },
+    {
+      "start": 749,
+      "stop": 750,
+      "edition_sha256": "449a1253fc2cb05f9abf2dda2f99c54d0899b9178b650ddf5d021e12ebcc17d1",
+      "research": [
+        " r_2&=\\floor{923M/256}+3\\floor{(M-109)/18}.\n"
+      ]
+    },
+    {
+      "start": 765,
+      "stop": 766,
+      "edition_sha256": "79159f2d9fea626350c19a7bc662c7dd68205172d65206e6e65d59e536847207",
+      "research": [
+        " R=f'\\alpha'f'\\alpha'f'\n"
+      ]
+    },
+    {
+      "start": 767,
+      "stop": 768,
+      "edition_sha256": "fa050924a38bdcbcfdeef6f166d8029a79ddf28ced1c99c1d726887d2640480e",
+      "research": [
+        "advances one segment of the upper contour. This follows by passing through the two triangles between consecutive outer segments in Section~\\ref{sec:order}. Thus \\(R^3\\) advances one row. The middle segment is the second segment in either direction. For two starts \\(i,j\\) we can read that the rows are opposite by testing\n"
+      ]
+    },
+    {
+      "start": 769,
+      "stop": 770,
+      "edition_sha256": "8b299485a8bed43ec11d36dc44adffb94fe0b9e4191e7740d1f0b99ca86e3a3b",
+      "research": [
+        " \\alpha'R(i)=R(j).\n"
+      ]
+    },
+    {
+      "start": 806,
+      "stop": 807,
+      "edition_sha256": "0e480bdaad227bb4b6f4af4a33785c2f12f357ca70dedd59ba3551fd5e520a86",
+      "research": [
+        "The two starts and the direction give at most \\(18M^2\\) choices. For \\(i=\\floor{M/256}\\), the bound \\(18(256i+255)^2\\le2^{i+22}\\) follows by checking \\(i=0,1,2\\) and then bounding the growth factor by two. Adding one bit for the output orientation gives \\(R(M,w)\\).\n"
+      ]
+    },
+    {
+      "start": 832,
+      "stop": 833,
+      "edition_sha256": "f6a5d6b00047b2b8d6f3b8e948cff06212ed0a24c98ed4121458383d037c770f",
+      "research": [
+        "Layer & \\(c+k\\) & \\(b_*\\) & \\(R(M,w)\\)\\\\\n"
+      ]
+    },
+    {
+      "start": 845,
+      "stop": 846,
+      "edition_sha256": "2597c18b34f9a6f4ce81a9366e5bac8bbb7fe9959fb7fac76577bbd62d860cab",
+      "research": [
+        "\\emph{Restrictions from the surface.} Every cut reduces the rank by two, so a layer has even rank \\(b\\ge2\\). If the reduced spine has \\(u\\) vertices, then \\(d+2=2(u+b)\\) and \\(3u\\le d\\). In particular \\(2b\\le d\\le6b-6\\). The rule \\(M>108b\\) gives\n"
+      ]
+    },
+    {
+      "start": 855,
+      "stop": 856,
+      "edition_sha256": "b3bf9b688260a6927a1afbd044b5d770e62c8c030729649f9cc291bf70507ee5",
+      "research": [
+        "For a layer the remaining cost \\(C\\) is at most \\(R(M,w)+c+10+\\floor{9M/512}\\). Lemma~\\ref{lem:layerread} gives\n"
+      ]
+    },
+    {
+      "start": 940,
+      "stop": 941,
+      "edition_sha256": "e016abddf9bc73a2e98302872b05476e79802361f51d86dd0fdcbfcdd81e7ec3",
+      "research": [
+        "This property at an original vertex persists until a cut visits it. No new center is adjacent to an untouched vertex. A triangle there projects to an old triangle, and the face at that vertex retains precisely the incident copies of the other two vertices. Hence a first visit cannot be by a three-edge cut, which would isolate a dual face. An untouched vertex has zero jumps in every lifted class, by backward induction. A cut of length \\(k\\ge4\\) reaches at most \\(k\\le4(k-3)\\) new original vertices. Their union \\(U\\) therefore has size at most \\(4a\\).\n"
+      ]
+    },
+    {
+      "start": 1006,
+      "stop": 1007,
+      "edition_sha256": "5af67907f028d83a5b0ab15dfb62e1a892257bcd8a95b4ebca5d06b3fe22c9fc",
+      "research": [
+        "Take \\(j=1245\\) in the first row and \\(j=624\\) in the joint row. For \\(h<j\\), the trace estimate gives \\(S/L\\le167j/(537-7/2^{17})\\). For \\(h\\ge j\\), solve for \\(L/g\\) to obtain\n"
+      ]
+    },
+    {
+      "start": 1063,
+      "stop": 1064,
+      "edition_sha256": "fdf25859041899a61664e3d560dc88239f33cc47fc8abc6e494214f1d514ae79",
+      "research": [
+        "Start instead with a decomposition of \\(I(Q)\\) of width \\(k\\). At \\(a\\) keep each vertex in the bag. For each tetrahedron in the bag, split its four vertices according to whether their homes are in the subtree at \\(a\\). Add only the smaller part, breaking ties arbitrarily. Discard vertices outside the boundary. The list has size at most \\(2(k+1)\\).\n"
+      ]
+    },
+    {
+      "start": 1123,
+      "stop": 1124,
+      "edition_sha256": "597bfa262cda6fe43ed8c206d963def40fb07f8fe73050dca134e810fb424a27",
+      "research": [
+        "Use \\(\\cost(b)\\le140bu(b)\\) and \\(b\\bmod2\\le b\\). For \\(e\\ge1\\), the estimate \\(\\cost(e)\\le108e(\\log_2 e+2)\\) and \\(4e\\le E\\) give \\(\\cost(e)\\le18E\\log_2(E+1)\\). Thus\n"
+      ]
+    },
+    {
+      "start": 1141,
+      "stop": 1141,
+      "edition_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "research": [
+        "\\clearpage\n"
+      ]
+    },
+    {
+      "start": 1142,
+      "stop": 1143,
+      "edition_sha256": "9be38d9dcb190f29278006b6bace208164ed74edb7a0f0ea81a8f7eb31e85f51",
+      "research": [
+        "The R315 companion describes the base results and their PL interpretation. The R326 supplement uses the R325 history record. It verifies the two cut bounds, their accumulated costs, the estimates for binary cycles, and the joint count for width and history costs. The incremental audit checks 62 named declarations, including definitions. Its only axioms are \\texttt{propext}, \\texttt{Classical.choice} and \\texttt{Quot.sound}.\n"
+      ]
+    },
+    {
+      "start": 1148,
+      "stop": 1149,
+      "edition_sha256": "255393d37d2ea7e329784408ae389d38d2fc611b231fad587b274a8050c3d88a",
+      "research": [
+        "ChatGPT/Codex, by OpenAI, was used to explore the arguments, develop and check Lean proofs, and prepare and revise the manuscript. Certo Math 0.40.0, a tool for checking computer-assisted mathematical arguments, checked exact rational certificates for the prefix potentials in this revision and earlier programs used to explore the volume, record lengths, degree excess, and width estimates. The certificates concern the specified relaxations. Lean checks the integer inequalities independently. Python was used to audit the verification records. The author remains responsible for the arguments, citations, code, and presentation. No AI system is listed as an author.\n"
+      ]
+    },
+    {
+      "start": 1150,
+      "stop": 1151,
+      "edition_sha256": "0e5b2b26b992528642b65e78242311428bc8f0e70b1385dd8d7c83b12fd83613",
+      "research": []
+    },
+    {
+      "start": 1201,
+      "stop": 1204,
+      "edition_sha256": "cdc37d2baf9bd05cf7e4365ecb36fb83db126a0ed9194b4d9defe81cbe91ce18",
+      "research": [
+        "\\emph{The number of labeled graphs of bounded treewidth}.\n"
+      ]
+    }
+  ],
+  "fillings-es.tex": [
+    {
+      "start": 59,
+      "stop": 60,
+      "edition_sha256": "2fb145cd1383ff5f7df73dcc1d0e53027051f53668ff61f6b81beba46074276f",
+      "research": [
+        "\\date{Borrador de investigación R326 \\enspace\\textperiodcentered\\enspace 30 de diciembre de 2026}\n"
+      ]
+    },
+    {
+      "start": 68,
+      "stop": 69,
+      "edition_sha256": "63d92b7210e970c268814f314e41b49a71a654477e72cb2164bce1ca39e65954",
+      "research": [
+        "El cono sobre una superficie triangulada usa un tetraedro por triángulo, pero todos los tetraedros inciden en su vértice. Demostramos que una superficie cerrada y conexa con \\(m\\) triángulos y primer número de Betti \\(b\\) sobre \\(\\mathbb F_2\\) bordea una cadena simplicial binaria de volumen \\(O(m+b\\log(2+b))\\) con la frontera prescrita. En cada vértice de grado \\(d\\) inciden a lo sumo \\(21d\\) tetraedros y una constante absoluta acota la carga de los vértices nuevos. Para las superficies orientables de género \\(g\\), una construcción directa da un cuerpo de asas triangulado con la triangulación original en la frontera y \\(O(m+g\\log(2+g))\\) tetraedros. En un 2-ciclo binario arbitrario, el término logarítmico se puede cargar al exceso total de grado por encima de seis. Construimos los rellenos mediante cortes a lo largo de ciclos cortos, cambios de triangulación y redistribución de la carga en celdas duales. Construimos además una familia de superficies orientables de género \\(g\\) y grado máximo nueve. Salvo una fracción \\(2^{-g}\\) de sus tipos de isomorfismo, toda historia del modelo requiere longitud total de corte y volumen registrado de orden al menos \\(g\\log g\\). Los grafos de la frontera tienen ancho de árbol lineal en \\(g\\). En consecuencia, el grafo de incidencias entre vértices y tetraedros de cualquier relleno binario tiene ancho de árbol al menos \\(g/6799\\). Queda por decidir si siempre basta un volumen lineal bajo una cota uniforme de carga.\n"
+      ]
+    },
+    {
+      "start": 84,
+      "stop": 84,
+      "edition_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "research": [
+        "Para dar cotas explícitas definimos\n",
+        "\\begin{equation}\\label{eq:budget}\n",
+        "\\begin{aligned}\n",
+        " \\lambda(a)&=\\min\\{53a+2,108\\ceil{\\log_2(3a)}\\}\\quad(a\\ge1),\\\\\n",
+        " \\cost(b)&=\\sum_{i=1}^b\\lambda(i),\\qquad\n",
+        " \\mathcal D(g)=\\sum_{i=1}^g\\lambda(2i),\\\\\n",
+        " U(m,b)&=164\\,794m+326\\,400\\cost(b)+1\\,958\\,400b+9396\\eps.\n",
+        "\\end{aligned}\n",
+        "\\end{equation}\n",
+        "\n"
+      ]
+    },
+    {
+      "start": 85,
+      "stop": 86,
+      "edition_sha256": "f6fcf283b5463e1c7d321d30c00c8363e974c7f70b1ee06aa80b3f5cb05807a0",
+      "research": [
+        "Toda superficie \\(Y\\) de este tipo admite una inyección \\(\\iota:V\\to W\\) y un relleno \\(Q\\subseteq\\binom W4\\) tales que\n"
+      ]
+    },
+    {
+      "start": 96,
+      "stop": 106,
+      "edition_sha256": "616ea61b99b1fe0404d3161891bbfc2ed75ed768c41177cd321248efae7f31b0",
+      "research": []
+    },
+    {
+      "start": 113,
+      "stop": 114,
+      "edition_sha256": "7832b3cef70f452444f69c7104e33dfb54a282ba45b2d07f70614b32cb19aa59",
+      "research": [
+        "Si \\(Y\\) es orientable de género \\(g\\), bordea un cuerpo de asas triangulado con la triangulación original en la frontera y a lo sumo\n"
+      ]
+    },
+    {
+      "start": 115,
+      "stop": 116,
+      "edition_sha256": "47eecb480343fdc760b20112cda41f2ba2b6a5c27a0432535f189a70efab28d7",
+      "research": [
+        "3312m+6400\\mathcal D(g)\\le3312m+691\\,200J(g)\n"
+      ]
+    },
+    {
+      "start": 117,
+      "stop": 118,
+      "edition_sha256": "1d2d405418ad515887467406f5d418db0786f0f7746925c1a89b9b723bba93c4",
+      "research": [
+        "tetraedros, donde el segundo sumando es cero para \\(g=0\\).\n"
+      ]
+    },
+    {
+      "start": 126,
+      "stop": 129,
+      "edition_sha256": "60c359f29c1777b2e9bcd3cfb4f539549e4bd7c3d6d82603853ddfbb228bcd3e",
+      "research": [
+        "Usamos celdas duales para distribuir la carga y una tapa separada para los cortes unilaterales. Cuando \\(b\\) es impar, la construcción lineal a trozos (PL) conserva como componente de frontera un plano proyectivo. El cálculo de cadenas lo elimina. Para otro problema geométrico, Manin y Weinberger \\cite[Corolario 2.4]{MW} dan una estimación de relleno con geometría acotada de orden \\(V^{1+\\delta}\\) para cada \\(\\delta>0\\) fijo. Para un 2-ciclo binario arbitrario \\(Z\\) en el símplice completo tomamos \\(E=\\sum_x(d_Z(x)-6)_+\\), donde \\(d_Z(x)\\) cuenta los triángulos incidentes en \\(x\\). El Corolario~\\ref{cor:cycles} da un relleno de volumen \\(O(m+E\\log(2+E))\\) que permite vértices nuevos. En particular, el volumen es lineal cuando todos los grados son a lo sumo seis, incluso si alguna arista pertenece a más de dos triángulos. Nuestra cota trata cadenas módulo dos en un símplice completo con vértices adicionales. No estudia un espacio de destino prescrito ni una teoría de bordismo general.\n"
+      ]
+    },
+    {
+      "start": 143,
+      "stop": 146,
+      "edition_sha256": "e404e963544e2a4d92dfc5a9047fad489b61dd090cf09c030492b29f99cce102",
+      "research": []
+    },
+    {
+      "start": 164,
+      "stop": 165,
+      "edition_sha256": "8d7da7cf01e3f2f3519215d1c6c225be97295427c2fb6a6fa2973f6164278eb6",
+      "research": [
+        "Cuando \\(V=0\\), toda la historia consta de un solo bloque. Para \\(V>0\\), las tres cotas cuentan el mismo registro. Cada fila tiene su propio conjunto excepcional de a lo sumo la fracción indicada de tipos. Fuera de ese conjunto la cota vale para toda historia con rutas de toda presentación.\n"
+      ]
+    },
+    {
+      "start": 182,
+      "stop": 183,
+      "edition_sha256": "eb7311a019f358ee515aafa9c35f7765400931585b90cd5e6f7ab36dc84f1bbb",
+      "research": [
+        "\n",
+        "El mínimo de cada coste es pues de orden \\(g\\log g\\) en casi todos los tipos. Para \\(g\\ge8\\) la primera fila admite menos excepciones. La segunda da mejores cotas de coste junto con una propiedad de la frontera que se conserva al elegir cualquier relleno. Un grafo con un número lineal de vértices puede tener ancho de árbol lineal. La cota de ancho deja abierta la posibilidad de volumen lineal y la cota inferior de volumen solo se aplica a las historias de la Sección~\\ref{sec:history}. La Sección~\\ref{sec:count} da constantes explícitas desde \\(g=1\\) y explica por qué las estimaciones de entropía sin ajustar solo mejoran las cotas elementales a géneros muy grandes.\n"
+      ]
+    },
+    {
+      "start": 235,
+      "stop": 236,
+      "edition_sha256": "6ca6adeed6757c0ba0c21300754faa618371adeeab9e5e98f6029b4190c15739",
+      "research": [
+        "Supongamos que \\(2\\le v_0\\le2a-2\\). Ordenamos cíclicamente los dardos salientes de cada vértice. Al llegar tomamos el primer o el segundo dardo tras el inverso del entrante. Ninguna regla retrocede y ambas permutan los dardos. Sean \\(t=\\ceil{\\log_2(3a)}\\) y \\(N=2^t\\ge3a\\). Para cada una de las \\(N\\) palabras binarias salimos una vez de cada dardo y seguimos sus instrucciones. Cada paso visita todos los dardos una vez por palabra. El peso total de los \\(Nd\\) paseos es \\(Ntw\\).\n"
+      ]
+    },
+    {
+      "start": 500,
+      "stop": 501,
+      "edition_sha256": "9cc52f6d45f3402428eb2e846cdf2f644b513322134ab0f10de7bd335123d99c",
+      "research": [
+        "Toda curva cerrada simple de la superficie orientable tiene dos lados. La orientación se extiende a los dos discos de tapa y a través de cada capa producto. Así \\(j=0\\). Por el Lema~\\ref{lem:intermediate}, invertir los cortes añade \\(g\\) asas a una bola y la triangulación resultante tiene frontera \\(\\sd^2Y\\). Adjuntamos directamente a ella las dos capas de prismas descritas. Usamos etiquetas nuevas por nivel y un punto de cono distinto en cada prisma. Prismas adyacentes coinciden en su pared común y por lo demás solo se intersectan en las subcaras sobre la base común. La adjunción es un collar, por lo que conserva el cuerpo de asas y expone exactamente \\(Y\\).\n"
+      ]
+    },
+    {
+      "start": 735,
+      "stop": 736,
+      "edition_sha256": "2648ec83175d0362ad1b338bc6b07b9c9a843eb7d3d780e61f9abe29f46fcc46",
+      "research": [
+        "Hay \\(N=\\binom{3M}2\\) pares candidatos a semilla. Como \\((3M/512)^k\\le k!\\exp(3M/512)\\), obtenemos\n"
+      ]
+    },
+    {
+      "start": 750,
+      "stop": 751,
+      "edition_sha256": "db157f2e5d7c56ed4ec8f00f6c8963d02e8915b43ffe3e5073bee135cd9edaea",
+      "research": [
+        " R(M,w)&=29+\\floor{M/256}+\\min\\{r_0,r_1,r_2\\},\\\\\n"
+      ]
+    },
+    {
+      "start": 752,
+      "stop": 753,
+      "edition_sha256": "449a1253fc2cb05f9abf2dda2f99c54d0899b9178b650ddf5d021e12ebcc17d1",
+      "research": [
+        " r_2&=\\floor{923M/256}+3\\floor{(M-109)/18}.\n"
+      ]
+    },
+    {
+      "start": 768,
+      "stop": 769,
+      "edition_sha256": "79159f2d9fea626350c19a7bc662c7dd68205172d65206e6e65d59e536847207",
+      "research": [
+        " R=f'\\alpha'f'\\alpha'f'\n"
+      ]
+    },
+    {
+      "start": 770,
+      "stop": 771,
+      "edition_sha256": "010e329512da1e797d265bf2b0d53bef447ad7721f4128e040950c3c10aba0fd",
+      "research": [
+        "avanza un segmento del contorno superior. Se comprueba pasando por los dos triángulos entre segmentos exteriores consecutivos de la Sección~\\ref{sec:order}. Así \\(R^3\\) avanza una fila. El segmento central es el segundo en ambos sentidos. Para dos inicios \\(i,j\\) podemos detectar si las filas son opuestas comprobando\n"
+      ]
+    },
+    {
+      "start": 772,
+      "stop": 773,
+      "edition_sha256": "8b299485a8bed43ec11d36dc44adffb94fe0b9e4191e7740d1f0b99ca86e3a3b",
+      "research": [
+        " \\alpha'R(i)=R(j).\n"
+      ]
+    },
+    {
+      "start": 809,
+      "stop": 810,
+      "edition_sha256": "0a937fda9f7442465234ded4429d4ab0a6c061fbaeb7a1d39413056ab72c8363",
+      "research": [
+        "Los dos inicios y el sentido dan a lo sumo \\(18M^2\\) opciones. Para \\(i=\\floor{M/256}\\), la cota \\(18(256i+255)^2\\le2^{i+22}\\) se verifica para \\(i=0,1,2\\) y luego se acota el factor de crecimiento por dos. Al añadir un bit para la orientación de la salida se obtiene \\(R(M,w)\\).\n"
+      ]
+    },
+    {
+      "start": 835,
+      "stop": 836,
+      "edition_sha256": "dbe385f750a39ac028b3cf15b43257f52f61af42249ee0c1795194f5e9a7f1ef",
+      "research": [
+        "Capa & \\(c+k\\) & \\(b_*\\) & \\(R(M,w)\\)\\\\\n"
+      ]
+    },
+    {
+      "start": 848,
+      "stop": 849,
+      "edition_sha256": "15582c629f5368534fe06c080c82b855a7ee3b611143482064e6e79efc5f3b01",
+      "research": [
+        "\\emph{Restricciones de la superficie.} Cada corte reduce el rango en dos, así que una capa tiene rango par \\(b\\ge2\\). Si la espina reducida tiene \\(u\\) vértices, entonces \\(d+2=2(u+b)\\) y \\(3u\\le d\\). En particular \\(2b\\le d\\le6b-6\\). La regla \\(M>108b\\) da\n"
+      ]
+    },
+    {
+      "start": 858,
+      "stop": 859,
+      "edition_sha256": "017c538ee20055e2fc8e1804f20a7a4828123f46333f190336141ff829dd36dd",
+      "research": [
+        "Para una capa el coste restante \\(C\\) es a lo sumo \\(R(M,w)+c+10+\\floor{9M/512}\\). El Lema~\\ref{lem:layerread} da\n"
+      ]
+    },
+    {
+      "start": 943,
+      "stop": 944,
+      "edition_sha256": "a8251228cc07f1accd2546c9de9d4feecefe69cff6481478779e9a15719dec67",
+      "research": [
+        "Esta propiedad en un vértice original persiste hasta que lo visita un corte. Ningún centro nuevo es adyacente a un vértice intacto. Todo triángulo allí se proyecta a un triángulo anterior y la cara en ese vértice conserva precisamente las copias incidentes de los otros dos vértices. Por ello la primera visita no puede ser un corte de tres aristas, que aislaría una cara en el dual. Un vértice intacto tiene saltos nulos en todas las clases levantadas, por inducción hacia atrás. Un corte de longitud \\(k\\ge4\\) alcanza a lo sumo \\(k\\le4(k-3)\\) vértices originales nuevos. Su unión \\(U\\) tiene por tanto tamaño a lo sumo \\(4a\\).\n"
+      ]
+    },
+    {
+      "start": 1009,
+      "stop": 1010,
+      "edition_sha256": "da2e521729932d21d33266efe9a406f9ed9874dd3580ff485ef221357bc56092",
+      "research": [
+        "Sea \\(j=1245\\) en la primera fila y \\(j=624\\) en la conjunta. Si \\(h<j\\), entonces \\(S/L\\le167j/(537-7/2^{17})\\) por la cota de la traza. Para \\(h\\ge j\\) despejamos \\(L/g\\) y obtenemos\n"
+      ]
+    },
+    {
+      "start": 1066,
+      "stop": 1067,
+      "edition_sha256": "0e7f93b497befec1e795ef9bb2cf96cf83f6f2f290e765d0d0a0d9ad9f2e4ef3",
+      "research": [
+        "Partimos ahora de una descomposición de \\(I(Q)\\) de ancho \\(k\\). En \\(a\\) conservamos cada vértice de la bolsa. Para cada tetraedro de la bolsa separamos sus cuatro vértices según si sus orígenes están en el subárbol de \\(a\\). Añadimos solo la parte menor, resolviendo los empates arbitrariamente. Descartamos los vértices ajenos a la frontera. La lista tiene tamaño a lo sumo \\(2(k+1)\\).\n"
+      ]
+    },
+    {
+      "start": 1126,
+      "stop": 1127,
+      "edition_sha256": "44a3ebceb5d927764a626e8ca9e4c67ae4023d2d98b4535e177310bc952cf2d6",
+      "research": [
+        "Usamos \\(\\cost(b)\\le140bu(b)\\) y \\(b\\bmod2\\le b\\). Para \\(e\\ge1\\), la estimación \\(\\cost(e)\\le108e(\\log_2 e+2)\\) y \\(4e\\le E\\) dan \\(\\cost(e)\\le18E\\log_2(E+1)\\). Así,\n"
+      ]
+    },
+    {
+      "start": 1144,
+      "stop": 1144,
+      "edition_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "research": [
+        "\\clearpage\n"
+      ]
+    },
+    {
+      "start": 1145,
+      "stop": 1146,
+      "edition_sha256": "a1e52a7ecf27096681684ef3253dff0042253f69763f4b66f8d3746afda57b05",
+      "research": [
+        "La guía de R315 describe los resultados de base y su interpretación PL. El suplemento R326 usa el registro de historias de R325. Verifica las dos cotas de corte, sus costes acumulados, las estimaciones para ciclos binarios y el recuento conjunto de ancho y costes de historia. La auditoría incremental comprueba 62 declaraciones, incluidas las definiciones. Sus únicos axiomas son \\texttt{propext}, \\texttt{Classical.choice} y \\texttt{Quot.sound}.\n"
+      ]
+    },
+    {
+      "start": 1151,
+      "stop": 1152,
+      "edition_sha256": "2302b22493de1af85f628c44a1e6fb1549bd8301460dfff9a8533563f5c718d3",
+      "research": [
+        "Se utilizó ChatGPT/Codex, de OpenAI, para explorar los argumentos, desarrollar y verificar las pruebas de Lean y preparar y revisar el manuscrito. Certo Math 0.40.0, una herramienta de verificación de argumentos matemáticos asistidos por computadora, comprobó certificados racionales exactos de los potenciales de prefijos de esta revisión y programas anteriores usados para estudiar el volumen, las longitudes de registro, el exceso de grado y las estimaciones de ancho. Los certificados se refieren a las relajaciones especificadas. Lean comprueba independientemente las desigualdades enteras. Se utilizó Python para auditar los registros de verificación. El autor asume la responsabilidad de los argumentos, citas, código y presentación. Ningún sistema de IA figura como autor.\n"
+      ]
+    },
+    {
+      "start": 1153,
+      "stop": 1154,
+      "edition_sha256": "0e5b2b26b992528642b65e78242311428bc8f0e70b1385dd8d7c83b12fd83613",
+      "research": []
+    },
+    {
+      "start": 1204,
+      "stop": 1207,
+      "edition_sha256": "cdc37d2baf9bd05cf7e4365ecb36fb83db126a0ed9194b4d9defe81cbe91ce18",
+      "research": [
+        "\\emph{The number of labeled graphs of bounded treewidth}.\n"
+      ]
+    }
+  ]
+}

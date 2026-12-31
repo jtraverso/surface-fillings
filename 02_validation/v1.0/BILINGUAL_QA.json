@@ -1,0 +1,32 @@
+{
+  "01_manuscript/fillings": {
+    "status": "PASS",
+    "checks": {
+      "inline_math": 1099,
+      "displays_excluding_text": 101,
+      "labels": 47,
+      "references": 87,
+      "citations": 13
+    }
+  },
+  "05_formalization/companion": {
+    "status": "PASS",
+    "checks": {
+      "inline_math": 95,
+      "displays_excluding_text": 9,
+      "labels": 0,
+      "references": 0,
+      "citations": 0
+    }
+  },
+  "06_proof_ledger/ledger": {
+    "status": "PASS",
+    "checks": {
+      "inline_math": 0,
+      "displays_excluding_text": 0,
+      "labels": 0,
+      "references": 0,
+      "citations": 0
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "schema": 5,
+  "kind": "lp_dual",
+  "solver_free": true,
+  "note_key": "cert.note.lp_dual.exact",
+  "note_args": {},
+  "note": "Optimality certified in EXACT rationals: primal and dual feasibility plus c.x = b.y, all in Fraction. No tolerances and no trust in CBC.",
+  "provenance": {
+    "certo_version": "0.40.0",
+    "created": "2026-12-30T13:22:16+00:00",
+    "spec_path": "cycles.py",
+    "spec_sha256": "f02c4e194377b2b5156e7928607d84ba6e9f3fd520801f35f572ff2e454e8a47"
+  },
+  "payload": {
+    "sense": "min",
+    "objective": "-30192000",
+    "dual": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1/14",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "primal": [
+      "30192000"
+    ],
+    "A": [
+      [
+        "-2"
+      ],
+      [
+        "-3"
+      ],
+      [
+        "-4"
+      ],
+      [
+        "-5"
+      ],
+      [
+        "-6"
+      ],
+      [
+        "-7"
+      ],
+      [
+        "-8"
+      ],
+      [
+        "-9"
+      ],
+      [
+        "-10"
+      ],
+      [
+        "-11"
+      ],
+      [
+        "-12"
+      ],
+      [
+        "-13"
+      ],
+      [
+        "-14"
+      ],
+      [
+        "-15"
+      ],
+      [
+        "-16"
+      ],
+      [
+        "-17"
+      ],
+      [
+        "-18"
+      ],
+      [
+        "-19"
+      ],
+      [
+        "-20"
+      ],
+      [
+        "-21"
+      ],
+      [
+        "-22"
+      ],
+      [
+        "-1"
+      ]
+    ],
+    "b": [
+      "0",
+      "-19919796",
+      "-57120000",
+      "-93686196",
+      "-130233600",
+      "-166799796",
+      "-203347200",
+      "-239913396",
+      "-276460800",
+      "-313026996",
+      "-349574400",
+      "-386140596",
+      "-422688000",
+      "-445218996",
+      "-450432000",
+      "-452399796",
+      "-454348800",
+      "-456316596",
+      "-458265600",
+      "-460233396",
+      "-603196596",
+      "-19584000"
+    ],
+    "c": [
+      "-1"
+    ],
+    "names": [
+      "rank0_geq",
+      "rank1_geq",
+      "rank2_geq",
+      "rank3_geq",
+      "rank4_geq",
+      "rank5_geq",
+      "rank6_geq",
+      "rank7_geq",
+      "rank8_geq",
+      "rank9_geq",
+      "rank10_geq",
+      "rank11_geq",
+      "rank12_geq",
+      "rank13_geq",
+      "rank14_geq",
+      "rank15_geq",
+      "rank16_geq",
+      "rank17_geq",
+      "rank18_geq",
+      "rank19_geq",
+      "at20_geq",
+      "slope_geq"
+    ],
+    "var_names": [
+      "C"
+    ],
+    "exact": true,
+    "integer": false,
+    "integral_point": null,
+    "integral_objective": null,
+    "kinds": {
+      "C": "continuous"
+    },
+    "target": null,
+    "declared": {
+      "objective": "30192000"
+    },
+    "loads": [],
+    "backend": "certo/exact (primal supplied)",
+    "claim_scope": "optimum"
+  }
+}

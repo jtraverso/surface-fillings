@@ -1,0 +1,3 @@
+sparse B=1780,F=1404
+middle B=60,F=48
+dense B=1658,F=1424

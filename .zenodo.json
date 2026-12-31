@@ -1,0 +1,31 @@
+{
+  "title": "Filling triangulated surfaces with bounded vertex load and the cost of cutting",
+  "description": "A prescribed triangulated surface admits a binary filling with controlled vertex load. The paper gives a genus-sensitive handlebody volume bound, an excess-degree estimate for binary cycles, and simultaneous history and boundary-width estimates for one family of surfaces.",
+  "creators": [
+    {
+      "name": "Traverso Gianini, Juan Pablo",
+      "affiliation": "Independent researcher, Santiago, Chile",
+      "orcid": "0009-0003-6068-4096"
+    }
+  ],
+  "language": "eng",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "Triangulated surfaces",
+    "Piecewise linear topology",
+    "Binary chains",
+    "Treewidth",
+    "Lean 4"
+  ],
+  "license": "cc-by-4.0",
+  "doi": "10.5281/zenodo.25820185",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jtraverso/surface-fillings",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}

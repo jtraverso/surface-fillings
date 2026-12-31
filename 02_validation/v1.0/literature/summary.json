@@ -1,0 +1,20 @@
+{
+  "feeds": {
+    "cs.CG": 3528,
+    "cs.DM": 6879,
+    "cs.DS": 14421,
+    "math.AT": 7545,
+    "math.CO": 39324,
+    "math.DG": 18474,
+    "math.GN": 2153,
+    "math.GT": 9226,
+    "math.MG": 6347,
+    "math.PR": 29939
+  },
+  "xml_files": 10230,
+  "unreadable": 1,
+  "unique_feed_ids": 77002,
+  "other_records": 40133,
+  "union": 104261,
+  "candidates": 627
+}

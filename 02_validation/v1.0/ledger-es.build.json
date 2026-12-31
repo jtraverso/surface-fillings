@@ -1,0 +1,13 @@
+{
+  "stem": "ledger-es",
+  "pages": 5,
+  "labels": [],
+  "engine": "Tectonic 0.17.0 (XeTeX)",
+  "passes": 2,
+  "log_output": "ledger-es.xdv",
+  "log_sha256": "b9c681de24783a3325c3ca22bfbdd0d0b08b97b03c93a5e810ec1446eac95110",
+  "markdown_sha256": "8bb23f2911903e92838ff0cf3aeb791d20a26074fe3b85d81ae88e69c7650425",
+  "tex_sha256": "eadfeace47d438c8092a6f357b0de4272f6b0d009b0bf11c4aee03d0198e126d",
+  "pdf_sha256": "f605ebe20caf238db3599ff4655a89f63fb0971a9077aaf7d965ab1209b70fd0",
+  "warnings": []
+}

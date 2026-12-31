@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage[american]{babel}
+\usepackage{microtype,parskip}
+\usepackage{graphicx,float,caption}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{amsthm,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref,bookmark}
+\usepackage{etoolbox,needspace}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{3em}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{4\baselineskip}}{}{}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\urlstyle{same}
+
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small \RunningTitle}
+\fancyhead[R]{\small \EditionLabel}
+\fancyfoot[C]{\thepage}
+\definecolor{linkink}{RGB}{31,76,102}
+\hypersetup{colorlinks=true,urlcolor=linkink,linkcolor=linkink,citecolor=linkink,pdfauthor={Juan Pablo Traverso Gianini}}
+
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{corollary}[theorem]{Corolario}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+\newtheorem{problem}[theorem]{Problema}
+\newtheorem{remark}[theorem]{Observación}
+\numberwithin{equation}{section}
+
+\newcommand{\RunningTitle}{Registro de demostraciones}
+\newcommand{\EditionLabel}{Preprint 1.0}
+\hypersetup{pdftitle={Registro de demostraciones},pdflang=es-CL}
+\title{Registro de demostraciones\\[4pt]\large Relleno de superficies trianguladas con carga acotada}
+\author{Juan Pablo Traverso Gianini\\\small Investigador independiente, Santiago, Chile\\\small\href{mailto:jtraverso@gmail.com}{jtraverso@gmail.com}\quad\href{https://orcid.org/0009-0003-6068-4096}{ORCID 0009-0003-6068-4096}}
+\date{Preprint 1.0 \enspace·\enspace 30 de diciembre de 2026\\\small\href{https://doi.org/10.5281/zenodo.25820185}{DOI 10.5281/zenodo.25820185}\\\href{https://github.com/jtraverso/surface-fillings}{\nolinkurl{https://github.com/jtraverso/surface-fillings}}}
+\begin{document}
+\selectlanguage{american}
+\renewcommand{\abstractname}{Resumen}\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}\renewcommand{\figurename}{Figura}
+\renewcommand{\proofname}{Demostración}
+\raggedbottom
+\maketitle
+\raggedright
+Busque el número del resultado en el artículo. Cada entrada da un nombre de Lean seguido por el módulo y la línea de la fuente congelada. Omitimos el prefijo común \texttt{Filling.} de las declaraciones. Los módulos corresponden a rutas dentro de \texttt{src/}. Sustituya cada punto por una barra y añada \texttt{.lean}.
+
+Las 29 entradas siguientes utilizan 82 nombres distintos. Una línea puede ser una definición o un paso intermedio. Lea juntas las líneas de cada resultado. La guía explica dónde intervienen la interpretación geométrica y las estimaciones con logaritmos reales.
+
+\Needspace{7\baselineskip}\subsection*{Teorema 1.1 · Entrada y frontera prescrita}
+\texttt{PLInput.Triangulation} \quad \texttt{Filling.PolygonInput 127}\par
+\texttt{Queue.Shell.ChainResult290} \quad \texttt{Filling.StellarResult 54}\par
+\texttt{Queue.Shell.budget326} \quad \texttt{Volume326 10}\par
+\texttt{Queue.Shell.realized326} \quad \texttt{Volume326 37}\par
+\texttt{Queue.Shell.surface326} \quad \texttt{Volume326 51}\par
+
+\Needspace{7\baselineskip}\subsection*{Teorema 1.1 · Coste acumulado y cota uniforme}
+\texttt{Final.full} \quad \texttt{Schedule326 9}\par
+\texttt{Final.scale\_full} \quad \texttt{Log326 38}\par
+\texttt{Queue.Shell.strict\_gain} \quad \texttt{Volume326 12}\par
+\texttt{Final.envelope} \quad \texttt{Log326 64}\par
+
+\Needspace{7\baselineskip}\subsection*{Teorema 1.2 · Historia orientable, certificado A7 y volumen directo}
+\texttt{Final.orientable} \quad \texttt{Schedule326 92}\par
+\texttt{Triples.A7} \quad \texttt{Filling.AllAssemblies 14}\par
+\texttt{Final.direct} \quad \texttt{Schedule326 99}\par
+
+\Needspace{7\baselineskip}\subsection*{Teorema 1.2 · Rangos pares, estimación diádica y cota uniforme}
+\texttt{Final.evenCost} \quad \texttt{Schedule326 12}\par
+\texttt{Final.oriented\_savings} \quad \texttt{Schedule326 35}\par
+\texttt{Dyadic.price} \quad \texttt{Dyadic312 11}\par
+\texttt{Dyadic.bound} \quad \texttt{Dyadic312 12}\par
+\texttt{Final.scale\_even} \quad \texttt{Log326 51}\par
+\texttt{Final.envelope} \quad \texttt{Log326 64}\par
+
+\Needspace{7\baselineskip}\subsection*{Teorema 1.3 · Familia, historias y cotas superiores simultáneas}
+\texttt{Contrast.Family.sites294} \quad \texttt{Filling.SiteCertificate 39}\par
+\texttt{Flexible.Path} \quad \texttt{Flexible311 13}\par
+\texttt{Final.feasible} \quad \texttt{Schedule326 119}\par
+\texttt{Final.history\_scale} \quad \texttt{Final326 14}\par
+\texttt{Final.upper\_all} \quad \texttt{Final326 41}\par
+
+\Needspace{7\baselineskip}\subsection*{Teorema 1.3 · Cotas inferiores para toda historia}
+\texttt{FirstMesh.universal} \quad \texttt{Trace313 63}\par
+\texttt{FirstMesh.compensation} \quad \texttt{Charge314 39}\par
+\texttt{Compact.Joint.baselines} \quad \texttt{Threshold325 15}\par
+\texttt{Compact.Joint.genus\_one} \quad \texttt{Tails325 77}\par
+
+\Needspace{7\baselineskip}\subsection*{Teorema 1.3 · Primer conjunto excepcional y ganancia de volumen}
+\texttt{Compact.Joint.rate} \quad \texttt{Record325 17}\par
+\texttt{Compact.Joint.first} \quad \texttt{Tails325 16}\par
+\texttt{Compact.Joint.first\_row} \quad \texttt{Tails325 21}\par
+\texttt{Flexible.bounds} \quad \texttt{Tails311 23}\par
+\texttt{Final.gains} \quad \texttt{Final326 26}\par
+
+\Needspace{7\baselineskip}\subsection*{Teorema 1.3 · Excepciones simultáneas y transferencia al relleno}
+\texttt{Compact.Joint.joint} \quad \texttt{Tails325 18}\par
+\texttt{Final.joint\_all} \quad \texttt{Final326 50}\par
+\texttt{FinalWidth.Hard} \quad \texttt{Width326 108}\par
+\texttt{FinalWidth.shadow} \quad \texttt{Width326 112}\par
+\texttt{FinalWidth.filling} \quad \texttt{Width326 147}\par
+
+\Needspace{7\baselineskip}\subsection*{Lema 2.1 · Estimación del peso, corte corto y coste}
+\texttt{Final.room3} \quad \texttt{Cut326 27}\par
+\texttt{Final.search} \quad \texttt{Cut326 42}\par
+\texttt{Final.limit} \quad \texttt{Cut326 80}\par
+\texttt{Final.toll} \quad \texttt{Cut326 12}\par
+\texttt{Final.toll\_mono} \quad \texttt{Cut326 14}\par
+
+\Needspace{7\baselineskip}\subsection*{Definición 2.2 · Historias con rutas y orden físico}
+\texttt{Flexible.Path} \quad \texttt{Flexible311 13}\par
+\texttt{Flexible.embed} \quad \texttt{Flexible311 28}\par
+\texttt{Product.physical\_turns} \quad \texttt{Filling.PhysicalTurns 10}\par
+
+\Needspace{7\baselineskip}\subsection*{Proposición 2.3 · Coste de las capas producto y de los cortes}
+\texttt{Flexible.account} \quad \texttt{Flexible311 52}\par
+\texttt{Final.schedule} \quad \texttt{Schedule326 47}\par
+\texttt{Final.orientable} \quad \texttt{Schedule326 92}\par
+
+\Needspace{7\baselineskip}\subsection*{Lema 3.1 · Complejo intermedio, marcas y topología}
+\texttt{Paper.intermediate} \quad \texttt{MainResults 96}\par
+\texttt{Queue.Shell.input326} \quad \texttt{Volume326 18}\par
+\texttt{Triples.finish283} \quad \texttt{Filling.SubdivisionGlobal 27}\par
+\texttt{Triples.close286} \quad \texttt{Filling.AllAssemblies 35}\par
+
+\Needspace{7\baselineskip}\subsection*{Lema 4.1 · Relleno esférico y certificado PL}
+\texttt{Queue.Shell.ball} \quad \texttt{Filling.PaidBall 45}\par
+\texttt{Queue.Shell.ball\_PL291} \quad \texttt{Filling.SwitchPL 68}\par
+
+\Needspace{7\baselineskip}\subsection*{Proposición 5.1 · Capas marcadas, cartas de frontera y volumen relativo}
+\texttt{Queue.Shell.surface\_marked326} \quad \texttt{Volume326 76}\par
+\texttt{Queue.Shell.A9Result326} \quad \texttt{Volume326 109}\par
+\texttt{Queue.Shell.a9\_full326} \quad \texttt{Volume326 127}\par
+
+\Needspace{7\baselineskip}\subsection*{Observación 5.2 · Comparación de las construcciones}
+\texttt{Final.direct} \quad \texttt{Schedule326 99}\par
+\texttt{Queue.Shell.surface326} \quad \texttt{Volume326 51}\par
+\texttt{Queue.Shell.a9\_full326} \quad \texttt{Volume326 127}\par
+
+\Needspace{7\baselineskip}\subsection*{Corolario 5.3 · Ciclo binario, coste por componente y dos presupuestos}
+\texttt{Pairs.Cycle} \quad \texttt{Pair300 11}\par
+\texttt{Pairs.Fills} \quad \texttt{Adaptive301 53}\par
+\texttt{Pairs.Closing.installments} \quad \texttt{Cycles326 39}\par
+\texttt{Pairs.Closing.improved} \quad \texttt{Cycles326 36}\par
+\texttt{Pairs.Closing.adaptive} \quad \texttt{Cycles326 104}\par
+\texttt{Pairs.Closing.adaptive53} \quad \texttt{Cycles326 149}\par
+
+\Needspace{7\baselineskip}\subsection*{Corolario 5.3 · Exceso disperso y grado a lo sumo seis}
+\texttt{Pairs.Closing.linear\_estimate} \quad \texttt{Cycles326 107}\par
+\texttt{Pairs.Closing.linear53} \quad \texttt{Cycles326 155}\par
+\texttt{Pairs.Closing.six53} \quad \texttt{Cycles326 162}\par
+
+\Needspace{7\baselineskip}\subsection*{Lema 6.1 · Recuperación del par generador y conteo de tipos}
+\texttt{Contrast.Family.sites294} \quad \texttt{Filling.SiteCertificate 39}\par
+\texttt{Mark.faithful} \quad \texttt{Supply301 63}\par
+\texttt{Sparse.supply} \quad \texttt{Supply312 31}\par
+
+\Needspace{7\baselineskip}\subsection*{Lema 7.1 · Lectura del registro terminal}
+\texttt{Compact.Terminal.endReader} \quad \texttt{End324 26}\par
+
+\Needspace{7\baselineskip}\subsection*{Lema 7.2 · Lectura de tapas solapadas}
+\texttt{Compact.BinaryRim.terse} \quad \texttt{Load323 94}\par
+
+\Needspace{7\baselineskip}\subsection*{Lema 7.3 · Lectura de una capa producto}
+\texttt{Compact.Joint.universal} \quad \texttt{Read325 42}\par
+
+\Needspace{7\baselineskip}\subsection*{Lema 8.1 · Registro conjunto y coste}
+\texttt{Compact.Joint.encode} \quad \texttt{Encode325 17}\par
+\texttt{Compact.Joint.layer} \quad \texttt{Price325 22}\par
+\texttt{Compact.Joint.pack} \quad \texttt{Record325 25}\par
+\texttt{Compact.Joint.rate} \quad \texttt{Record325 17}\par
+
+\Needspace{7\baselineskip}\subsection*{Proposición 8.2 · Conjuntos excepcionales de tipos sin marcas}
+\texttt{Compact.Joint.frontierAll} \quad \texttt{Record325 105}\par
+\texttt{Compact.Joint.fractionAll} \quad \texttt{Record325 76}\par
+
+\Needspace{7\baselineskip}\subsection*{Corolario 8.3 · Mitad de los tipos y un testigo}
+\texttt{Compact.Joint.half\_types} \quad \texttt{Threshold325 40}\par
+\texttt{Compact.Joint.witness} \quad \texttt{Tails325 113}\par
+
+\Needspace{7\baselineskip}\subsection*{Lema 8.4 · Restricciones sobre la traza y el soporte}
+\texttt{FirstMesh.trace\_map} \quad \texttt{Trace313 15}\par
+\texttt{FirstMesh.traceHyp} \quad \texttt{Trace313 40}\par
+\texttt{FirstMesh.universal} \quad \texttt{Trace313 63}\par
+\texttt{FirstMesh.compensation} \quad \texttt{Charge314 39}\par
+
+\Needspace{7\baselineskip}\subsection*{Sección 8 · Comparación con las cotas elementales}
+\texttt{Compact.Joint.baselines} \quad \texttt{Threshold325 15}\par
+\texttt{Compact.Joint.above\_trace} \quad \texttt{Threshold325 26}\par
+\texttt{Compact.Joint.crossover} \quad \texttt{Tails325 103}\par
+
+\Needspace{7\baselineskip}\subsection*{Lema 9.1 · Conteo de registros}
+\texttt{Paper.dictionary} \quad \texttt{MainResults 330}\par
+
+\Needspace{7\baselineskip}\subsection*{Proposición 9.2 · Ancho típico de la frontera y transferencia a las incidencias}
+\texttt{FinalWidth.typical} \quad \texttt{Width326 115}\par
+\texttt{FinalWidth.shadow} \quad \texttt{Width326 112}\par
+\texttt{Width.Bags.narrow} \quad \texttt{Side312 68}\par
+\texttt{FinalWidth.filling} \quad \texttt{Width326 147}\par
+
+\Needspace{7\baselineskip}\subsection*{Sección 10 · Estimaciones enteras uniformes}
+\texttt{Final.scale\_full} \quad \texttt{Log326 38}\par
+\texttt{Final.scale\_even} \quad \texttt{Log326 51}\par
+\texttt{Final.envelope} \quad \texttt{Log326 64}\par
+\texttt{Pairs.Closing.linear53} \quad \texttt{Cycles326 155}\par
+
+\subsection*{Alcance del registro}
+La Observación 5.2 compara las tres construcciones anteriores. El Problema 10.1 sigue abierto en este trabajo. Los tipos exactos y las dependencias axiomáticas figuran en \texttt{raw/statements.txt} y \texttt{endpoints.tsv} dentro de \texttt{05\_formalization/R326}.
+\end{document}

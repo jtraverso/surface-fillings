@@ -1,0 +1,68 @@
+PASS matching identifiers in both companions: 91 occurrences each
+PASS formalization index: 99 rows, 82 distinct locations
+PASS endpoint modules reachable from Final326 without Audit326
+Module references: Audit326, Block313, Boundary310, Charge314, Class313, Excess301, Fan313, Filling, Final326, Lift313, Pair300, Projection300, Rank312, Side312, Split313, Filling.SurfaceRank, Tree300
+Distinct declaration references: 62
+printed	Lean name	archive location
+Border.GraphTree	Filling.Border.GraphTree	src/Boundary310.lean:14
+Boundary288	Filling.Queue.Shell.Boundary288	src/Filling/LiteralChain.lean:15
+ChainResult290	Filling.Queue.Shell.ChainResult290	src/Filling/StellarResult.lean:54
+Closing.linear53	Filling.Pairs.Closing.linear53	src/Cycles326.lean:155
+Closing.six53	Filling.Pairs.Closing.six53	src/Cycles326.lean:162
+Compact.BinaryRim.terse	Filling.Compact.BinaryRim.terse	src/Load323.lean:94
+Compact.Joint.above_trace	Filling.Compact.Joint.above_trace	src/Threshold325.lean:26
+Compact.Joint.first_row	Filling.Compact.Joint.first_row	src/Tails325.lean:21
+Compact.Joint.genus_one	Filling.Compact.Joint.genus_one	src/Tails325.lean:77
+Compact.Joint.pack	Filling.Compact.Joint.pack	src/Record325.lean:25
+Compact.Joint.rate	Filling.Compact.Joint.rate	src/Record325.lean:17
+Compact.Joint.universal	Filling.Compact.Joint.universal	src/Read325.lean:42
+Compact.Terminal.endReader	Filling.Compact.Terminal.endReader	src/End324.lean:26
+Count.dim	Filling.FirstMesh.Count.dim	src/Pay313.lean:94
+Final.direct	Filling.Final.direct	src/Schedule326.lean:99
+Final.envelope	Filling.Final.envelope	src/Log326.lean:64
+Final.evenCost	Filling.Final.evenCost	src/Schedule326.lean:12
+Final.full	Filling.Final.full	src/Schedule326.lean:9
+Final.gains	Filling.Final.gains	src/Final326.lean:26
+Final.joint_all	Filling.Final.joint_all	src/Final326.lean:50
+Final.oriented_savings	Filling.Final.oriented_savings	src/Schedule326.lean:35
+Final.toll	Filling.Final.toll	src/Cut326.lean:12
+Final.upper_all	Filling.Final.upper_all	src/Final326.lean:41
+FinalWidth.Hard	Filling.FinalWidth.Hard	src/Width326.lean:108
+FinalWidth.filling	Filling.FinalWidth.filling	src/Width326.lean:147
+FinalWidth.shadow	Filling.FinalWidth.shadow	src/Width326.lean:112
+FinalWidth.typical	Filling.FinalWidth.typical	src/Width326.lean:115
+FirstMesh.compensation	Filling.FirstMesh.compensation	src/Charge314.lean:39
+FirstMesh.trace_map	Filling.FirstMesh.trace_map	src/Trace313.lean:15
+Flexible.Path	Filling.Flexible.Path	src/Flexible311.lean:13
+GraphTree.toLayout	Filling.Border.GraphTree.toLayout	src/Boundary310.lean:39
+Links.family_fill	Filling.Paper.Links.family_fill	src/MainResults.lean:310
+Links.linkOrder	Filling.Paper.Links.linkOrder	src/MainResults.lean:240
+Links.nearLoop	Filling.Paper.Links.nearLoop	src/MainResults.lean:199
+Links.polygonal	Filling.Paper.Links.polygonal	src/MainResults.lean:300
+Links.realize	Filling.Paper.Links.realize	src/MainResults.lean:307
+Links.turn	Filling.Paper.Links.turn	src/MainResults.lean:126
+PLInput.Surface	Filling.PLInput.Surface	src/Filling/PLInput.lean:73
+PLInput.Triangulation	Filling.PLInput.Triangulation	src/Filling/PolygonInput.lean:127
+PLInput.propagate	Filling.PLInput.propagate	src/Filling/PLInput.lean:50
+Pairs.Closing.adaptive53	Filling.Pairs.Closing.adaptive53	src/Cycles326.lean:149
+Pairs.Cycle	Filling.Pairs.Cycle	src/Pair300.lean:11
+Pairs.Pairing.four	Filling.Pairs.Pairing.four	src/Rank312.lean:31
+Queue.Shell.a9_full326	Filling.Queue.Shell.a9_full326	src/Volume326.lean:127
+Queue.Shell.cut288	Filling.Queue.Shell.cut288	src/Filling/CornerLoop.lean:41
+Queue.Shell.surface326	Filling.Queue.Shell.surface326	src/Volume326.lean:51
+Spine.enough	Filling.Spine.enough	src/Filling/Spine.lean:79
+TraceHyp	Filling.FirstMesh.TraceHyp	src/Prefix313.lean:113
+Triples.A7	Filling.Triples.A7	src/Filling/AllAssemblies.lean:14
+Width.Bags.narrow	Filling.Width.Bags.narrow	src/Side312.lean:68
+Width.Inc	Filling.Width.Inc	src/Projection300.lean:14
+Width.Tree.binary	Filling.Width.Tree.binary	src/Tree300.lean:96
+Width.available	Filling.Width.available	src/Results300.lean:10
+Width.incidenceWidth	Filling.Width.incidenceWidth	src/Results300.lean:22
+Width.optimal	Filling.Width.optimal	src/Results300.lean:25
+budget326	Filling.Queue.Shell.budget326	src/Volume326.lean:10
+compSetoid_le	LeanPool.K5MinorFreeChoosability.compSetoid_le	src/Filling/Palomar/Hypermap.lean:56
+paid_rank	Filling.Pairs.Pairing.paid_rank	src/Rank312.lean:54
+scale_even	Filling.Final.scale_even	src/Log326.lean:51
+scale_full	Filling.Final.scale_full	src/Log326.lean:38
+surface326	Filling.Queue.Shell.surface326	src/Volume326.lean:51
+traceHyp	Filling.FirstMesh.traceHyp	src/Trace313.lean:40

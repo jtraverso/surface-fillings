@@ -1,0 +1,496 @@
+structure Filling.PLInput.Triangulation (V : Type) [Fintype V] [DecidableEq V] : Type 1
+number of parameters: 3
+fields:
+  Filling.PLInput.Triangulation.faces : Finset (Finset V)
+  Filling.PLInput.Triangulation.inhabited : self.faces.Nonempty
+  Filling.PLInput.Triangulation.supported : ∀ i ∈ self.faces, i.Nonempty
+  Filling.PLInput.Triangulation.connected : IsPreconnected (Filling.PLInput.carrier fun x => x ∈ self.faces)
+  Filling.PLInput.Triangulation.polygon : (x : V) → Filling.PLInput.PolygonAt self.faces x
+constructor:
+  Filling.PLInput.Triangulation.mk {V : Type} [Fintype V] [DecidableEq V] (faces : Finset (Finset V))
+    (inhabited : faces.Nonempty) (supported : ∀ i ∈ faces, i.Nonempty)
+    (connected : IsPreconnected (Filling.PLInput.carrier fun x => x ∈ faces))
+    (polygon : (x : V) → Filling.PLInput.PolygonAt faces x) : Filling.PLInput.Triangulation V
+def Filling.Queue.Shell.ChainResult290 : {V : Type} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → Filling.PLInput.Triangulation V → ℕ → ℕ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] Y n b =>
+  ∃ W x x_1 j Q,
+    Filling.Queue.Shell.Boundary288 Q (Filling.Queue.Shell.copy j Y.faces) ∧
+      Q.card ≤ n ∧
+        Filling.Queue.Shell.support Q = Finset.univ ∧
+          Fintype.card W ≤ 4 * Q.card ∧
+            (∀ (x : V), Filling.Disk.degree Q (j x) ≤ 21 * Filling.Disk.degree Y.faces x) ∧
+              (∀ w ∉ Set.range ⇑j, Filling.Disk.degree Q w ≤ max 182 (1944 * (b % 2))) ∧
+                ∀ (K : ℕ),
+                  (∀ (x : V), Filling.Disk.degree Y.faces x ≤ K) →
+                    ∀ (w : W), Filling.Disk.degree Q w ≤ max (21 * K) (max 182 (1944 * (b % 2)))
+def Filling.Queue.Shell.budget326 : ℕ → ℕ → ℕ :=
+fun m b => 164794 * m + 326400 * Filling.Final.full b + 1958400 * b + 9396 * (b % 2)
+Filling.Queue.Shell.realized326 {V : Type} [Fintype V] [DecidableEq V] (Y : Filling.PLInput.Triangulation V) :
+  ∃ U Q,
+    Filling.Queue.Shell.Boundary288 Q (Filling.Queue.Shell.copy (Filling.Queue.Shell.restored290 Y U) Y.faces) ∧
+      Q.card ≤ Filling.Queue.Shell.budget326 Y.faces.card Y.surface.table.betti ∧
+        (∀ (x : V),
+            Filling.Disk.degree Q ((Filling.Queue.Shell.restored290 Y U) x) ≤ 21 * Filling.Disk.degree Y.faces x) ∧
+          ∀ w ∉ Set.range ⇑(Filling.Queue.Shell.restored290 Y U),
+            Filling.Disk.degree Q w ≤ max 182 (1944 * (Y.surface.table.betti % 2))
+Filling.Queue.Shell.surface326 {V : Type} [Fintype V] [DecidableEq V] (Y : Filling.PLInput.Triangulation V) :
+  Filling.Queue.Shell.ChainResult290 Y (Filling.Queue.Shell.budget326 Y.faces.card Y.surface.table.betti)
+    Y.surface.table.betti
+def Filling.Final.full : ℕ → ℕ :=
+fun x => Nat.brecOn x Filling.Final.full._f
+Filling.Final.scale_full (n : ℕ) : Filling.Final.full n ≤ 140 * Nat.log 2 (n + 1) * n
+Filling.Queue.Shell.strict_gain (m b : ℕ) (pos : 0 < b) :
+  Filling.Queue.Shell.budget326 m b + 52550400 ≤ Filling.Queue.Shell.budget312 m b
+Filling.Final.envelope (m n : ℕ) :
+  Filling.Queue.Shell.budget326 m n ≤ 164794 * m + 47663796 * (Nat.log 2 (n + 1) * n) ∧
+    3312 * m + 6400 * Filling.Final.evenCost n ≤ 3312 * m + 1196800 * (Nat.log 2 (n + 1) * n)
+Filling.Final.orientable (x : Filling.State.Surface) (o : (↑x).Orientation) {g : ℕ} (gen : (↑x).b = 2 * g) :
+  ∃ L p, Filling.State.Routed x L p 0 ∧ L ≤ Filling.Final.evenCost g
+def Filling.Triples.A7 : {I V : Type} →
+  [Fintype I] → [Fintype V] → [Nonempty I] → [DecidableEq I] → Filling.Triples I V → ℕ → ℕ → ℕ → Prop :=
+fun {I V} [Fintype I] [Fintype V] [Nonempty I] [DecidableEq I] T L p total =>
+  let k := T.betti % 2;
+  ∃ J K x x_1 s N,
+    Fintype.card J = p ∧
+      Fintype.card (Filling.Flags.Blocks J I) = 576 * p + 112 * Fintype.card I ∧
+        Filling.Product.FloorMark.Presents s N ∧
+          (Filling.Flags.twin s).Balanced ∧
+            (∀ (w : ↑(Filling.Flags.twin s).Nodes), (Filling.Flags.twin s).LinkWord ⋯ w) ∧
+              ConnectedSpace N.X ∧
+                Filling.Product.FloorMark.BoundaryAtlas s N ∧
+                  Filling.Product.FloorMark.OriginalPL s N T.v ∧
+                    (∀ (a : Fin k), Filling.Product.FloorMark.ProjectivePL s N a) ∧
+                      Filling.Product.FloorMark.ExactComponents N ∧
+                        Filling.Relative281.Planes N (total / 2) ∧
+                          Filling.Product.FloorMark.Sheet283 s N T.v ∧
+                            Filling.Product.FloorMark.Universal283 s N T.v ∧
+                              T.Transfer283 s N L total ∧
+                                (∀ (u : T.Fundamental),
+                                    total = 0 ∧
+                                      ∃ w b, Filling.Space.Directs s w b ∧ ∀ (i : I), b (Sum.inl i) = u.sign i) ∧
+                                  (total = 0 →
+                                      Even T.betti ∧
+                                        Filling.Handle.CoreResult285 N (T.betti / 2) ∧
+                                          Filling.Handle.Assembled285 s T.v (T.betti / 2) ∧
+                                            ∃ A,
+                                              A.mesh.Regular ∧
+                                                A.b = 0 ∧
+                                                  Filling.Handle.Handles (Filling.Product.FloorMark.Zero.lastModel A).X
+                                                    (Filling.Product.FloorMark.surfaceImage
+                                                      (Filling.Product.FloorMark.Zero.lastModel A))
+                                                    N.X (Filling.Product.FloorMark.surfaceImage N) (T.betti / 2)) ∧
+                                    Filling.Product.FloorMark.RelativeLayers s T.v ∧
+                                      Filling.Handle.FreeBands285 s T.v ∧
+                                        Filling.Handle.HasPL284
+                                            (Filling.Handle.marked285 (Filling.Product.FloorMark.core283 s)
+                                              (Filling.Flags.rim s))
+                                            Subtype.val ∧
+                                          ∀
+                                            (f :
+                                              (Filling.Flags.first s).Vertex →
+                                                (Filling.Flags.first s).Vertex ⊕
+                                                  Filling.Flags.Mark (I × Filling.Flags.P) (Filling.Flags.Mark I V)),
+                                            Filling.Product.FloorMark.LayerChart (Filling.Product.FloorMark.core283 s)
+                                                (Filling.Flags.roof T.v) (Filling.Flags.rim s) f →
+                                              ∀
+                                                (g :
+                                                  Filling.Prism.Joined (I × Filling.Flags.P) (Filling.Flags.Mark I V)
+                                                      (Filling.Flags.first s).Vertex →
+                                                    Filling.Prism.Joined (I × Filling.Flags.P) (Filling.Flags.Mark I V)
+                                                        (Filling.Flags.first s).Vertex ⊕
+                                                      Filling.Flags.Mark I V),
+                                                Filling.Product.FloorMark.LayerChart
+                                                    (Filling.Prism.join (Filling.Product.FloorMark.core283 s)
+                                                      (Filling.Flags.roof T.v) f)
+                                                    T.v (Filling.Prism.outside (Filling.Flags.roof T.v)) g →
+                                                  Filling.Handle.Absorbed285 (Filling.Product.FloorMark.core283 s)
+                                                    (Filling.Flags.rim s)
+                                                    (Filling.Prism.join
+                                                      (Filling.Prism.join (Filling.Product.FloorMark.core283 s)
+                                                        (Filling.Flags.roof T.v) f)
+                                                      T.v g)
+                                                    (Filling.Prism.outside T.v)
+Filling.Final.direct {V : Type} [Fintype V] [DecidableEq V] (Y : Filling.PLInput.Triangulation V) {g : ℕ}
+  (o : Y.surface.table.Fundamental) (gen : Y.surface.table.betti = 2 * g) :
+  ∃ L p,
+    Y.surface.table.A7 L p 0 ∧
+      L ≤ Filling.Final.evenCost g ∧
+        576 * p + 112 * Y.faces.card ≤ 3312 * Y.faces.card + 6400 * Filling.Final.evenCost g
+def Filling.Final.evenCost : ℕ → ℕ :=
+fun x => Nat.brecOn x Filling.Final.evenCost._f
+Filling.Final.oriented_savings (n : ℕ) : Filling.Final.evenCost n + 216 * min n 1 ≤ 108 * Filling.Dyadic.price n
+def Filling.Dyadic.price : ℕ → ℕ :=
+fun g => g * (Nat.log 2 g + 4) + 1 - 2 ^ (Nat.log 2 g + 1)
+Filling.Dyadic.bound (g : ℕ) : Filling.Dyadic.price g ≤ g * Nat.log 2 g + 3 * g
+Filling.Final.scale_even (n : ℕ) : Filling.Final.evenCost n ≤ 187 * Nat.log 2 (n + 1) * n
+Filling.Contrast.Family.sites294 (g : ℕ) :
+  ∃ A,
+    Filling.Contrast.Sites A A.onShape ∧
+      Filling.Contrast.Presents A (Quotient A.shape) (12 * (2 * g + 1)) ∧
+        ∀ (a : Filling.Capacity.Words g),
+          (A.made a).faces.card = 72 * g + 30 ∧
+            (∀ (x : Filling.Ribbon294.Pt (Filling.Contrast.Family.Dart g) (Filling.Contrast.Family.Old g)),
+                (Filling.Queue.near284 (A.made a).faces x).card ≤ 9) ∧
+              (∀ (x : Filling.Ribbon294.Pt (Filling.Contrast.Family.Dart g) (Filling.Contrast.Family.Old g)),
+                  (Filling.Queue.near284 (A.made a).faces x).card = 9 ↔ ∃ v, Filling.Contrast.Family.node v = x) ∧
+                (A.made a).table.betti = 2 * g ∧
+                  Nonempty (A.made a).table.Fundamental ∧
+                    (∀ (x y : Filling.Contrast.Vertex g),
+                        A.adj a x y ↔
+                          x ≠ y ∧
+                            ∃ z,
+                              A.adjS a (Filling.Contrast.Family.node x) z ∧
+                                A.adjS a (Filling.Contrast.Family.node y) z) ∧
+                      ∀ (b : Filling.Capacity.Words g), A.shape a b → A.Bare a b
+inductive Filling.Flexible.Path : Filling.State.Surface → ℕ → ℕ → ℕ → Prop
+number of parameters: 0
+constructors:
+Filling.Flexible.Path.done : ∀ (x : Filling.State.Surface),
+  Filling.Invert296.strict.rank x = 0 → Filling.Flexible.Path x 0 (Filling.Invert296.strict.area x) 0
+Filling.Flexible.Path.collar : ∀ {x : Filling.State.Surface} {L p k : ℕ},
+  0 < (↑x).b →
+    108 * (↑x).b < (↑x).mesh.faces →
+      ∀ (A : (↑x).mesh.Atlas (↑x).b) (W : Filling.Contour A.core) (u : A.Compatible W),
+        Filling.Product.FloorMark.Follows A W →
+          Filling.Flexible.Path ⟨W.surface, ⋯⟩ L p k → Filling.Flexible.Path x L (A.core.productCost + p) k
+Filling.Flexible.Path.cutTwo : ∀ {x y : Filling.State.Surface} {l L p k : ℕ},
+  Filling.State.verifiedMoves.surgery x l y →
+    Filling.Invert296.strict.area y = Filling.Invert296.strict.area x + 2 * l →
+      Filling.Invert296.strict.rank y + 2 = Filling.Invert296.strict.rank x →
+        Filling.Flexible.Path y L p k → Filling.Flexible.Path x (l + L) p k
+Filling.Flexible.Path.cutOne : ∀ {x y : Filling.State.Surface} {l L p k : ℕ},
+  Filling.State.verifiedMoves.surgery x l y →
+    Filling.Invert296.strict.area y = Filling.Invert296.strict.area x + 2 * l + 12 →
+      Filling.Invert296.strict.rank y + 1 = Filling.Invert296.strict.rank x →
+        3 ≤ l → Filling.Flexible.Path y L p k → Filling.Flexible.Path x (l + L) p (k + 1)
+Filling.Final.feasible {g : ℕ} (F : Filling.Contrast.Family g) (w : Filling.Capacity.Words g) :
+  ∃ L p,
+    Filling.Flexible.Path (Filling.Flexible.surface F w) L p 0 ∧
+      L ≤ Filling.Final.evenCost g ∧
+        (g = 0 → p = 30) ∧ (0 < g → 9 * p + 3692 ≤ 100 * Filling.Final.evenCost g + 3600 * g)
+Filling.Final.history_scale {g p : ℕ} (pos : 0 < g) (upper : 9 * p + 3692 ≤ 100 * Filling.Final.evenCost g + 3600 * g) :
+  p ≤ 2238 * (Nat.log 2 (g + 1) * g)
+Filling.Final.upper_all {g : ℕ} (F : Filling.Contrast.Family g) (w : Filling.Capacity.Words g) :
+  have T := Nat.log 2 (g + 1) * g;
+  ∃ L p,
+    Filling.Flexible.Path (Filling.Flexible.surface F w) L p 0 ∧
+      L ≤ Filling.Final.evenCost g ∧
+        L ≤ 187 * T ∧
+          (g = 0 → p = 30) ∧ (0 < g → 9 * p + 3692 ≤ 100 * Filling.Final.evenCost g + 3600 * g ∧ p ≤ 2238 * T)
+Filling.FirstMesh.universal {g L p j : ℕ} (F : Filling.Contrast.Family g) (w : Filling.Capacity.Words g)
+  (h : Filling.Flexible.Path (Filling.Flexible.surface F w) L p j) :
+  36 * g ≤ 167 * (L - 3 * g) + 7 ∧ 16 * g ≤ 5 * L ∧ 392 * g + 150 ≤ 5 * p
+Filling.FirstMesh.compensation {g L p j : ℕ} (F : Filling.Contrast.Family g) {w : Filling.Capacity.Words g}
+  (h : Filling.Flexible.Path (Filling.Flexible.surface F w) L p j) :
+  1032 * g + 30 ≤ p + 286 * L ∧ 78 * g + 30 + 2 * ((g + 2) / 3) ≤ p
+Filling.Compact.Joint.baselines {g L p : ℕ} (F : Filling.Contrast.Family g) (w : Filling.Capacity.Words g) {j : ℕ}
+  (r : Filling.Flexible.Path (Filling.Flexible.surface F w) L p j) :
+  Filling.Compact.Joint.lengthFloor g ≤ L ∧ Filling.Compact.Joint.volumeFloor g ≤ p
+Filling.Compact.Joint.genus_one {g L p : ℕ} (F : Filling.Contrast.Family g) {w : Filling.Capacity.Words g} {j : ℕ}
+  (pos : 0 < g) (r : Filling.Flexible.Path (Filling.Flexible.surface F w) L p j) :
+  have S := g * (Nat.log 2 g + 1);
+  3 * g + 1 ≤ L ∧
+    78 * g + 30 + 2 * ((g + 2) / 3) ≤ p ∧
+      (Filling.Compact.Joint.first g L p → S < 388 * L ∧ 256 * S < 2064 * p) ∧
+        (Filling.Compact.Joint.joint g L p → S < 195 * L ∧ 256 * S < 1032 * p)
+def Filling.Compact.Joint.rate : ℕ → ℕ → ℕ → ℕ :=
+fun g L p =>
+  have X := 72 * g + 30 + 2 * L;
+  have Y := p - X;
+  if Y = 0 then (3737 * X + 2570 * L) / 1280 else (Filling.Compact.Joint.tight X Y + 514 * L) / 256
+def Filling.Compact.Joint.first : ℕ → ℕ → ℕ → Prop :=
+fun g L p => g * Nat.log 2 g < 2 * Filling.Compact.Joint.rate g L p + 39 * g + 6 * Nat.log 2 g + 77
+Filling.Compact.Joint.first_row {g : ℕ} (F : Filling.Contrast.Family g) [Fintype (Quotient F.shape)] :
+  have H := g * Nat.log 2 g;
+  ∃ bad,
+    bad.card * 2 ^ (H / 2) ≤ Fintype.card (Quotient F.shape) ∧
+      bad.card < Fintype.card (Quotient F.shape) ∧
+        ∀ (w : Filling.Capacity.Words g),
+          ⟦w⟧ ∉ bad →
+            ∀ (L p j : ℕ),
+              Filling.Flexible.Path (Filling.Flexible.surface F w) L p j → j = 0 ∧ Filling.Compact.Joint.first g L p
+Filling.Flexible.bounds {g : ℕ} (F : Filling.Contrast.Family g) {w : Filling.Capacity.Words g} {L p j : ℕ}
+  (r : Filling.Flexible.Path (Filling.Flexible.surface F w) L p j) :
+  3 * g ≤ L ∧ 72 * g + 30 + 2 * L ≤ p ∧ 9 * p ≤ 50 * (72 * g + 30 + 2 * L)
+Filling.Final.gains {g L p : ℕ} (a : 72 * g + 30 + 2 * L ≤ p) :
+  have S := g * (Nat.log 2 g + 1);
+  (Filling.Compact.Joint.first g L p → 32 * (S + 104 * g) < 258 * p) ∧
+    (Filling.Compact.Joint.joint g L p → 32 * (S + 50 * g) < 129 * p)
+def Filling.Compact.Joint.joint : ℕ → ℕ → ℕ → Prop :=
+fun g L p => g * Nat.log 2 g < Filling.Compact.Joint.rate g L p + 20 * g + (g + 1) / 2 + 3 * Nat.log 2 g + 38
+Filling.Final.joint_all {g : ℕ} (F : Filling.Contrast.Family g) [Fintype (Quotient F.shape)] (hg : 0 < g) :
+  ∃ bad,
+    bad.card * 2 ^ g ≤ Fintype.card (Quotient F.shape) ∧
+      ∀ (w : Filling.Capacity.Words g),
+        ⟦w⟧ ∉ bad →
+          Filling.FinalWidth.Hard F w ∧
+            ∀ (L p j : ℕ),
+              Filling.Flexible.Path (Filling.Flexible.surface F w) L p j →
+                j = 0 ∧
+                  Filling.Compact.Joint.joint g L p ∧
+                    g * (Nat.log 2 g + 1) < 195 * L ∧ 32 * (g * (Nat.log 2 g + 1) + 50 * g) < 129 * p
+def Filling.FinalWidth.Hard : {g : ℕ} → Filling.Contrast.Family g → Filling.Capacity.Words g → Prop :=
+fun {g} F w => ∀ (K : ℕ) (a : Filling.Width.Layout (F.adjS w) K), g < 1700 * K
+Filling.FinalWidth.shadow {g : ℕ} (F : Filling.Contrast.Family g) {w : Filling.Capacity.Words g}
+  (h : Filling.FinalWidth.Hard F w) {k : ℕ} (D : Filling.Border.GraphTree (F.adjS w) k) : g < 1700 * (k + 1)
+Filling.FinalWidth.filling {g : ℕ} (F : Filling.Contrast.Family g) {w : Filling.Capacity.Words g}
+  (h : Filling.FinalWidth.Hard F w) {W : Type} [Fintype W] [DecidableEq W] (i : Filling.Contrast.Family.World g ↪ W)
+  (Q : Finset (Finset W)) (bd : Filling.Queue.Shell.Boundary288 Q (Filling.Queue.Shell.copy i (F.made w).faces)) :
+  g ≤ 6799 * Filling.Width.incidenceWidth Q ∧ g < 3400 * (Filling.Width.incidenceWidth Q + 1)
+Filling.Final.room3 {a v d w n : ℕ} (ha : 3 ≤ a) (hv : 2 ≤ v) (hv' : v + 2 ≤ 2 * a) (hd : d + 2 = 2 * (v + a))
+  (hw : w ≤ 108 * a + 2) (hn : 3 * a ≤ n) : n * w + 54 * (v * d) < 54 * (n * d)
+Filling.Final.search {x : Filling.State.Surface} (h : 0 < (↑x).b) (small : (↑x).mesh.faces ≤ 108 * (↑x).b) :
+  (Filling.State.chosen x h).core.spine.graph.Short (108 * Nat.clog 2 (3 * (↑x).b))
+Filling.Final.limit {x y : Filling.State.Surface} {l : ℕ} (s : Filling.State.verifiedMoves.surgery x l y)
+  (small : (↑x).mesh.faces ≤ 108 * (↑x).b) : l ≤ 53 * (↑x).b + 2
+def Filling.Final.toll : ℕ → ℕ :=
+fun a => min (53 * a + 2) (108 * Nat.clog 2 (3 * a))
+Filling.Final.toll_mono : Monotone Filling.Final.toll
+Filling.Flexible.embed {x : Filling.State.Surface} {L p j : ℕ} (r : Filling.State.Routed x L p j) :
+  Filling.Flexible.Path x L p j
+Filling.Product.physical_turns {S : Filling.State} (P : S.mesh.Atlas S.b) (r : S.mesh.Regular) :
+  ∃ W, P.Compatible W ∧ Filling.Product.FloorMark.Follows P W
+Filling.Flexible.account {x : Filling.State.Surface} {L p j : ℕ} (r : Filling.Flexible.Path x L p j) :
+  Filling.Invert296.strict.area x + 2 * L + 12 * j ≤ p ∧
+    9 * p ≤ 50 * (Filling.Invert296.strict.area x + 2 * L + 12 * j) ∧ 3 * (Filling.Invert296.strict.rank x + j) ≤ 2 * L
+Filling.Final.schedule (x : Filling.State.Surface) :
+  ∃ L p j,
+    Filling.State.Routed x L p j ∧
+      L ≤ Filling.Final.full (↑x).b ∧ (j = 0 → ∀ (g : ℕ), (↑x).b = 2 * g → L ≤ Filling.Final.evenCost g)
+Filling.Paper.intermediate {V : Type} [Fintype V] [DecidableEq V] (Y : Filling.PLInput.Triangulation V) :
+  have m := Y.faces.card;
+  have b := Y.surface.table.betti;
+  ∃ L p j,
+    Filling.State.verifiedMoves.History Y.surface.table.surface L p j ∧
+      L ≤ Filling.lengthBudget b ∧
+        9 * p ≤ 50 * (m + 2 * L + 12 * j) ∧
+          ∃ J K x x_1 s N,
+            Filling.Product.FloorMark.Presents s N ∧
+              Filling.Product.FloorMark.ExactComponents N ∧
+                Filling.Product.FloorMark.OriginalPL s N Y.surface.table.v ∧
+                  (∀ (a : Fin (b % 2)), Filling.Product.FloorMark.ProjectivePL s N a) ∧
+                    Filling.Product.FloorMark.BoundaryAtlas s N ∧
+                      Filling.Queue.Shell.Mesh288 (Filling.Queue.Shell.core289 (Filling.Flags.first s))
+                          (Filling.Queue.Shell.front289 (Filling.Flags.first s)) ∧
+                        (Filling.Queue.Shell.core289 (Filling.Flags.first s)).card = 576 * p ∧
+                          (Filling.Queue.Shell.front289 (Filling.Flags.first s)).card = 36 * m + 216 * (b % 2)
+Filling.Queue.Shell.input326 {V : Type} [Fintype V] [DecidableEq V] (Y : Filling.PLInput.Triangulation V) :
+  ∃ L p j,
+    Y.surface.table.A7 L p j ∧
+      9 * p ≤ 50 * (Y.faces.card + 2 * Filling.Final.full Y.surface.table.betti + 12 * Y.surface.table.betti)
+Filling.Triples.finish283 {I V : Type} [Fintype I] [Fintype V] [Nonempty I] [DecidableEq I] (T : Filling.Triples I V)
+  {L p n : ℕ} (h : T.MountedPresentation L p n (T.betti % 2)) : T.Global283 L p n (T.betti % 2)
+Filling.Triples.close286 {I V : Type} [Fintype I] [Fintype V] [Nonempty I] [DecidableEq I] (T : Filling.Triples I V)
+  {n L p : ℕ} (sep : Filling.Apart T.v) (a : T.Global283 L p n (T.betti % 2)) : T.A7 L p n
+Filling.Queue.Shell.ball {V : Type} [Fintype V] [DecidableEq V] {T : Filling.Queue.Shell.Skin V}
+  (s : Filling.Queue.Shell.Round T) (d : Filling.Queue.Shell.Safe T) :
+  ∃ A,
+    Filling.Queue.Shell.Built A (Filling.Queue.Shell.copy (Filling.Queue.Shell.label fun x => 0) T.faces) ∧
+      182 * A.card + 2238 ≤ 605 * T.faces.card ∧
+        A.card ≤ 4 * T.faces.card ∧ ∀ (w : V × ℕ), Filling.Disk.degree A w ≤ 155
+Filling.Queue.Shell.ball_PL291 {W : Type} [DecidableEq W] {A B : Finset (Finset W)} {o : W}
+  (g : Filling.Queue.Shell.ShellBall A) (p : Filling.Queue.Shell.Faces A B 3) (u : o ∉ Filling.Queue.Shell.support A) :
+  Filling.Queue.Shell.Relative291 B A (Filling.Queue.Shell.cone o B)
+Filling.Queue.Shell.surface_marked326 {V : Type} [Fintype V] [DecidableEq V] (Y : Filling.PLInput.Triangulation V) :
+  have k := Y.surface.table.betti % 2;
+  ∃ J K x x_1 s N,
+    have A := Filling.Queue.Shell.core289 (Filling.Flags.first s);
+    have B := Filling.Queue.Shell.front289 (Filling.Flags.first s);
+    Filling.Product.FloorMark.Presents s N ∧
+      Filling.Product.FloorMark.ExactComponents N ∧
+        Filling.Product.FloorMark.RelativeLayers s Y.surface.table.v ∧
+          Filling.Queue.Shell.Mesh288 A B ∧
+            B.card = 36 * (Y.faces.card + k * 6) ∧
+              ∃ D M,
+                Filling.Queue.Shell.Exact288 D ∧
+                  Filling.Queue.Shell.MarkedMesh291 D none M ∧
+                    (∀ x ∈ Filling.Queue.Shell.support B,
+                        Filling.Queue.Shell.active291 (Filling.Queue.Shell.cap291 A B) none {none, some x}) ∧
+                      (∀ t ∈ M, t.card = 4) ∧
+                        Filling.Queue.Shell.load_mark291 M ∧
+                          ∀ (R : ℕ),
+                            2 * R ≤ 11 * B.card →
+                              M.card + R + 112 * Y.faces.card ≤
+                                Filling.Queue.Shell.budget326 Y.faces.card Y.surface.table.betti + 84 * Y.faces.card
+def Filling.Queue.Shell.A9Result326 : {V : Type} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → Filling.PLInput.Triangulation V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] Y =>
+  have k := Y.surface.table.betti % 2;
+  ∃ J K x x_1 s N,
+    Filling.Product.FloorMark.Presents s N ∧
+      Filling.Product.FloorMark.ExactComponents N ∧
+        (Filling.Queue.Shell.extraFaces292 s).card = 216 * k ∧
+          ∃ D M,
+            have Q := Filling.Queue.Shell.complete292 M D none;
+            have d :=
+              max (Filling.Queue.Shell.height292 Y.faces)
+                (Filling.Queue.Shell.height292 (Filling.Queue.Shell.extraFaces292 s));
+            Filling.Queue.Shell.Exact288 D ∧
+              Filling.Queue.Shell.Sealed292 D none M ∧
+                Filling.Queue.Shell.Global292 D none M ∧
+                  ∃ (f : ∀ t ∈ Q, t.card = 4),
+                    Filling.Product.FloorMark.poly (Filling.Queue.Shell.row292 f) = Filling.Queue.Shell.body291 Q ∧
+                      Filling.Handle.HasPL284
+                          (Filling.Handle.marked285 (Filling.Queue.Shell.row292 f) (Filling.Queue.Shell.outside292 s))
+                          Subtype.val ∧
+                        Filling.Queue.Shell.finish292 s Y.surface.table.v (Filling.Queue.Shell.row292 f)
+                            (max 182 (20 * d)) ∧
+                          Fintype.card (Filling.Queue.Shell.FinalIndex292 (↥Q) Y.surface.Face) ≤
+                            Filling.Queue.Shell.budget326 Y.faces.card Y.surface.table.betti + 84 * Y.faces.card
+Filling.Queue.Shell.a9_full326 {V : Type} [Fintype V] [DecidableEq V] (Y : Filling.PLInput.Triangulation V) :
+  Filling.Queue.Shell.A9Result326 Y
+structure Filling.Pairs.Cycle {V : Type} [DecidableEq V] (Z : Finset (Finset V)) : Prop
+number of parameters: 3
+fields:
+  Filling.Pairs.Cycle.tri : ∀ s ∈ Z, s.card = 3
+  Filling.Pairs.Cycle.even : ∀ (e : Finset V), e.card = 2 → Even {x ∈ Z | e ⊆ x}.card
+constructor:
+  Filling.Pairs.Cycle.mk {V : Type} [DecidableEq V] {Z : Finset (Finset V)} (tri : ∀ s ∈ Z, s.card = 3)
+    (even : ∀ (e : Finset V), e.card = 2 → Even {x ∈ Z | e ⊆ x}.card) : Filling.Pairs.Cycle Z
+def Filling.Pairs.Fills : {V : Type} → [DecidableEq V] → [Fintype V] → Finset (Finset V) → ℕ → Prop :=
+fun {V} [DecidableEq V] [Fintype V] Z n =>
+  ∃ W x x_1 j Q,
+    Filling.Queue.Shell.Boundary288 Q (Filling.Queue.Shell.copy j Z) ∧
+      Q.card ≤ n ∧
+        Fintype.card W ≤ Fintype.card V + 4 * Q.card ∧
+          (∀ (x : V), Filling.Disk.degree Q (j x) ≤ 45 * Filling.Disk.degree Z x) ∧
+            ∀ w ∉ Set.range ⇑j, Filling.Disk.degree Q w ≤ 1944
+Filling.Pairs.Closing.installments (b : ℕ) :
+  326400 * Filling.Final.full b + 1958400 * b + 9396 * (b % 2) ≤
+    30192000 * (b + 2) + 326400 * Filling.Final.full (b - 2)
+def Filling.Pairs.Closing.improved : ℕ → ℕ :=
+fun m => 988768 * m + 326400 * Filling.Final.full (m / 2) + 1967796 * (m / 2)
+def Filling.Pairs.Closing.adaptive : ℕ → ℕ → ℕ :=
+fun m E => 988768 * m + 30192000 * (m / 2) + 326400 * Filling.Final.full (E / 6)
+Filling.Pairs.Closing.adaptive53 {V : Type} [DecidableEq V] {Z : Finset (Finset V)} [Fintype V]
+  (h : Filling.Pairs.Cycle Z) :
+  Filling.Pairs.Fills Z
+    (min (Filling.Pairs.Closing.improved Z.card) (Filling.Pairs.Closing.adaptive Z.card (Filling.Pairs.excess Z)))
+Filling.Pairs.Closing.linear_estimate {m E C : ℕ} (sparse : E * Filling.Sharpen.steps E ≤ C * m) :
+  Filling.Pairs.Closing.adaptive m E ≤ (16084768 + 5875200 * C) * m
+Filling.Pairs.Closing.linear53 {V : Type} [DecidableEq V] {Z : Finset (Finset V)} [Fintype V]
+  (h : Filling.Pairs.Cycle Z) (C : ℕ)
+  (sparse : Filling.Pairs.excess Z * Filling.Sharpen.steps (Filling.Pairs.excess Z) ≤ C * Z.card) :
+  Filling.Pairs.Fills Z ((16084768 + 5875200 * C) * Z.card)
+Filling.Pairs.Closing.six53 {V : Type} [DecidableEq V] {Z : Finset (Finset V)} [Fintype V] (h : Filling.Pairs.Cycle Z)
+  (low : ∀ (x : V), Filling.Disk.degree Z x ≤ 6) : Filling.Pairs.Fills Z (16084768 * Z.card)
+Filling.Mark.faithful {g : ℕ} (F : Filling.Contrast.Family g) (hg : 0 < g) {w u v : Filling.Capacity.Words g}
+  {e f : Equiv.Perm (Filling.Contrast.Vertex g)} (a : Filling.Mark.Iso F w v e) (b : Filling.Mark.Iso F u v f)
+  (h : Filling.Mark.seed F w v e = Filling.Mark.seed F u v f) : w = u
+Filling.Sparse.supply {g : ℕ} (F : Filling.Contrast.Family g) [Fintype (Quotient F.shape)] (hg : 0 < g) :
+  g ^ (2 * g) ≤ Fintype.card (Quotient F.shape) * (4 * g + 2) ^ 3 * 2 ^ (5 * g + 1)
+Filling.Compact.Terminal.endReader :
+  ∃ f,
+    ∀ (y : Filling.State.Surface) (a : (↑y).Orientation),
+      Filling.State.verifiedMoves.rank y = 0 →
+        ∃ w,
+          w.length = Filling.Compact.Terminal.endCost (Filling.State.verifiedMoves.area y) ∧
+            Filling.Compact.Flow.Rep (f (Filling.State.verifiedMoves.area y) w) y
+Filling.Compact.BinaryRim.terse : ∃ P, Filling.Compact.BinaryRim.ShortRead P
+Filling.Compact.Joint.universal : ∃ f, Filling.Compact.Joint.ReaderForAll f
+Filling.Compact.Joint.encode {last : ℕ → List Bool → Filling.Sphere295.Record} {Q : ℕ → Filling.Compact.Edge.Recover}
+  {f : Filling.Optimize297.Reader} (sh : Filling.Compact.BinaryRim.ShortRead Q)
+  (rows : Filling.Compact.Joint.ReaderForAll f)
+  (ends :
+    ∀ (y : Filling.State.Surface) (a : (↑y).Orientation),
+      Filling.State.verifiedMoves.rank y = 0 →
+        ∃ w,
+          w.length = Filling.Compact.Terminal.endCost (Filling.State.verifiedMoves.area y) ∧
+            Filling.Compact.Flow.Rep (last (Filling.State.verifiedMoves.area y) w) y)
+  {y : Filling.State.Surface} {L p j : ℕ} (h : Filling.Flexible.Path y L p j) (ori : (↑y).Orientation) (z : j = 0)
+  {g : ℕ} (pref : Filling.Compact.Physical.Prefix g (Filling.Invert296.strict.area y) (Filling.Invert296.strict.rank y))
+  {x : Filling.State.Surface} {n : ℕ} (a : Filling.Tape.Stretch Filling.Invert296.strict x y n)
+  (ox : (↑x).Orientation) :
+  ∃ b,
+    Filling.Compact.Flow.Rep (Filling.Compact.Joint.RunBook.read Q f last b) x ∧
+      2 * b.mate.length = Filling.Invert296.strict.rank x ∧
+        have X := Filling.Invert296.strict.area y + 2 * L;
+        256 * b.bits.length ≤
+            Filling.Compact.Joint.tight X (p - X) + 256 * (16 * b.mate.length + 26) +
+              257 * (X - Filling.Invert296.strict.area x) ∧
+          (p - X = 0 →
+            1280 * b.bits.length ≤
+              3737 * X + 1280 * (16 * b.mate.length + 26) + 1285 * (X - Filling.Invert296.strict.area x))
+Filling.Compact.Joint.layer {m b : ℕ} (A : Filling.Core m b) (r : 2 ≤ b) (big : 108 * b < m)
+  (h : ∑ i, A.spine.weight i ≤ m + 2) :
+  have w := ∑ i, A.spine.weight i;
+  have x := m - A.area;
+  have y := A.productCost - x;
+  have C := Filling.Compact.Joint.pay m w + m / 256 + w / 256 + 22;
+  256 * (9 * m / 512 + 10 + C) ≤ Filling.Compact.Joint.tight x y
+Filling.Compact.Joint.pack {g : ℕ} (F : Filling.Contrast.Family g) [Fintype (Quotient F.shape)] (k : ℕ) :
+  (Filling.Compact.Joint.light F k).card ≤ g.factorial * 2 ^ (k + 16 * g + 27)
+Filling.Compact.Joint.frontierAll {g : ℕ} (F : Filling.Contrast.Family g) [Fintype (Quotient F.shape)] (t : ℕ) :
+  have H := g * Nat.log 2 g;
+  ∃ bad,
+    bad.card * 2 ^ t ≤ Fintype.card (Quotient F.shape) ∧
+      bad.card < Fintype.card (Quotient F.shape) ∧
+        ∀ (w : Filling.Capacity.Words g),
+          ⟦w⟧ ∉ bad →
+            ∀ (L p j : ℕ),
+              Filling.Flexible.Path (Filling.Flexible.surface F w) L p j →
+                j = 0 ∧ H < Filling.Compact.Joint.rate g L p + Filling.Compact.Joint.overhead g + max 1 t
+Filling.Compact.Joint.fractionAll {g : ℕ} (F : Filling.Contrast.Family g) [Fintype (Quotient F.shape)] {k t : ℕ}
+  (hg : 0 < g) (room : Filling.Compact.Joint.overhead g + k + t ≤ g * Nat.log 2 g) :
+  (Filling.Compact.Joint.light F k).card * 2 ^ t ≤ Fintype.card (Quotient F.shape)
+Filling.Compact.Joint.half_types {g : ℕ} (F : Filling.Contrast.Family g) [Fintype (Quotient F.shape)] :
+  have H := g * Nat.log 2 g;
+  ∃ bad,
+    bad.card * 2 ≤ Fintype.card (Quotient F.shape) ∧
+      bad.card < Fintype.card (Quotient F.shape) ∧
+        ∀ (w : Filling.Capacity.Words g),
+          ⟦w⟧ ∉ bad →
+            ∀ (L p j : ℕ),
+              Filling.Flexible.Path (Filling.Flexible.surface F w) L p j →
+                256 * H < 1032 * p ∧ 256 * H < 1947 * (72 * g + 30) + 4408 * L + 4992 * g + 768 * Nat.log 2 g + 9856
+Filling.Compact.Joint.witness {g : ℕ} (F : Filling.Contrast.Family g) [Fintype (Quotient F.shape)] (C : ℕ) (hc : 0 < C)
+  (h : 9 * (1947 + 4408 * C) + 640 ≤ 32 * Nat.log 2 g) :
+  ∃ bad,
+    bad.card * 2 ≤ Fintype.card (Quotient F.shape) ∧
+      bad.card < Fintype.card (Quotient F.shape) ∧
+        ∀ (w : Filling.Capacity.Words g),
+          ⟦w⟧ ∉ bad →
+            ∀ (L p j : ℕ),
+              Filling.Flexible.Path (Filling.Flexible.surface F w) L p j → C * (72 * g + 30) < L ∧ C * (72 * g + 30) < p
+Filling.FirstMesh.trace_map {g t l : ℕ} (F : Filling.Contrast.Family g) (w : Filling.Capacity.Words g)
+  {y : Filling.State.Surface} (h : Filling.FirstMesh.Prefix (Filling.Flexible.surface F w) t l y)
+  (small : 4 * (l - 3 * t) < 17 * Filling.Invert296.strict.rank (Filling.Flexible.surface F w) + 17) :
+  ∃ U,
+    U.card ≤ 4 * (l - 3 * t) ∧
+      4 * Module.finrank Filling.Net.Layout.Bit ↥(Filling.FirstMesh.carried (↑(Filling.Flexible.surface F w)).mesh U) ≤
+          3 * U.card ∧
+        ∃ P i, Function.Injective ⇑i ∧ ∀ (u : Fin t → Filling.Net.Layout.Bit), ↑(i u) = P.classes u
+Filling.FirstMesh.traceHyp {g : ℕ} (F : Filling.Contrast.Family g) (w : Filling.Capacity.Words g) :
+  Filling.FirstMesh.TraceHyp (Filling.Flexible.surface F w)
+Filling.Compact.Joint.above_trace {g L p : ℕ} (a : 72 * g + 30 + 2 * L ≤ p) (comp : 1032 * g + 30 ≤ p + 286 * L) :
+  (Filling.Compact.Joint.first g L p →
+      (512 ≤ Nat.log 2 g → Filling.Compact.Joint.volumeFloor g < p) ∧
+        (1245 ≤ Nat.log 2 g → Filling.Compact.Joint.lengthFloor g < L)) ∧
+    (Filling.Compact.Joint.joint g L p →
+      (257 ≤ Nat.log 2 g → Filling.Compact.Joint.volumeFloor g < p) ∧
+        (624 ≤ Nat.log 2 g → Filling.Compact.Joint.lengthFloor g < L))
+Filling.Compact.Joint.crossover {g L p : ℕ} (a : 72 * g + 30 + 2 * L ≤ p) (floorL : 3 * g ≤ L) :
+  (Filling.Compact.Joint.first g L p → (507 ≤ Nat.log 2 g → 78 * g + 30 < p) ∧ (1238 ≤ Nat.log 2 g → 3 * g < L)) ∧
+    (Filling.Compact.Joint.joint g L p → (255 ≤ Nat.log 2 g → 78 * g + 30 < p) ∧ (620 ≤ Nat.log 2 g → 3 * g < L))
+Filling.Paper.dictionary {g : ℕ} (A : Filling.Contrast.Family g) [Fintype (Quotient A.shape)] {B : Type}
+  (codes : Finset B) (decode : B → Option (Quotient A.shape)) (s t : ℕ) (size : codes.card ≤ 2 ^ s)
+  (room : s + t + 30 * g + 12 ≤ 2 * (g * Nat.log 2 g)) :
+  have seen := {z | ∃ c ∈ codes, decode c = some z};
+  seen.card * 2 ^ t ≤ Fintype.card (Quotient A.shape)
+Filling.FinalWidth.typical {g : ℕ} (F : Filling.Contrast.Family g) [Fintype (Quotient F.shape)] :
+  ∃ bad,
+    bad.card * 2 ^ (g + 1) ≤ Fintype.card (Quotient F.shape) ∧
+      ∀ (w : Filling.Capacity.Words g), ⟦w⟧ ∉ bad → Filling.FinalWidth.Hard F w
+def Filling.Width.Bags.narrow : {W : Type} →
+  [inst : DecidableEq W] →
+    {Q : Finset (Finset W)} →
+      {k : ℕ} →
+        Filling.Width.Bags Q k →
+          {V : Type} →
+            {B : Finset (Finset V)} →
+              (j : V ↪ W) →
+                Filling.Queue.Shell.Boundary288 Q (Filling.Queue.Shell.copy j B) →
+                  Filling.Width.Layout (Filling.Disk.Adj B) (2 * (k + 1)) :=
+fun {W} [DecidableEq W] {Q} {k} D {V} {B} j bd =>
+  { atNode := fun x => D.home (j x), cut := fun p => (D.separator p).preimage ⇑j ⋯, small := ⋯, here := ⋯, cross := ⋯ }
